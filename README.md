@@ -136,7 +136,7 @@ then the current operator hands the role over on chain with `scripts/hand-over.s
 - **The game server is trusted for the story, not the verdict.** It writes the case and plays ARIA. It cannot
   change the sealed answer, accuse for you, award a badge, or hide a write from the trail.
 - **Play with Adena; guest mode is a trial.** With [Adena](https://www.adena.app/) you sign `Open` and `Accuse` yourself, and badges and clearance go to your own address (testnet gas is free from [the faucet](https://faucet.gno.land)). Guests get one Visitor case signed by the game server's key: the server acts for them, and their badge goes to a shared wallet. The archive mode needs no server at all.
-- **No saved Adena run yet.** The badge-in and signing code is tested against a fake Adena ([tests](tests/wallet.test.js)), and archive cases have been played live from a plain wallet key; a run signed in the Adena extension itself is still to come. Adena runs on desktop browsers only, so on phones the game offers a guest case.
+- **Adena runs on desktop browsers** (Chrome, Brave, Edge, Firefox). On a phone the game offers a guest case instead.
 - **Every case costs testnet gas** (about 9–12 transactions, roughly 1 GNOT in fees), paid by the operator key.
 - **The ledger makes ARIA's edits findable by design.** The puzzle is reading which edit framed whom, not finding
   that she edited; from Analyst up she hides behind facilities, which also makes honest syncs.
