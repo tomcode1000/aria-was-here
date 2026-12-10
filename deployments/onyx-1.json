@@ -2,12 +2,13 @@
   "chainid": "onyx-1",
   "remote": "https://rpc.onyx.testnets.gno.land:443",
   "operator": "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4",
-  "deployedAt": "2026-12-10T11:50:14Z",
+  "deployedAt": "2026-12-10T20:39:52Z",
   "realms": {
-    "records": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/records", "tx": "cJdfRrREIdQJj+Ws2a3nANehxcDLP58skEE+ky8idOM=", "height": 1756727},
-    "facilities": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities", "tx": "3OYTp3nuE4npmlI/u+RNUA3e1PR1Q7D8OZf1qSILR+8=", "height": 1756728},
-    "aria": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria", "tx": "a4ipL5HFK1a+pVzsiHoRX3WJJ96OMDL/PPOFpDLMODU=", "height": 1756729},
-    "badges": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/badges", "tx": "RUb8VZ0ho3Bjsa3fRuHbkourqq37OhAp2BMtZ5XGxKI=", "height": 1756730},
-    "casefile": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/casefile", "tx": "/+YrQZgq/TE1X5LlHA1Hw8Ergn3lQfOWpkLmq2qRzWA=", "height": 1756732}
+    "records": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/records", "tx": "LGOHF1KoezVWBtKi3PGL78Dx7OueDolNoYnAe4EgNAQ=", "height": 1765735},
+    "facilities": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities", "tx": "MWu9XQUSx+X9SyukdHw0vfGfvcyUes0PPgAjKb4pNfQ=", "height": 1765736},
+    "aria": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria", "tx": "P1VCNTgo1xBorcx/9R9ULxXK+lrTYhzRdphrNWQCUQc=", "height": 1765738},
+    "badges": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/badges", "tx": "w+RYrCu40nhuzi6kz95rx6ZKATHFB2BoJyb3xQDU3VU=", "height": 1765742},
+    "archive": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive", "tx": "yyFbcdF/pUNgwyYW1Q6YPrN49goZ041met7pntzUg3o=", "height": 1765744},
+    "casefile": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile", "tx": "t2TfK57pTzLcdFFlE6vi6+R9M6srshceRTR/4tqiUS8=", "height": 1765746}
   }
 }

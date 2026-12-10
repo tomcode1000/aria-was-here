@@ -28,6 +28,7 @@ async function register() {
     el.lastChild.textContent = ` Live on Gno.land ${r.chainid} · block ${Number(r.height).toLocaleString()} · ${r.opened} cases opened · ${r.solved} solved`;
     $('#case-no').textContent = `#${String(r.opened + 1).padStart(4, '0')}`;
     $('#r-live').href = `${r.gnoweb.replace(/\/$/, '')}/${r.paths.records.replace('gno.land/', '')}`;
+    if (r.paths.archive) $('#r-archive').href = `${r.gnoweb.replace(/\/$/, '')}/${r.paths.archive.replace('gno.land/', '')}`;
     $('#r-live-s').textContent = `Block ${Number(r.height).toLocaleString()} · every record and ARIA edit in gnoweb`;
   } catch {
     el.classList.remove('live');
