@@ -29,7 +29,7 @@ type Entry struct {
 }
 
 // Writer returns the realm that called records directly.
-func (e *Entry) Writer() string {
+func (e Entry) Writer() string {
 	if len(e.Chain) == 0 {
 		return ""
 	}
@@ -37,7 +37,7 @@ func (e *Entry) Writer() string {
 }
 
 // Behind returns the realm that called the writer, if any (the realm "behind" it).
-func (e *Entry) Behind() string {
+func (e Entry) Behind() string {
 	if len(e.Chain) < 3 {
 		return ""
 	}
@@ -60,6 +60,9 @@ const MaxValueLen = 160
 // Set changes one record of a case. Only allowed writer realms may call it.
 // The full caller chain is captured by the chain itself, not by the caller.
 func Set(cur realm, caseID, key, value, note string) int {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
 	prev := cur.Previous()
 	if !isWriter(cur.PkgPath(), prev.PkgPath()) {
 		panic("records: only Envydia systems may write records; caller " + describe(prev.PkgPath(), prev.Address()))
@@ -116,13 +119,15 @@ func Get(caseID, key string) string {
 	return ""
 }
 
-// GetEntry returns one trail entry by sequence number.
-func GetEntry(n int) (*Entry, bool) {
+// GetEntry returns a copy of one trail entry by sequence number.
+func GetEntry(n int) (Entry, bool) {
 	v := trail.Get(pad(n))
 	if v == nil {
-		return nil, false
+		return Entry{}, false
 	}
-	return v.(*Entry), true
+	e := *(v.(*Entry))
+	e.Chain = append([]string(nil), e.Chain...)
+	return e, true
 }
 
 // CaseSeqs returns the trail sequence numbers of a case, oldest first.
@@ -154,7 +159,7 @@ func TrailJSON(caseID string) string {
 	return b.String()
 }
 
-func entryJSON(e *Entry) string {
+func entryJSON(e Entry) string {
 	var b strings.Builder
 	b.WriteString(`{"seq":` + strconv.Itoa(e.Seq))
 	b.WriteString(`,"height":` + strconv.FormatInt(e.Height, 10))

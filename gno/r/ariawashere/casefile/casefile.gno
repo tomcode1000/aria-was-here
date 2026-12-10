@@ -11,7 +11,6 @@ package casefile
 import (
 	"chain"
 	"chain/runtime"
-	"chain/runtime/unsafe"
 	"crypto/sha256"
 	"encoding/hex"
 	"strconv"
@@ -60,16 +59,14 @@ var (
 	failed   int
 )
 
-func init() {
-	self := unsafe.CurrentRealm().PkgPath() // gno.land/r/<ns>/casefile
-	nsRelCache = strings.TrimPrefix(self[:strings.LastIndex(self, "/")+1], "gno.land/r/")
-}
-
 // Open is the player's first transaction: ask the case office for a case at
 // a clearance level. Higher levels need badges.
 func Open(cur realm, level int) string {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
 	prev := cur.Previous()
-	if !prev.IsUser() {
+	if !prev.IsUserCall() {
 		panic("casefile: cases are opened by detectives, not realms")
 	}
 	if level < badges.LevelVisitor || level > badges.LevelInspector {
@@ -79,6 +76,10 @@ func Open(cur realm, level int) string {
 	if badges.Clearance(player) < level {
 		panic("casefile: your clearance is " + badges.LevelName(badges.Clearance(player)) +
 			"; this case needs " + badges.LevelName(level))
+	}
+	if nsRelCache == "" { // remember our namespace for links in Render
+		self := cur.PkgPath()
+		nsRelCache = strings.TrimPrefix(self[:strings.LastIndex(self, "/")+1], "gno.land/r/")
 	}
 	nextID++
 	id := "c" + strconv.Itoa(nextID)
@@ -119,8 +120,11 @@ func Seed(cur realm, id, title, seal string) {
 // Accuse is the player's second transaction: name the culprit and point to
 // the trail entry that proves it.
 func Accuse(cur realm, id, suspect string, evidenceSeq int) {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
 	c := mustCase(id)
-	if cur.Previous().Address() != c.Player || !cur.Previous().IsUser() {
+	if cur.Previous().Address() != c.Player || !cur.Previous().IsUserCall() {
 		panic("casefile: only the detective on this case can accuse")
 	}
 	if c.Status != StatusOpen {
@@ -130,8 +134,8 @@ func Accuse(cur realm, id, suspect string, evidenceSeq int) {
 	if !ok || e.Case != id {
 		panic("casefile: that trail entry is not part of this case")
 	}
-	if suspect == "" {
-		panic("casefile: name a suspect")
+	if suspect == "" || len(suspect) > 64 {
+		panic("casefile: name a suspect (up to 64 characters)")
 	}
 	c.Accused = suspect
 	c.Evidence = evidenceSeq
@@ -141,6 +145,9 @@ func Accuse(cur realm, id, suspect string, evidenceSeq int) {
 
 // Reveal opens the seal. Anyone may call it: the hash check is the authority.
 func Reveal(cur realm, id, culprit string, keySeq int, salt string) string {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
 	c := mustCase(id)
 	if c.Status != StatusAccused {
 		panic("casefile: nothing to reveal; case is " + c.Status)
@@ -175,13 +182,13 @@ func SetOperator(cur realm, next address) {
 	operator = next
 }
 
-// GetCase returns a case by id.
-func GetCase(id string) (*Case, bool) {
+// GetCase returns a copy of a case by id.
+func GetCase(id string) (Case, bool) {
 	v := cases.Get(id)
 	if v == nil {
-		return nil, false
+		return Case{}, false
 	}
-	return v.(*Case), true
+	return *(v.(*Case)), true
 }
 
 // CasesOf returns a player's case ids, oldest first.
@@ -223,14 +230,17 @@ func CaseJSON(id string) string {
 func Operator() address { return operator }
 
 func mustCase(id string) *Case {
-	c, ok := GetCase(id)
-	if !ok {
+	v := cases.Get(id)
+	if v == nil {
 		panic("casefile: no case " + id)
 	}
-	return c
+	return v.(*Case)
 }
 
 func mustOperator(cur realm) {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
 	prev := cur.Previous()
 	if prev.PkgPath() != "" || prev.Address() != operator {
 		panic("casefile: operator only")

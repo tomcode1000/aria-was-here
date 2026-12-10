@@ -1,6 +1,6 @@
 {
-  "total": 37,
-  "passed": 37,
+  "total": 42,
+  "passed": 42,
   "failed": 0,
   "packages": [
     {
@@ -13,7 +13,7 @@
     },
     {
       "package": "r/ariawashere/casefile",
-      "tests": 14
+      "tests": 17
     },
     {
       "package": "r/ariawashere/facilities",
@@ -21,7 +21,7 @@
     },
     {
       "package": "r/ariawashere/records",
-      "tests": 10
+      "tests": 12
     }
   ],
   "tests": [
@@ -141,6 +141,21 @@
       "status": "pass"
     },
     {
+      "package": "r/ariawashere/casefile",
+      "name": "TestAccusedNameCannotInjectMarkdown",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestSuspectNameLengthIsCapped",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestGetCaseReturnsACopy",
+      "status": "pass"
+    },
+    {
       "package": "r/ariawashere/facilities",
       "name": "TestStrangerCannotSync",
       "status": "pass"
@@ -208,6 +223,16 @@
     {
       "package": "r/ariawashere/records",
       "name": "TestCountGrows",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestGetEntryReturnsACopy",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestRenderEscapesCaseIDAndValues",
       "status": "pass"
     }
   ]

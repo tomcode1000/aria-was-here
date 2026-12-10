@@ -33,6 +33,9 @@ const (
 
 // Award gives a badge for a solved case. Only casefile may call it.
 func Award(cur realm, player address, caseID string) {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
 	prev := cur.Previous()
 	if prev.PkgPath() != sibling(cur.PkgPath(), "casefile") {
 		panic("badges: only the case office awards badges; caller " + prev.String())

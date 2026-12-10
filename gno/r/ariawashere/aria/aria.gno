@@ -51,6 +51,9 @@ func SetOperator(cur realm, next address) {
 func Operator() address { return operator }
 
 func mustOperator(cur realm) {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
 	prev := cur.Previous()
 	if prev.PkgPath() != "" || prev.Address() != operator {
 		panic("aria: I'm sorry, I can't let you do that")

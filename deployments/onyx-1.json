@@ -1,0 +1,13 @@
+{
+  "chainid": "onyx-1",
+  "remote": "https://rpc.onyx.testnets.gno.land:443",
+  "operator": "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4",
+  "deployedAt": "2026-12-10T08:21:19Z",
+  "realms": {
+    "records": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/records", "tx": "K34zlrLa+n6Cy21cad3kA+W3HRGtmwdZawIJVv27HxM=", "height": 1753308},
+    "facilities": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/facilities", "tx": "Le3a7PNfawM1K8VLdI9D7evwbcrRvVTamunJi2m/4rA=", "height": 1753310},
+    "aria": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/aria", "tx": "zzWsFcGQGCF2899P5TZH6XilzIifM1Ybq97kFY6AW24=", "height": 1753312},
+    "badges": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/badges", "tx": "iu5boqGU1OnPAq+MZs65JkH6Cf6xwa5OAFl2JfIEqHs=", "height": 1753314},
+    "casefile": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/casefile", "tx": "SBzZHj6YdirW4X6+jsus+JlHgBh7XNl7Oys1UdE/g9c=", "height": 1753316}
+  }
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Deploys the five realms to a Gno.land chain under the operator's address namespace.
+# Deploys the five realms to a Gno.land chain under the operator's address namespace
+# (gno.land/r/<address>/awh/...).
 #
 #   scripts/deploy.sh                # Onyx testnet (onyx-1)
 #   KEY=awh-operator REMOTE=... CHAINID=... scripts/deploy.sh
@@ -14,13 +15,14 @@ KEY="${KEY:-awh-operator}"
 REMOTE="${REMOTE:-https://rpc.onyx.testnets.gno.land:443}"
 CHAINID="${CHAINID:-onyx-1}"
 PASSFILE="${PASSFILE:-$HOME/.awh/keypass}"
+NS_SUFFIX="${NS_SUFFIX:-awh}" # realms live at gno.land/r/<address>/<suffix>/<realm>
 TEST_OPERATOR="g1dacx2unpw3hhyh6lta047h6lta047h6l7tdt3w"
 ORDER=(records facilities aria badges casefile)
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 addr="$(gnokey list | awk -v k="$KEY" '$2==k {for(i=1;i<=NF;i++) if($i=="addr:") {print $(i+1); exit}}' | tr -d ',')"
 [ -n "$addr" ] || { echo "deploy: no key named $KEY in gnokey" >&2; exit 1; }
-ns="gno.land/r/$addr"
+ns="gno.land/r/$addr/$NS_SUFFIX"
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 

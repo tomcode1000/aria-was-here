@@ -1,6 +1,7 @@
 package casefile_test
 
 import (
+	"strings"
 	"testing"
 
 	"gno.land/p/nt/testutils/v0"
@@ -180,4 +181,34 @@ func TestCaseJSONAndRender(cur realm, t *testing.T) {
 	uassert.Equal(t, "null", casefile.CaseJSON("nope"))
 	uassert.True(t, len(casefile.Render("")) > 0)
 	uassert.True(t, len(casefile.Render("case/"+id)) > 0)
+}
+
+func TestAccusedNameCannotInjectMarkdown(cur realm, t *testing.T) {
+	player := testutils.TestAddress("injector")
+	id, key := stage(cur, t, player)
+
+	testing.SetRealm(testing.NewUserRealm(player)) // SetRealm applies to this frame only
+	casefile.Accuse(cross(cur), id, "[click me](https://evil.example)", key)
+
+	page := casefile.Render("case/" + id)
+	uassert.False(t, strings.Contains(page, "[click me](https://evil.example)"))
+}
+
+func TestSuspectNameLengthIsCapped(cur realm, t *testing.T) {
+	player := testutils.TestAddress("longname")
+	id, key := stage(cur, t, player)
+
+	testing.SetRealm(testing.NewUserRealm(player)) // SetRealm applies to this frame only
+	uassert.AbortsContains(t, cur, "up to 64 characters", func() {
+		casefile.Accuse(cross(cur), id, strings.Repeat("x", 65), key)
+	})
+}
+
+func TestGetCaseReturnsACopy(cur realm, t *testing.T) {
+	player := testutils.TestAddress("copier")
+	id, _ := stage(cur, t, player)
+	c, _ := casefile.GetCase(id)
+	c.Status = casefile.StatusSolved // changing the copy...
+	again, _ := casefile.GetCase(id)
+	uassert.Equal(t, casefile.StatusOpen, again.Status) // ...does not change the case
 }

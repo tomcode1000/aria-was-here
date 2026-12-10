@@ -21,6 +21,9 @@ var (
 // Sync corrects one record. The game server (the operator) calls it for
 // routine fixes; ARIA calls it when she wants a change to look routine.
 func Sync(cur realm, caseID, key, value, note string) int {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
 	prev := cur.Previous()
 	if !(prev.PkgPath() == "" && prev.Address() == operator) && prev.PkgPath() != sibling(cur.PkgPath(), "aria") {
 		panic("facilities: sync refused for " + prev.String())
@@ -33,6 +36,9 @@ func Sync(cur realm, caseID, key, value, note string) int {
 
 // SetOperator hands the operator role to a new address.
 func SetOperator(cur realm, next address) {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
 	if cur.Previous().Address() != operator {
 		panic("facilities: operator only")
 	}

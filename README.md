@@ -14,8 +14,8 @@ who changed every record, and nobody, ARIA included, can change that trail.
 
 Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail).
 
-> **Status (Dec 10):** the five realms and their 37 tests are done. Testnet deployment, the game client,
-> the live site and the demo video are in progress; this page links each one as it goes live.
+> **Status (Dec 10):** the five realms are live on the Onyx testnet with 42 tests. The game client, the live site
+> and the demo video are in progress; this page links each one as it goes live.
 
 ## For judges
 
@@ -26,8 +26,9 @@ Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tave
 | The answer is sealed before you play; nobody, including the game server, can change it after you accuse | [`casefile.Reveal`](gno/r/ariawashere/casefile/casefile.gno) · test [`TestSealCannotBeChangedAfterAccusation`](gno/r/ariawashere/casefile/casefile_test.gno) |
 | Only the case office can award badges; the badges realm checks its caller itself | [`badges.Award`](gno/r/ariawashere/badges/badges.gno) · tests [`TestWalletCannotAwardItself`, `TestOtherRealmCannotAward`](gno/r/ariawashere/badges/badges_test.gno) |
 | Wallets, even the game server's, cannot write records directly | tests [`TestWalletCannotWriteRecords`, `TestOperatorCannotWriteRecordsDirectly`](gno/r/ariawashere/records/records_test.gno) |
-| 37 tests, run by CI on every push, with format and lint checks | [CI workflow](.github/workflows/ci.yml) · [test summary](docs/assets/test-summary.json) |
-| Deployed and working on the Gno.land testnet | *in progress* |
+| 42 tests, run by CI on every push, with format and lint checks | [CI workflow](.github/workflows/ci.yml) · [test summary](docs/assets/test-summary.json) |
+| Deployed on the Gno.land testnet (Onyx), every upload recorded | [deployments/onyx-1.json](deployments/onyx-1.json) · gnoweb: [register](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/casefile) · [records trail](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/records) · [ARIA's statement](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/aria) · [badges](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/badges) |
+| Reviewed against Gno's own contract-review checklist: `cur.IsCurrent()` on every state change, `IsUserCall()` for wallet-only calls, copies instead of pointers, sanitized `Render` | tests [`TestGetEntryReturnsACopy`, `TestRenderEscapesCaseIDAndValues`](gno/r/ariawashere/records/records_test.gno), [`TestAccusedNameCannotInjectMarkdown`](gno/r/ariawashere/casefile/casefile_test.gno) |
 
 ## How a case plays
 

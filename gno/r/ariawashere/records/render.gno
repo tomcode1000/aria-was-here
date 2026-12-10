@@ -3,6 +3,8 @@ package records
 import (
 	"strconv"
 	"strings"
+
+	"gno.land/p/nt/markdown/sanitize/v0"
 )
 
 // Render shows the record store in gnoweb.
@@ -42,10 +44,10 @@ func renderHome() string {
 func renderCase(id string) string {
 	seqs := CaseSeqs(id)
 	if len(seqs) == 0 {
-		return "# Case " + id + "\n\nNo records for this case yet."
+		return "# Case " + sanitize.InlineText(id) + "\n\nNo records for this case yet."
 	}
 	var b strings.Builder
-	b.WriteString("# Case " + id + ": records\n\n")
+	b.WriteString("# Case " + sanitize.InlineText(id) + ": records\n\n")
 	b.WriteString("## Trail, oldest first\n\n")
 	b.WriteString(tableHeader())
 	for _, n := range seqs {
@@ -59,10 +61,10 @@ func tableHeader() string {
 	return "| # | Case | Record | Was | Now | Writer | Behind | Note given |\n|---|---|---|---|---|---|---|---|\n"
 }
 
-func row(e *Entry, withCase bool) string {
-	c := e.Case
+func row(e Entry, withCase bool) string {
+	c := cell(e.Case)
 	if withCase {
-		c = "[" + e.Case + "](:case/" + e.Case + ")"
+		c = "[" + c + "](:case/" + e.Case + ")"
 	}
 	return "| " + strconv.Itoa(e.Seq) + " | " + c + " | " + cell(e.Key) + " | " + cell(e.Old) + " | " +
 		cell(e.New) + " | " + short(e.Writer()) + " | " + short(e.Behind()) + " | " + cell(e.Note) + " |\n"
@@ -85,5 +87,5 @@ func cell(s string) string {
 	}
 	s = strings.ReplaceAll(s, "|", "/")
 	s = strings.ReplaceAll(s, "\n", " ")
-	return s
+	return sanitize.InlineText(s)
 }

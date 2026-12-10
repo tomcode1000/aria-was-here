@@ -3,6 +3,8 @@ package casefile
 import (
 	"strconv"
 	"strings"
+
+	"gno.land/p/nt/markdown/sanitize/v0"
 )
 
 // Render is the public register of the case office.
@@ -44,19 +46,19 @@ func renderHome() string {
 func renderCase(id string) string {
 	c, ok := GetCase(id)
 	if !ok {
-		return "# Case " + id + "\n\nNo such case."
+		return "# Case " + sanitize.InlineText(id) + "\n\nNo such case."
 	}
 	var b strings.Builder
-	b.WriteString("# Case " + id + ": " + orDash(c.Title) + "\n\n")
+	b.WriteString("# Case " + sanitize.InlineText(id) + ": " + orDash(c.Title) + "\n\n")
 	b.WriteString("- Detective: `" + c.Player.String() + "`\n")
 	b.WriteString("- Status: **" + c.Status + "**\n")
 	b.WriteString("- Seal: `" + orDash(c.Seal) + "`\n")
 	if c.Accused != "" {
-		b.WriteString("- Accused: " + c.Accused + ", pointing to trail entry #" + strconv.Itoa(c.Evidence) + "\n")
+		b.WriteString("- Accused: " + sanitize.InlineText(c.Accused) + ", pointing to trail entry #" + strconv.Itoa(c.Evidence) + "\n")
 	}
 	if c.Culprit != "" {
-		b.WriteString("- Revealed answer: " + c.Culprit + ", proved by trail entry #" + strconv.Itoa(c.KeySeq) + "\n")
-		b.WriteString("- Check it yourself: `SealOf(\"" + c.Culprit + "\", " + strconv.Itoa(c.KeySeq) + ", salt)` equals the seal above.\n")
+		b.WriteString("- Revealed answer: " + sanitize.InlineText(c.Culprit) + ", proved by trail entry #" + strconv.Itoa(c.KeySeq) + "\n")
+		b.WriteString("- Check it yourself: `SealOf(\"" + strings.ReplaceAll(c.Culprit, "`", "") + "\", " + strconv.Itoa(c.KeySeq) + ", salt)` equals the seal above.\n")
 	}
 	b.WriteString("\n[Read this case's records trail](/r/" + nsRel() + "records:case/" + id + ")\n")
 	return b.String()
@@ -71,7 +73,7 @@ func orDash(s string) string {
 	if s == "" {
 		return "-"
 	}
-	return strings.ReplaceAll(s, "|", "/")
+	return sanitize.InlineText(strings.ReplaceAll(s, "|", "/"))
 }
 
 func shortAddr(a string) string {

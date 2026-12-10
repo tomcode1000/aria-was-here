@@ -111,3 +111,21 @@ func TestCountGrows(cur realm, t *testing.T) {
 	facilities.Sync(cross(cur), "r10", "k", "v", "")
 	uassert.Equal(t, before+1, records.Count())
 }
+
+func TestGetEntryReturnsACopy(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(aria.Operator()))
+	n := aria.Launder(cross(cur), "r11", "door7", "M. Vance", "")
+	e, _ := records.GetEntry(n)
+	e.Chain[0] = "gno.land/r/someone/else"
+	e.New = "edited"
+	again, _ := records.GetEntry(n)
+	uassert.Equal(t, "gno.land/r/ariawashere/facilities", again.Writer())
+	uassert.Equal(t, "M. Vance", again.New)
+}
+
+func TestRenderEscapesCaseIDAndValues(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(facilities.Operator()))
+	facilities.Sync(cross(cur), "r12", "door7", "[x](https://evil.example)", "")
+	uassert.False(t, strings.Contains(records.Render("case/r12"), "[x](https://evil.example)"))
+	uassert.False(t, strings.Contains(records.Render("case/# Owned"), "\n# Owned"))
+}
