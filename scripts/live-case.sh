@@ -20,7 +20,7 @@ CASEFILE="$(path casefile)"; ARIA="$(path aria)"; FACILITIES="$(path facilities)
 
 stamp="$(date -u +%Y-%m-%dT%H-%M-%SZ)"
 log="$(mktemp)"
-txs=()
+txs="$(mktemp)"   # calls run in $(...) subshells, so collect transactions in a file
 
 call() { # call <pkgpath> <func> [args...]  -> prints the return value line
   local pkg="$1" fn="$2"; shift 2
@@ -33,7 +33,7 @@ call() { # call <pkgpath> <func> [args...]  -> prints the return value line
   local hash height
   hash="$(echo "$out" | awk '/TX HASH/ {print $NF}')"
   height="$(echo "$out" | awk '/HEIGHT/ {print $NF}')"
-  txs+=("{\"func\": \"${pkg##*/}.$fn\", \"tx\": \"$hash\", \"height\": $height}")
+  echo "{\"func\": \"${pkg##*/}.$fn\", \"tx\": \"$hash\", \"height\": $height}" >> "$txs"
   echo "  ${pkg##*/}.$fn  height $height  tx $hash" >&2
   echo "$out" | grep -m1 "^(" || true   # the return value line, e.g. ("c1" string)
 }
@@ -71,7 +71,7 @@ out="$root/docs/runs/$stamp-live-case.json"
   echo "  \"salt\": \"$salt\","
   echo "  \"seal\": \"$seal\","
   echo "  \"transactions\": ["
-  (IFS=$'\n'; echo "${txs[*]}" | sed 's/^/    /; $!s/$/,/')
+  sed 's/^/    /; $!s/$/,/' "$txs"
   echo "  ],"
   echo "  \"readBack\": {"
   echo "    \"case\": $case_json,"

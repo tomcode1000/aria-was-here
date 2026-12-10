@@ -1,0 +1,20 @@
+{
+  "chainid": "onyx-1",
+  "remote": "https://rpc.onyx.testnets.gno.land:443",
+  "case": "c4",
+  "verdict": "solved",
+  "salt": "2d9b17b2f2770f29dc1ec185",
+  "seal": "f6dada7e667d0eb8bac5b452bb8a74f38320b4a4dc1a3b542579a23d02f69937",
+  "transactions": [
+    {"func": "casefile.Open", "tx": "t1YXoHhmlpthmMP7vuE9oh770S2B52pyZT4mg0PqJo0=", "height": 1756632},
+    {"func": "facilities.Sync", "tx": "/DK5DUAUw+xxl2HbYP9GKro9h5iIlIQG34ouUeYmM9E=", "height": 1756633},
+    {"func": "aria.Launder", "tx": "mH4ZpZIMX3L1AvckEuKlgriTBzkjyQnAaZc6H+w1hHo=", "height": 1756634},
+    {"func": "casefile.Seed", "tx": "ZvO1GkT0kDv3L3n6o37gbyUkAFqn2ztqklgy2NhIgkA=", "height": 1756635},
+    {"func": "casefile.Accuse", "tx": "HGrkCooXlyQ5Y1GQo17RH9szZ3sr5nweT9vLDelQACg=", "height": 1756636},
+    {"func": "casefile.Reveal", "tx": "p4jawAt7NCIGhn6Gv/X4F+ZFvYcekBLOESs2MdmGwtg=", "height": 1756637}
+  ],
+  "readBack": {
+    "case": {"id":"c4","player":"g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4","level":1,"status":"solved","title":"The Tuesday Leak","seal":"f6dada7e667d0eb8bac5b452bb8a74f38320b4a4dc1a3b542579a23d02f69937","accused":"R. Okafor","evidence":8,"culprit":"R. Okafor","keySeq":8,"requested":1756632,"opened":1756635,"closed":1756637},
+    "trail": [{"seq":7,"height":1756633,"case":"c4","key":"door7@22:14","old":"","new":"R. Okafor","note":"nightly sync","chain":["gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/facilities","g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"]},{"seq":8,"height":1756634,"case":"c4","key":"door7@22:14","old":"R. Okafor","new":"M. Vance","note":"nightly sync correction","chain":["gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/facilities","gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/aria","g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"]}]
+  }
+}
