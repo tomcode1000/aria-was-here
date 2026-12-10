@@ -7,6 +7,7 @@ import (
 	"gno.land/p/nt/testutils/v0"
 	"gno.land/p/nt/uassert/v0"
 	"gno.land/r/ariawashere/facilities"
+	"gno.land/r/ariawashere/records"
 )
 
 func TestStrangerCannotSync(cur realm, t *testing.T) {
@@ -45,4 +46,40 @@ func TestSetOperator(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(next))
 	facilities.SetOperator(cross(cur), op)
 	uassert.Equal(t, op, facilities.Operator())
+}
+
+func TestOperatorSyncAllWritesEveryLine(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(facilities.Operator()))
+	first := facilities.SyncAll(cross(cur), "f4", "badge:b1=22:14 R. Okafor door7 IN\nemail:e1=ab12\nclue:c1=cd34", "night records")
+	seqs := records.CaseSeqs("f4")
+	uassert.Equal(t, 3, len(seqs))
+	uassert.Equal(t, first, seqs[0])
+	uassert.Equal(t, "ab12", records.Get("f4", "email:e1"))
+	e, _ := records.GetEntry(first)
+	uassert.Equal(t, "badge:b1", e.Key)
+	uassert.Equal(t, "22:14 R. Okafor door7 IN", e.New)
+}
+
+func TestSyncAllRefusesNonOperators(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(testutils.TestAddress("stranger")))
+	uassert.AbortsContains(t, cur, "operator wallet only", func() {
+		facilities.SyncAll(cross(cur), "f5", "k=v", "")
+	})
+	testing.SetRealm(testing.NewCodeRealm("gno.land/r/ariawashere/aria"))
+	uassert.AbortsContains(t, cur, "operator wallet only", func() {
+		facilities.SyncAll(cross(cur), "f5", "k=v", "")
+	})
+}
+
+func TestSyncAllRejectsBadLines(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(facilities.Operator()))
+	uassert.AbortsContains(t, cur, "not key=value", func() {
+		facilities.SyncAll(cross(cur), "f6", "k=v\nnoequals", "")
+	})
+	uassert.AbortsContains(t, cur, "1 to 40 lines", func() {
+		facilities.SyncAll(cross(cur), "f6", "  ", "")
+	})
+	uassert.AbortsContains(t, cur, "1 to 40 lines", func() {
+		facilities.SyncAll(cross(cur), "f6", strings.Repeat("k=v\n", 41), "")
+	})
 }

@@ -6,9 +6,13 @@ package facilities
 
 import (
 	"chain"
+	"strings"
 
 	"gno.land/r/ariawashere/records"
 )
+
+// MaxBatch caps how many records one SyncAll may write.
+const MaxBatch = 40
 
 // operator runs the game server. scripts/deploy rewrites this address to the
 // deploy key's address; the tests use this fixed test address.
@@ -32,6 +36,37 @@ func Sync(cur realm, caseID, key, value, note string) int {
 	n := records.Set(cross(cur), caseID, key, value, note)
 	chain.Emit("FacilitiesSync", "case", caseID, "key", key)
 	return n
+}
+
+// SyncAll writes the night's records for a case in one transaction, one
+// "key=value" per line. Operator wallet only: ARIA cannot batch her edits,
+// each one she makes is its own trail entry. Returns the first entry's seq.
+func SyncAll(cur realm, caseID, lines, note string) int {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
+	prev := cur.Previous()
+	if prev.PkgPath() != "" || prev.Address() != operator {
+		panic("facilities: batch sync is for the operator wallet only")
+	}
+	rows := strings.Split(strings.TrimSpace(lines), "\n")
+	if len(rows) == 0 || rows[0] == "" || len(rows) > MaxBatch {
+		panic("facilities: batch needs 1 to 40 lines")
+	}
+	first := 0
+	for i, row := range rows {
+		eq := strings.Index(row, "=")
+		if eq <= 0 {
+			panic("facilities: line " + itoa(i+1) + " is not key=value")
+		}
+		n := records.Set(cross(cur), caseID, row[:eq], row[eq+1:], note)
+		if i == 0 {
+			first = n
+		}
+		syncs++
+	}
+	chain.Emit("FacilitiesSyncAll", "case", caseID, "count", itoa(len(rows)))
+	return first
 }
 
 // SetOperator hands the operator role to a new address.

@@ -14,7 +14,7 @@ who changed every record, and nobody, ARIA included, can change that trail.
 
 Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail).
 
-> **Status (Dec 10):** the five realms are live on the Onyx testnet with 42 tests. The game client, the live site
+> **Status (Dec 10):** the five realms are live on the Onyx testnet with 45 tests. The game client, the live site
 > and the demo video are in progress; this page links each one as it goes live.
 
 ## For judges
@@ -26,9 +26,9 @@ Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tave
 | The answer is sealed before you play; nobody, including the game server, can change it after you accuse | [`casefile.Reveal`](gno/r/ariawashere/casefile/casefile.gno) · test [`TestSealCannotBeChangedAfterAccusation`](gno/r/ariawashere/casefile/casefile_test.gno) |
 | Only the case office can award badges; the badges realm checks its caller itself | [`badges.Award`](gno/r/ariawashere/badges/badges.gno) · tests [`TestWalletCannotAwardItself`, `TestOtherRealmCannotAward`](gno/r/ariawashere/badges/badges_test.gno) |
 | Wallets, even the game server's, cannot write records directly | tests [`TestWalletCannotWriteRecords`, `TestOperatorCannotWriteRecordsDirectly`](gno/r/ariawashere/records/records_test.gno) |
-| 42 tests, run by CI on every push, with format and lint checks | [CI workflow](.github/workflows/ci.yml) · [test summary](docs/assets/test-summary.json) |
-| Deployed on the Gno.land testnet (Onyx), every upload recorded | [deployments/onyx-1.json](deployments/onyx-1.json) · gnoweb: [register](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/casefile) · [records trail](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/records) · [ARIA's statement](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/aria) · [badges](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/badges) |
-| A full case played on the live testnet: opened, record synced, ARIA launders a change through facilities, answer sealed, accused, revealed and solved; the trail read back from the chain names ARIA behind facilities | [saved run, 6 transactions + read-back](docs/runs/2026-12-10T11-44-18Z-live-case.json) · [case c4 on gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/casefile:case/c4) · [script](scripts/live-case.sh) |
+| 45 tests, run by CI on every push, with format and lint checks | [CI workflow](.github/workflows/ci.yml) · [test summary](docs/assets/test-summary.json) |
+| Deployed on the Gno.land testnet (Onyx), every upload recorded | [deployments/onyx-1.json](deployments/onyx-1.json) · gnoweb: [register](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/casefile) · [records trail](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/records) · [ARIA's statement](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria) · [badges](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/badges) |
+| A full case played on the live testnet: opened, record synced, ARIA launders a change through facilities, answer sealed, accused, revealed and solved; the trail read back from the chain names ARIA behind facilities | [saved run, 6 transactions + read-back](docs/runs/2026-12-10T11-44-18Z-live-case.json) · [case c4 on gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/casefile:case/c4) · [script](scripts/live-case.sh) · played on the first deployment, [onyx-1-awh.json](deployments/onyx-1-awh.json) |
 | Reviewed against Gno's own contract-review checklist: `cur.IsCurrent()` on every state change, `IsUserCall()` for wallet-only calls, copies instead of pointers, sanitized `Render` | tests [`TestGetEntryReturnsACopy`, `TestRenderEscapesCaseIDAndValues`](gno/r/ariawashere/records/records_test.gno), [`TestAccusedNameCannotInjectMarkdown`](gno/r/ariawashere/casefile/casefile_test.gno) |
 
 ## How a case plays
@@ -57,7 +57,7 @@ Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tave
 | Realm | Role |
 |---|---|
 | [`records`](gno/r/ariawashere/records) | Envydia's record store and the append-only trail |
-| [`facilities`](gno/r/ariawashere/facilities) | The building's routine sync, and ARIA's favourite cover |
+| [`facilities`](gno/r/ariawashere/facilities) | The building's routine sync (the night's records go in as one batch), and ARIA's favourite cover. She can't batch: each of her edits is its own trail entry |
 | [`aria`](gno/r/ariawashere/aria) | The company AI: `Amend` (direct) and `Launder` (through facilities) |
 | [`casefile`](gno/r/ariawashere/casefile) | Opens cases, seals answers, takes accusations, judges them |
 | [`badges`](gno/r/ariawashere/badges) | Badges, clearance levels and the leaderboard |

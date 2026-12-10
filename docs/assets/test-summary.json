@@ -1,6 +1,6 @@
 {
-  "total": 42,
-  "passed": 42,
+  "total": 45,
+  "passed": 45,
   "failed": 0,
   "packages": [
     {
@@ -17,7 +17,7 @@
     },
     {
       "package": "r/ariawashere/facilities",
-      "tests": 4
+      "tests": 7
     },
     {
       "package": "r/ariawashere/records",
@@ -173,6 +173,21 @@
     {
       "package": "r/ariawashere/facilities",
       "name": "TestSetOperator",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/facilities",
+      "name": "TestOperatorSyncAllWritesEveryLine",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/facilities",
+      "name": "TestSyncAllRefusesNonOperators",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/facilities",
+      "name": "TestSyncAllRejectsBadLines",
       "status": "pass"
     },
     {

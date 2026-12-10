@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deploys the five realms to a Gno.land chain under the operator's address namespace
-# (gno.land/r/<address>/awh/...).
+# (gno.land/r/<address>/envydia/...).
 #
 #   scripts/deploy.sh                # Onyx testnet (onyx-1)
 #   KEY=awh-operator REMOTE=... CHAINID=... scripts/deploy.sh
@@ -15,7 +15,7 @@ KEY="${KEY:-awh-operator}"
 REMOTE="${REMOTE:-https://rpc.onyx.testnets.gno.land:443}"
 CHAINID="${CHAINID:-onyx-1}"
 PASSFILE="${PASSFILE:-$HOME/.awh/keypass}"
-NS_SUFFIX="${NS_SUFFIX:-awh}" # realms live at gno.land/r/<address>/<suffix>/<realm>
+NS_SUFFIX="${NS_SUFFIX:-envydia}" # realms live at gno.land/r/<address>/<suffix>/<realm>
 TEST_OPERATOR="g1dacx2unpw3hhyh6lta047h6lta047h6l7tdt3w"
 ORDER=(records facilities aria badges casefile)
 
