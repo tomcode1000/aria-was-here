@@ -1,7 +1,7 @@
 import { playIntro } from './intro.js';
 import { startGame } from './game.js';
 import { api, shortAddr } from './api.js';
-import { wallet } from './wallet.js';
+import { wallet, isNetworkBlip } from './wallet.js';
 import { sfx } from './sfx.js';
 
 const $ = (s) => document.querySelector(s);
@@ -85,11 +85,14 @@ async function loadRegister() {
 }
 
 const FAUCET = 'https://faucet.gno.land';
+const PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && !matchMedia('(pointer: fine)').matches);
 function caption() {
   if (!REG) return;
   const cap = $('#bi-caption');
   if (REG.stale && wallet.address) {
     cap.innerHTML = `Badged in as <b>${shortAddr(wallet.address)}</b>. The ${REG.chainid} testnet is not answering right now, so cases can't open. This page retries by itself.`;
+  } else if (!wallet.available() && PHONE) {
+    cap.innerHTML = `Adena, the Gno.land wallet, runs on desktop browsers for now (Chrome, Brave, Edge, Firefox). On this phone, play a guest case below; badge in from a computer to keep your badge.`;
   } else if (!wallet.available()) {
     cap.innerHTML = `Adena is the Gno.land wallet: a free browser extension, about a minute to set up. Then get free testnet GNOT at <a href="${FAUCET}" target="_blank" rel="noopener">faucet.gno.land</a>.`;
   } else if (!wallet.address) {
@@ -200,7 +203,10 @@ async function adenaReady(ms = 2500) {
   return wallet.available();
 }
 $('#btn-adena').onclick = async () => {
-  if (!(await adenaReady())) { window.open('https://www.adena.app/', '_blank', 'noopener'); return; }
+  if (!(await adenaReady())) {
+    if (PHONE) { caption(); $('#btn-guest').focus(); return; }
+    window.open('https://www.adena.app/', '_blank', 'noopener'); return;
+  }
   if (!REG) { $('#bi-caption').textContent = 'Still reaching Gno.land… try again in a moment.'; return; }
   if (!wallet.address || wallet.gnot < 0.2) {
     try {
@@ -210,15 +216,15 @@ $('#btn-adena').onclick = async () => {
       setClearance(await clearanceOf(wallet.address));
     } catch (e) {
       const m = String(e.message || e);
-      $('#bi-caption').textContent = /timed out|timeout|network/i.test(m)
-        ? `Adena couldn't reach the ${REG.chainid} testnet ("${m}"). The testnet is having a moment; press the button again in a minute.`
+      $('#bi-caption').textContent = isNetworkBlip(m)
+        ? `Adena couldn't reach the ${REG.chainid} testnet ("${m}"). The testnet is having a moment; we already retried three times. Press the button again in a minute.`
         : m;
     }
     return;
   }
   newCase('wallet');
 };
-if (!wallet.available()) $('#btn-adena').textContent = 'Get Adena, the free Gno.land wallet';
+if (!wallet.available()) $('#btn-adena').textContent = PHONE ? 'Adena needs a desktop browser' : 'Get Adena, the free Gno.land wallet';
 // Extensions inject window.adena a moment after load.
 adenaReady(6000).then((ok) => { if (ok && !wallet.address) { $('#btn-adena').textContent = 'Badge in with Adena'; caption(); } });
 

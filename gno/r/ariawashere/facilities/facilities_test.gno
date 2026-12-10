@@ -26,8 +26,15 @@ func TestOtherRealmCannotSync(cur realm, t *testing.T) {
 
 func TestOperatorSyncCountsAndRenders(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(facilities.Operator()))
+	syncs := func() string {
+		page := facilities.Render("")
+		rest := page[strings.Index(page, "Syncs run so far: ")+len("Syncs run so far: "):]
+		return rest[:strings.Index(rest, "\n")]
+	}
+	before := syncs()
 	facilities.Sync(cross(cur), "f3", "door7", "R. Okafor", "nightly sync")
-	uassert.True(t, strings.Contains(facilities.Render(""), "Syncs run so far: 1"))
+	uassert.NotEqual(t, before, syncs())
+	uassert.True(t, strings.Contains(facilities.Render(""), "look at *Behind*"))
 }
 
 func TestSetOperator(cur realm, t *testing.T) {

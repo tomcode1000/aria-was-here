@@ -1,39 +1,70 @@
 // Adena, the Gno.land browser wallet. Optional: guests play with the game server's wallet.
-const adena = () => window.adena;
+// makeWallet takes the Adena object as a function so tests can hand it a fake one.
 
-export const wallet = {
-  available: () => !!adena(),
-  address: null,
-  gnot: 0,
+// The Onyx RPC drops out for seconds at a time; Adena reports that as a time-out or a network error.
+export const isNetworkBlip = (m) => /timed? ?out|timeout|network|failed to fetch|\b50[234]\b|ECONN/i.test(String(m || ''));
 
-  async connect(chainId, rpcUrl) {
-    const a = adena();
-    if (!a) throw new Error('Adena is not installed');
-    const est = await a.AddEstablish('ARIA Was Here');
-    if (est?.status === 'failure' && est?.type !== 'ALREADY_CONNECTED') throw new Error(est.message || 'Adena connection refused');
-    const sw = await a.SwitchNetwork(chainId).catch(() => null);
-    if (!sw || sw.status !== 'success') {
-      await a.AddNetwork({ chainId, chainName: 'Gno.land ' + chainId, rpcUrl });
-      const again = await a.SwitchNetwork(chainId);
-      if (again?.status !== 'success') throw new Error(`Switch Adena to ${chainId} and try again`);
+// Adena's coins look like "12345678ugnot" (sometimes with other denoms after a comma).
+export const gnotOf = (coins) => Number(/(\d+)ugnot/.exec(String(coins || ''))?.[1] || 0) / 1e6;
+
+// One call to Adena, retried while the testnet is blipping. Refusals and real errors are not retried.
+async function steady(fn, { tries, wait, sleep }) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fn();
+      if (r?.status === 'failure' && isNetworkBlip(r.message) && i < tries) { await sleep(wait * i); continue; }
+      return r;
+    } catch (e) {
+      if (!isNetworkBlip(e?.message || e) || i >= tries) throw e;
+      await sleep(wait * i);
     }
-    const acc = await a.GetAccount();
-    if (acc?.status !== 'success') throw new Error(acc?.message || 'Adena has no account');
-    wallet.address = acc.data.address;
-    // coins look like "12345678ugnot"
-    wallet.gnot = Number(/(\d+)ugnot/.exec(acc.data.coins || '')?.[1] || 0) / 1e6;
-    return wallet.address;
-  },
+  }
+}
 
-  // A realm call signed in Adena. The player sees and approves every one.
-  async call(pkgPath, func, args) {
-    const a = adena();
-    const r = await a.DoContract({
-      messages: [{ type: '/vm.m_call', value: { caller: wallet.address, send: '', pkg_path: pkgPath, func, args: args.map(String) } }],
-      gasFee: 100000,
-      gasWanted: 30000000,
-    });
-    if (r?.status !== 'success') throw new Error(r?.message || 'transaction rejected');
-    return r.data;
-  },
-};
+export function makeWallet(getAdena, { sleep = (ms) => new Promise((r) => setTimeout(r, ms)), tries = 3, wait = 2500 } = {}) {
+  const opt = { sleep, tries, wait };
+  const w = {
+    available: () => !!getAdena(),
+    address: null,
+    gnot: 0,
+
+    async connect(chainId, rpcUrl) {
+      const a = getAdena();
+      if (!a) throw new Error('Adena is not installed');
+      const est = await a.AddEstablish('ARIA Was Here');
+      if (est?.status === 'failure' && est?.type !== 'ALREADY_CONNECTED') throw new Error(est.message || 'Adena connection refused');
+      // Already on the right chain? Then there is nothing to switch.
+      const net = a.GetNetwork ? await a.GetNetwork().catch(() => null) : null;
+      if (net?.data?.chainId !== chainId) {
+        const sw = await steady(() => a.SwitchNetwork(chainId), opt).catch(() => null);
+        if (!sw || sw.status !== 'success') {
+          await a.AddNetwork({ chainId, chainName: 'Gno.land ' + chainId, rpcUrl }).catch(() => null);
+          const again = await steady(() => a.SwitchNetwork(chainId), opt);
+          if (again?.status !== 'success') throw new Error(isNetworkBlip(again?.message) ? again.message : `Switch Adena to ${chainId} and try again`);
+        }
+      }
+      const acc = await steady(() => a.GetAccount(), opt);
+      if (acc?.status !== 'success') throw new Error(acc?.message || 'Adena has no account');
+      w.address = acc.data.address;
+      w.gnot = gnotOf(acc.data.coins);
+      return w.address;
+    },
+
+    // A realm call signed in Adena. The player sees and approves every one; never retried, so nothing is signed twice.
+    async call(pkgPath, func, args, gasWanted = 30000000) {
+      const a = getAdena();
+      if (!a) throw new Error('Adena is not installed');
+      if (!w.address) throw new Error('Badge in with Adena first');
+      const r = await a.DoContract({
+        messages: [{ type: '/vm.m_call', value: { caller: w.address, send: '', pkg_path: pkgPath, func, args: args.map(String) } }],
+        gasFee: 100000,
+        gasWanted,
+      });
+      if (r?.status !== 'success') throw new Error(r?.message || 'transaction rejected');
+      return r.data;
+    },
+  };
+  return w;
+}
+
+export const wallet = makeWallet(() => globalThis.window?.adena);
