@@ -2,7 +2,7 @@
 // makeWallet takes the Adena object as a function so tests can hand it a fake one.
 
 // The Onyx RPC drops out for seconds at a time; Adena reports that as a time-out or a network error.
-export const isNetworkBlip = (m) => /timed? ?out|timeout|network|failed to fetch|\b50[234]\b|ECONN/i.test(String(m || ''));
+export const isNetworkBlip = (m) => /timed? ?out|timeout|network ?error|network request|network response|ERR_NETWORK|failed to fetch|\b50[234]\b|ECONN|ETIMEDOUT/i.test(String(m || ''));
 
 // Adena's coins look like "12345678ugnot" (sometimes with other denoms after a comma).
 export const gnotOf = (coins) => Number(/(\d+)ugnot/.exec(String(coins || ''))?.[1] || 0) / 1e6;

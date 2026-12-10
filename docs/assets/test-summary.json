@@ -1,6 +1,6 @@
 {
-  "total": 144,
-  "passed": 144,
+  "total": 469,
+  "passed": 469,
   "failed": 0,
   "packages": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "package": "server (node)",
-      "tests": 64
+      "tests": 389
     }
   ],
   "tests": [
@@ -676,6 +676,1631 @@
     {
       "package": "server (node)",
       "name": "realm source is read from the chain, only for the game's realms",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 0 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 0 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 0 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 0 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 1 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 1 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 1 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 1 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 2 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 2 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 2 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 2 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 3 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 3 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 3 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, first visit, 3 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 0 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 0 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 0 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 0 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 1 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 1 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 1 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 1 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 2 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 2 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 2 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 2 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 3 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 3 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 3 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: already on onyx-1, site already connected, 3 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 0 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 0 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 0 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 0 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 1 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 1 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 1 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 1 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 2 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 2 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 2 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 2 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 3 switch time-out(s), 0 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 3 switch time-out(s), 1 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 3 switch time-out(s), 2 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, first visit, 3 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 0 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 0 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 0 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 0 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 1 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 1 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 1 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 1 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 2 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 2 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 2 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 2 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 3 switch time-out(s), 0 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 3 switch time-out(s), 1 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 3 switch time-out(s), 2 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on another testnet that knows onyx-1, site already connected, 3 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 0 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 0 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 0 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 0 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 1 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 1 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 1 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 1 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 2 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 2 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 2 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 2 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 3 switch time-out(s), 0 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 3 switch time-out(s), 1 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 3 switch time-out(s), 2 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, first visit, 3 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 0 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 0 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 0 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 0 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 1 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 1 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 1 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 1 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 2 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 2 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 2 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 2 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 3 switch time-out(s), 0 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 3 switch time-out(s), 1 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 3 switch time-out(s), 2 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a local dev chain that knows onyx-1, site already connected, 3 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 0 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 0 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 0 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 0 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 1 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 1 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 1 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 1 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 2 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 2 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 2 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 2 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 3 switch time-out(s), 0 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 3 switch time-out(s), 1 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 3 switch time-out(s), 2 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, first visit, 3 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 0 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 0 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 0 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 0 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 1 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 1 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 1 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 1 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 2 switch time-out(s), 0 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 2 switch time-out(s), 1 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 2 switch time-out(s), 2 account time-out(s) → badges in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 2 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 3 switch time-out(s), 0 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 3 switch time-out(s), 1 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 3 switch time-out(s), 2 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: on a chain that has never seen onyx-1, site already connected, 3 switch time-out(s), 3 account time-out(s) → fails with a time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: refusing the connection (CONNECTION_REJECTED) stops with Adena's reason",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a CONNECTION_REJECTED answer while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a CONNECTION_REJECTED answer to the network switch ends with a plain \"switch to onyx-1\" message",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: refusing the connection (WALLET_LOCKED) stops with Adena's reason",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a WALLET_LOCKED answer while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a WALLET_LOCKED answer to the network switch ends with a plain \"switch to onyx-1\" message",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: refusing the connection (NO_ACCOUNT) stops with Adena's reason",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a NO_ACCOUNT answer while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a NO_ACCOUNT answer to the network switch ends with a plain \"switch to onyx-1\" message",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: refusing the connection (UNAUTHORIZED) stops with Adena's reason",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a UNAUTHORIZED answer while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a UNAUTHORIZED answer to the network switch ends with a plain \"switch to onyx-1\" message",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: refusing the connection (UNSUPPORTED_TYPE) stops with Adena's reason",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a UNSUPPORTED_TYPE answer while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a UNSUPPORTED_TYPE answer to the network switch ends with a plain \"switch to onyx-1\" message",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: refusing the connection (INVALID_FORMAT) stops with Adena's reason",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a INVALID_FORMAT answer while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a INVALID_FORMAT answer to the network switch ends with a plain \"switch to onyx-1\" message",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: refusing the connection (ACCOUNT_MISMATCH) stops with Adena's reason",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a ACCOUNT_MISMATCH answer while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a ACCOUNT_MISMATCH answer to the network switch ends with a plain \"switch to onyx-1\" message",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: refusing the connection (UNRESOLVED_TRANSACTION_EXISTS) stops with Adena's reason",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a UNRESOLVED_TRANSACTION_EXISTS answer while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge-in: a UNRESOLVED_TRANSACTION_EXISTS answer to the network switch ends with a plain \"switch to onyx-1\" message",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 1 with a 1 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 1 with a 250 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 1 with a 2500 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 2 with a 1 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 2 with a 250 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 2 with a 2500 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 3 with a 1 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 3 with a 250 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 3 with a 2500 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 4 with a 1 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 4 with a 250 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 4 with a 2500 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 5 with a 1 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 5 with a 250 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "retry budget 5 with a 2500 ms base wait: waits grow linearly and stop at the budget",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"Failed to fetch\" while reading the account is retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"NetworkError when attempting to fetch resource.\" while reading the account is retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"request timeout\" while reading the account is retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"socket hang up ECONNRESET\" while reading the account is retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"upstream returned 502\" while reading the account is retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"HTTP 503 Service Unavailable\" while reading the account is retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"HTTP 504 Gateway Timeout\" while reading the account is retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"Load failed: timed out\" while reading the account is retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"User rejected\" while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"Cannot read properties of undefined\" while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"Extension context invalidated.\" while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a thrown \"Adena is locked\" while reading the account is not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"0ugnot\" reads as 0 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"1ugnot\" reads as 0.000001 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"199999ugnot\" reads as 0.199999 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"200000ugnot\" reads as 0.2 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"999999ugnot\" reads as 0.999999 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"1000000ugnot\" reads as 1 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"5000000ugnot\" reads as 5 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"10000000ugnot\" reads as 10 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"123456789ugnot\" reads as 123.456789 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"1000000000000ugnot\" reads as 1000000 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"42ufoo,3000000ugnot\" reads as 3 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"3000000ugnot,42ufoo\" reads as 3 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"\" reads as 0 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"ufoo\" reads as 0 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \"500000ugnot \" reads as 0.5 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "balance \" 700000ugnot\" reads as 0.7 GNOT after badge-in",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(1) with 30M gas: signed and included",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(1) with 30M gas: rejected by the player",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(1) with 30M gas: refused by the realm",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(1) with 30M gas: out of gas",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(1) with 30M gas: not enough GNOT for the fee",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(1) with 30M gas: testnet timed out after signing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(2) with 30M gas: signed and included",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(2) with 30M gas: rejected by the player",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(2) with 30M gas: refused by the realm",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(2) with 30M gas: out of gas",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(2) with 30M gas: not enough GNOT for the fee",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(2) with 30M gas: testnet timed out after signing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(3) with 30M gas: signed and included",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(3) with 30M gas: rejected by the player",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(3) with 30M gas: refused by the realm",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(3) with 30M gas: out of gas",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(3) with 30M gas: not enough GNOT for the fee",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Open(3) with 30M gas: testnet timed out after signing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c7, Dana Ruiz, 45) with 30M gas: signed and included",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c7, Dana Ruiz, 45) with 30M gas: rejected by the player",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c7, Dana Ruiz, 45) with 30M gas: refused by the realm",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c7, Dana Ruiz, 45) with 30M gas: out of gas",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c7, Dana Ruiz, 45) with 30M gas: not enough GNOT for the fee",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c7, Dana Ruiz, 45) with 30M gas: testnet timed out after signing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c12, Marcus Vance, 3) with 30M gas: signed and included",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c12, Marcus Vance, 3) with 30M gas: rejected by the player",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c12, Marcus Vance, 3) with 30M gas: refused by the realm",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c12, Marcus Vance, 3) with 30M gas: out of gas",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c12, Marcus Vance, 3) with 30M gas: not enough GNOT for the fee",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c12, Marcus Vance, 3) with 30M gas: testnet timed out after signing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(1) with 120M gas: signed and included",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(1) with 120M gas: rejected by the player",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(1) with 120M gas: refused by the realm",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(1) with 120M gas: out of gas",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(1) with 120M gas: not enough GNOT for the fee",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(1) with 120M gas: testnet timed out after signing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(2) with 150M gas: signed and included",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(2) with 150M gas: rejected by the player",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(2) with 150M gas: refused by the realm",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(2) with 150M gas: out of gas",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(2) with 150M gas: not enough GNOT for the fee",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.OpenArchive(2) with 150M gas: testnet timed out after signing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c1, R. Okafor, 9) with 30M gas: signed and included",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c1, R. Okafor, 9) with 30M gas: rejected by the player",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c1, R. Okafor, 9) with 30M gas: refused by the realm",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c1, R. Okafor, 9) with 30M gas: out of gas",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c1, R. Okafor, 9) with 30M gas: not enough GNOT for the fee",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign casefile.Accuse(c1, R. Okafor, 9) with 30M gas: testnet timed out after signing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument 1 is sent as the string \"1\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument 0 is sent as the string \"0\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument -3 is sent as the string \"-3\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument 45 is sent as the string \"45\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument 9007199254740992 is sent as the string \"9007199254740992\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument 1.5 is sent as the string \"1.5\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument true is sent as the string \"true\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument false is sent as the string \"false\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument \"Dana Ruiz\" is sent as the string \"Dana Ruiz\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument \"\" is sent as the string \"\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument \"  spaced  \" is sent as the string \"  spaced  \"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument \"O'Brien\" is sent as the string \"O'Brien\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument \"Zoë Ångström\" is sent as the string \"Zoë Ångström\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument \"名前\" is sent as the string \"名前\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument \"a,b\" is sent as the string \"a,b\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument \"line\\\\nbreak\" is sent as the string \"line\\\\nbreak\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument \"`code`\" is sent as the string \"`code`\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument \"<b>x</b>\" is sent as the string \"<b>x</b>\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument null is sent as the string \"null\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "argument undefined is sent as the string \"undefined\"",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"The network response has timed out.\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"network response timed out\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Request timed out\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"timeout of 10000ms exceeded\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Timeout\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"TIMEOUT\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Failed to fetch\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"failed to fetch\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"NetworkError when attempting to fetch resource.\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Network Error\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"network request failed\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"HTTP 502\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"502 Bad Gateway\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"503 Service Unavailable\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"HTTP 504\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Gateway Timeout 504\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"ECONNRESET\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"ECONNREFUSED 127.0.0.1:26657\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"connect ECONNABORTED\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"RPC timed out\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"read ETIMEDOUT\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"the rpc node did not answer: timed out\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Time out\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"net::ERR_NETWORK_CHANGED network\" is a testnet hiccup: retried, and the player is told to try again shortly",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"User rejected\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"User rejected the transaction\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Adena is locked\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"insufficient funds\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"out of gas\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Switch Adena to onyx-1 and try again\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"gas 1502 used\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"block 15025 height\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"casefile: only the detective can accuse\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"records: only Envydia systems may write records\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"invalid address\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"unknown realm\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Account mismatch\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"No account in Adena\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"This site is not authorized\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Unsupported request\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Invalid request format\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Another request is still open in Adena\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"aria: I'm sorry, I can't let you do that\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"badges: only the case office awards badges\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"case not found\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"already accused\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"seal mismatch\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"network not added\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"UNADDED_NETWORK\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"Unknown network\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"network already exists\" is not a testnet hiccup: never retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "available() is true when Adena is installed",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "available() is false when Adena is not installed",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "Adena installing after the page loaded is noticed without a reload",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a second badge-in refreshes the balance after a trip to the faucet",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "two wallets on one page keep their own address",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "signing uses the badged-in address as the caller, not whatever Adena has selected later",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "Adena disappearing (extension disabled) before signing is reported, not crashed on",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a wallet with no GetNetwork (older Adena) still switches to onyx-1",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "GetNetwork failing is treated as \"not on onyx-1\" and the switch still happens",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "AddNetwork failing does not hide the real switch result",
       "status": "pass"
     },
     {
