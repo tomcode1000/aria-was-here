@@ -1,0 +1,214 @@
+{
+  "total": 37,
+  "passed": 37,
+  "failed": 0,
+  "packages": [
+    {
+      "package": "r/ariawashere/aria",
+      "tests": 4
+    },
+    {
+      "package": "r/ariawashere/badges",
+      "tests": 5
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "tests": 14
+    },
+    {
+      "package": "r/ariawashere/facilities",
+      "tests": 4
+    },
+    {
+      "package": "r/ariawashere/records",
+      "tests": 10
+    }
+  ],
+  "tests": [
+    {
+      "package": "r/ariawashere/aria",
+      "name": "TestStrangerCannotCommandAria",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/aria",
+      "name": "TestLaunderHidesBehindFacilitiesButTrailNamesAria",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/aria",
+      "name": "TestPublicStatementLiesAndTheTrailDoesNot",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/aria",
+      "name": "TestSetOperator",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/badges",
+      "name": "TestWalletCannotAwardItself",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/badges",
+      "name": "TestOtherRealmCannotAward",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/badges",
+      "name": "TestCaseOfficeAwardsOncePerCase",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/badges",
+      "name": "TestLevels",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/badges",
+      "name": "TestLeaderboardOrder",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestSolvedCaseAwardsBadge",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestTrailNamesAriaBehindFacilities",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestWrongSuspectFails",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestRightSuspectWrongEvidenceFails",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestSealCannotBeChangedAfterAccusation",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestOnlyDetectiveCanAccuse",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestEvidenceMustBelongToCase",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestCannotAccuseTwice",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestOnlyOperatorSeeds",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestSeedRejectsBadSeal",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestClearanceGatesHigherLevels",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestRevealBeforeAccusationRefused",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestSealOfIsCaseInsensitiveOnName",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/casefile",
+      "name": "TestCaseJSONAndRender",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/facilities",
+      "name": "TestStrangerCannotSync",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/facilities",
+      "name": "TestOtherRealmCannotSync",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/facilities",
+      "name": "TestOperatorSyncCountsAndRenders",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/facilities",
+      "name": "TestSetOperator",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestWalletCannotWriteRecords",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestOperatorCannotWriteRecordsDirectly",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestDirectAmendTrailNamesAria",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestRoutineSyncTrailNamesFacilitiesOnly",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestOldValueIsKeptInTrail",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestCaseSeqsAreACopy",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestRejectsEmptyKeyAndLongValues",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestTrailJSON",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestRender",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestCountGrows",
+      "status": "pass"
+    }
+  ]
+}

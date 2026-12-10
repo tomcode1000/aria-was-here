@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+# gnokey keybases and any mnemonic must never be committed
+keys/
+*.mnemonic

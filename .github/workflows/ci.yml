@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  GNO_VERSION: v1.8.1 # the version the Onyx testnet runs
+
+jobs:
+  realms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install gno (official release, checksum-verified)
+        run: |
+          mkdir -p "$HOME/.gno/bin" /tmp/gnodl && cd /tmp/gnodl
+          base="https://github.com/gnolang/gno/releases/download/$GNO_VERSION"
+          curl -fsSL -o CHECKSUMS.txt "$base/CHECKSUMS.txt"
+          curl -fsSL -o gno_linux_amd64 "$base/gno_linux_amd64"
+          grep " gno_linux_amd64$" CHECKSUMS.txt | sha256sum -c -
+          install -m755 gno_linux_amd64 "$HOME/.gno/bin/gno"
+          echo "$HOME/.gno/bin" >> "$GITHUB_PATH"
+      - name: Gno standard library (GNOROOT) at the same tag
+        run: |
+          mkdir -p "$HOME/gno-src"
+          curl -fsSL "https://codeload.github.com/gnolang/gno/tar.gz/refs/tags/$GNO_VERSION" | tar -xz -C "$HOME/gno-src" --strip-components=1
+          echo "GNOROOT=$HOME/gno-src" >> "$GITHUB_ENV"
+      - name: Format
+        working-directory: gno
+        run: |
+          gno fmt -w ./...
+          git diff --exit-code
+      - name: Lint
+        working-directory: gno
+        run: gno lint ./...
+      - name: Tests
+        run: (cd gno && gno test ./... -v 2>&1) | tee /tmp/gno-test.txt
+      - name: Test summary must match the suite (feeds the README badge)
+        run: |
+          node scripts/test-summary.mjs < /tmp/gno-test.txt
+          git diff --exit-code docs/assets

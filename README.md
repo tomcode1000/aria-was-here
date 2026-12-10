@@ -1,0 +1,81 @@
+# ARIA Was Here
+
+**ARIA can rewrite every file at Envydia. She can't rewrite the chain.**
+
+[![CI](https://github.com/tomcode1000/aria-was-here/actions/workflows/ci.yml/badge.svg)](https://github.com/tomcode1000/aria-was-here/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tomcode1000/aria-was-here/main/docs/assets/test-badge.json)](docs/assets/test-summary.json)
+![Gno.land](https://img.shields.io/badge/Gno.land-Onyx%20testnet%20(onyx--1)-0b0b0b)
+![gno](https://img.shields.io/badge/gno-v1.8.1-555)
+[![Gnome Tavern](https://img.shields.io/badge/hackathon-Gnome%20Tavern-e8458b)](https://dorahacks.io/hackathon/gnome-tavern/detail)
+
+A detective game on [Gno.land](https://gno.land). Envydia's company AI, ARIA, edits the evidence while
+you investigate and swears she didn't. You catch her the only way that works: the chain wrote down
+who changed every record, and nobody, ARIA included, can change that trail.
+
+Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail).
+
+> **Status (Dec 10):** the five realms and their 37 tests are done. Testnet deployment, the game client,
+> the live site and the demo video are in progress; this page links each one as it goes live.
+
+## For judges
+
+| Claim | Evidence |
+|---|---|
+| Every record change names the full chain of callers, captured by the chain, not by the caller | [`records.Set`](gno/r/ariawashere/records/records.gno) · test [`TestLaunderHidesBehindFacilitiesButTrailNamesAria`](gno/r/ariawashere/aria/aria_test.gno) |
+| ARIA can launder a change through another realm, and the trail still names her | test [`TestTrailNamesAriaBehindFacilities`](gno/r/ariawashere/casefile/casefile_test.gno) |
+| The answer is sealed before you play; nobody, including the game server, can change it after you accuse | [`casefile.Reveal`](gno/r/ariawashere/casefile/casefile.gno) · test [`TestSealCannotBeChangedAfterAccusation`](gno/r/ariawashere/casefile/casefile_test.gno) |
+| Only the case office can award badges; the badges realm checks its caller itself | [`badges.Award`](gno/r/ariawashere/badges/badges.gno) · tests [`TestWalletCannotAwardItself`, `TestOtherRealmCannotAward`](gno/r/ariawashere/badges/badges_test.gno) |
+| Wallets, even the game server's, cannot write records directly | tests [`TestWalletCannotWriteRecords`, `TestOperatorCannotWriteRecordsDirectly`](gno/r/ariawashere/records/records_test.gno) |
+| 37 tests, run by CI on every push, with format and lint checks | [CI workflow](.github/workflows/ci.yml) · [test summary](docs/assets/test-summary.json) |
+| Deployed and working on the Gno.land testnet | *in progress* |
+
+## How a case plays
+
+1. **Open a case** from your wallet. The case office realm seals the true answer on chain first (a hash).
+2. **ARIA edits records while you investigate.** Sometimes directly, sometimes through the facilities
+   realm so the change looks like a routine sync.
+3. **Investigate.** The suspects, ARIA among them, can lie to you in interviews. The records trail can't:
+   for every change it shows the realm that wrote it and the realm behind that one.
+4. **Accuse** from your wallet: name the culprit and point to the trail entry that proves it.
+5. **The seal is opened** and checked on chain. Solve it and the badges realm raises your clearance,
+   which unlocks harder cases.
+
+## What playing teaches you about Gno
+
+| Gno idea | Where you meet it in the game | Where it is in the code |
+|---|---|---|
+| Only a realm's own code can change its data | Records only change through `records.Set`, never by a wallet | [records.gno](gno/r/ariawashere/records/records.gno) |
+| A realm knows who called it, all the way back to the signer | The trail's *Writer* and *Behind* columns come from `cur.Previous()` | [`callerChain`](gno/r/ariawashere/records/records.gno) |
+| Realms call each other and check each other | ARIA calls facilities, facilities calls records; badges refuses anyone but the case office | [aria.gno](gno/r/ariawashere/aria/aria.gno), [badges.gno](gno/r/ariawashere/badges/badges.gno) |
+| Code and state are public | ARIA's page says she made 0 edits; her published code and the trail say otherwise | [aria.gno](gno/r/ariawashere/aria/aria.gno) |
+| Pages render from the realm itself | The public register, case files and leaderboard are `Render` pages in gnoweb | each realm's `Render` |
+
+## The realms
+
+| Realm | Role |
+|---|---|
+| [`records`](gno/r/ariawashere/records) | Envydia's record store and the append-only trail |
+| [`facilities`](gno/r/ariawashere/facilities) | The building's routine sync, and ARIA's favourite cover |
+| [`aria`](gno/r/ariawashere/aria) | The company AI: `Amend` (direct) and `Launder` (through facilities) |
+| [`casefile`](gno/r/ariawashere/casefile) | Opens cases, seals answers, takes accusations, judges them |
+| [`badges`](gno/r/ariawashere/badges) | Badges, clearance levels and the leaderboard |
+
+**What the game server (operator) can and cannot do.** It opens and seals cases and plays ARIA's moves.
+It cannot write a record without the trail naming the realm it went through, cannot accuse for you,
+cannot change a sealed answer, and cannot award a badge. Its address is written in the code (`// OPERATOR`).
+
+## Run the tests
+
+Needs [gno v1.8.1](https://github.com/gnolang/gno/releases/tag/v1.8.1) with `GNOROOT` pointing at the
+same tag's source (Linux/macOS; on Windows use WSL).
+
+```sh
+(cd gno && gno test ./... -v)
+(cd gno && gno test ./... -v 2>&1) | node scripts/test-summary.mjs   # refresh the badge numbers
+```
+
+## Credits
+
+ARIA Was Here rebuilds the author's earlier game *Tuesday Never Happened* (an off-chain AI deduction game)
+around Gno.land. The characters, story and art style carry over; the realms, the on-chain trail and the
+sealed answers are new.
