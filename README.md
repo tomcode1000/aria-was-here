@@ -23,10 +23,17 @@ Start at the landing page (`/`), or go straight to the game at `/play`.
 AI can't hide behind another program. Four Gno skills, each one something you do to win: trace the caller
 chain, get refused by a realm's own permission check, read a realm's code from the chain, verify a sealed answer.
 
+**Why it matters:** AI agents are starting to act on chain, and they rarely act directly. They call a
+trusted contract, such as a treasury, a router or a maintenance job, and let that contract do the work. On most chains the
+record then shows the trusted contract, or the key that signed, and the agent behind it disappears. On
+Gno.land every realm call carries the full chain of callers, so a record can name the program behind the
+program. ARIA Was Here turns that into something you feel: she launders her edits through facilities, and
+the trail still says `Behind: aria`. If AI agents run things, this is how you audit them.
+
 Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail).
 
-> **Status (Dec 10):** all six realms are live on the Onyx testnet. The game plays end to end against them
-> locally, and the `archive` realm plays a whole case on chain with no server at all. The public site and the demo video are in progress; this page links each one as it goes live.
+> **Live on the Onyx testnet:** all six realms, with cases played and solved on chain ([saved runs](docs/runs/)).
+> The `archive` realm plays a whole case on chain with no server at all: [play it in gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive).
 
 ## For judges
 
