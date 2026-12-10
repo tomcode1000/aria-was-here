@@ -162,3 +162,63 @@ tr.rowlink:hover td { background: rgba(0,0,0,.07); }
 .seal-strip code { display: block; padding-right: 0; }
 #title .tag { margin-left: auto; margin-right: auto; }
 .accuse.warrant-body { align-items: stretch; gap: 6px; }
+
+/* ── title: what you'll learn ── */
+.learn { font: 15px/1.5 var(--mono); color: var(--grey); max-width: 640px; margin: -14px auto 22px; }
+.learn b { color: var(--paper); }
+
+/* ── briefing (plays while the case is sealed) ── */
+#intro:empty { display: none; }
+.intro { position: relative; background: var(--ink2); border: 2px solid var(--ink3); padding: 18px 22px 16px; max-width: 680px; margin: 0 auto 12px; text-align: left; box-shadow: 6px 6px 0 #000; }
+.intro .folder-tab { color: var(--ink); }
+.in-record { background: var(--paper); color: var(--ink); padding: 12px 16px; font: 18px/1.4 var(--type); box-shadow: 4px 4px 0 #000; }
+.in-record small { display: block; font: 11px var(--mono); letter-spacing: 1px; color: #555; margin-bottom: 4px; }
+.in-value { font-weight: bold; transition: color .2s; }
+.in-value.changed { color: var(--pink-ink); background: rgba(255,46,136,.18); padding: 0 4px; }
+.intro.jolt { animation: shake .3s steps(2) 2; }
+.in-caption { font: 16px/1.5 var(--mono); color: var(--paper); min-height: 1.5em; margin: 14px 0 6px; }
+.in-aria { font: 15px/1.5 var(--mono); color: #ffd9e8; border-left: 3px solid var(--pink); padding-left: 10px; margin: 8px 0; }
+.in-ledger table { width: 100%; border-collapse: collapse; font: 13px var(--mono); margin: 10px 0 4px; }
+.in-ledger th { text-align: left; color: var(--grey); font-weight: 400; border-bottom: 1px solid var(--ink3); padding: 4px 6px; }
+.in-ledger td { color: var(--paper); padding: 6px; border-bottom: 1px solid var(--ink3); }
+.in-ledger.caught .in-caught { color: #fff; background: var(--pink); font-weight: 600; animation: pulse .5s 4 alternate steps(2); }
+.in-lesson { font: 14px/1.5 var(--mono); color: var(--grey); margin: 6px 0; }
+.in-actions { margin-top: 12px; min-height: 10px; }
+.in-check { animation: pulse 1s infinite alternate steps(3); }
+.in-skip { position: absolute; right: 0; top: -30px; }
+#boot:has(#intro .intro) #title { display: none; }
+
+/* ── leads: one goal at a time ── */
+#leads { position: absolute; left: 12px; bottom: 56px; width: 300px; z-index: 8000; background: var(--ink); border: 2px solid var(--ink3); border-left: 4px solid var(--pink); padding: 8px 12px 10px; box-shadow: 4px 4px 0 #000; font-family: var(--mono); }
+#leads:empty { display: none; }
+.leads-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--grey); letter-spacing: 1px; }
+.leads-head b { color: var(--pink); font-weight: 600; }
+.leads-dots i { display: inline-block; width: 9px; height: 9px; margin-left: 4px; border: 1px solid var(--grey); }
+.leads-dots i.done { background: var(--grey); }
+.leads-dots i.on { background: var(--pink); border-color: var(--pink); }
+.leads-goal { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 4px 0 2px; color: var(--paper); font: 600 15px var(--mono); cursor: pointer; }
+.leads-goal:hover { color: var(--pink); }
+#leads small { display: block; color: var(--grey); font-size: 12px; line-height: 1.4; }
+#leads.advance { animation: leadin .6s steps(4); }
+#leads.pulse { animation: leadpulse .5s 6 alternate steps(2); }
+@keyframes leadin { from { transform: translateX(-24px); opacity: .2; } }
+@keyframes leadpulse { to { border-color: var(--pink); box-shadow: 0 0 18px var(--pink), 4px 4px 0 #000; } }
+
+/* ── the title drop: ARIA WAS HERE ── */
+.gotcha { position: fixed; inset: 0; z-index: 9500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: rgba(8,4,6,.72); pointer-events: none; text-align: center; }
+.gotcha-stamp { font: 72px/1 var(--pixel); color: var(--pink); border: 6px solid var(--pink); padding: 6px 22px; transform: rotate(-6deg); animation: stampin .35s cubic-bezier(.2,1.6,.4,1); text-shadow: 0 0 22px rgba(255,46,136,.6); }
+.gotcha p { font: 18px/1.5 var(--mono); color: var(--paper); margin: 14px 0 0; max-width: 620px; }
+.gotcha p.small { font-size: 15px; color: var(--grey); margin-top: 4px; }
+.gotcha.out { opacity: 0; transition: opacity .5s; }
+@keyframes stampin { from { transform: rotate(-6deg) scale(2.4); opacity: 0; } }
+
+/* ── seal screen: what you just learned ── */
+.lesson-card { margin-top: 22px; background: var(--paper); color: var(--ink); padding: 14px 20px; box-shadow: 6px 6px 0 #000; font: 15px/1.55 var(--mono); text-align: left; }
+.lesson-card h3 { font-family: var(--pixel); font-size: 22px; margin: 0 0 6px; letter-spacing: 1px; }
+.lesson-card p { margin: 6px 0; }
+.next-rung { font-weight: 600; color: var(--pink-ink); }
+
+@media (max-width: 760px) {
+  #leads { left: 8px; right: 8px; width: auto; bottom: 52px; }
+  .gotcha-stamp { font-size: 40px; }
+}

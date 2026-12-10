@@ -1,6 +1,6 @@
 {
-  "total": 107,
-  "passed": 107,
+  "total": 109,
+  "passed": 109,
   "failed": 0,
   "packages": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "package": "server (node)",
-      "tests": 41
+      "tests": 43
     }
   ],
   "tests": [
@@ -566,6 +566,16 @@
     {
       "package": "server (node)",
       "name": "after a live edit ARIA waits 42 to 65 seconds before the next one",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "the 15 minutes start when the player badges in, not while the briefing plays",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "ARIA does not edit anything while the player is still in the briefing",
       "status": "pass"
     }
   ]

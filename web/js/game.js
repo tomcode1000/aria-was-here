@@ -68,6 +68,7 @@ export function startGame(st, { register, mode }) {
     notes: '', drafts: [], aria: [], ariaBusy: false,
     startedAt: Date.now() - (ROUND_MS - (st.remainingMs ?? ROUND_MS)),
     penalty: 0, over: false,
+    caught: false, leadIdx: -1, leadAt: Date.now(), nudged: -1, warned: new Set(),
   };
   document.body.classList.add('playing');
   $('#boot').hidden = true;
@@ -101,6 +102,7 @@ export function startGame(st, { register, mode }) {
   });
   if (new URLSearchParams(location.search).has('demo')) installDemoHooks();
   openApp('case');
+  renderLeads();
   ariaPush(`Hi! I'm ARIA ✨ I run this building tonight. Every record here is stored on the Gno.land chain, so it's all verified and secure! Start with the badge kiosk in the lobby, then walk up to anyone and press E to talk.`);
   clearInterval(tickTimer);
   tickTimer = setInterval(tick, 1000);
@@ -450,7 +452,7 @@ const RENDER = {
     const imports = all.filter((e) => /night records/i.test(e.note) && !e.aria);
     const rows = S.showImport || f ? all : all.filter((e) => !imports.includes(e));
     const sel = S.ledger.find((e) => e.seq === S.ledgerSel);
-    const tr = (e) => el('tr', { class: `${e.seq === S.ledgerSel ? 'on' : ''}`, onclick: () => { S.ledgerSel = e.seq; sfx.blip(); refresh('ledger'); } },
+    const tr = (e) => el('tr', { class: `${e.seq === S.ledgerSel ? 'on' : ''}`, onclick: () => { S.ledgerSel = e.seq; sfx.blip(); refresh('ledger'); if (e.aria && !S.caught) gotHer(); } },
       el('td', {}, `#${e.seq}`), el('td', {}, e.height), el('td', {}, e.label), el('td', {}, e.was), el('td', {}, e.now),
       el('td', {}, realm(e.writer)), el('td', {}, realm(e.behind)));
     body.append(el('div', { class: 'ledger-app' },
@@ -614,6 +616,65 @@ async function ariaPush(text, silent = false) {
   if (!wins.aria) toast(text);
 }
 
+/* ───────────────────────── leads: one goal at a time ───────────────────────── */
+const LEADS = [
+  { label: 'Talk to a suspect', hint: 'Walk up to someone and press E. Ask where they were at 2 AM.',
+    done: () => Object.values(S.chats).some((c) => c.some((m) => m.role === 'them')), go: () => toast('Walk up to a suspect and press E.') },
+  { label: 'Check their story against the records', hint: 'Read the badge log and the mail. What doesn\'t match what they told you?',
+    done: () => S.viewed.has('badge') && [...S.viewed].some((v) => v.startsWith('email:')), go: () => openApp(S.viewed.has('badge') ? 'mail' : 'badge') },
+  { label: 'Catch ARIA in the ledger', hint: 'Open the ledger. Click an entry where ARIA is the WRITER or BEHIND it.',
+    done: () => S.caught, go: () => { S.ledgerFilter = null; openApp('ledger'); } },
+  { label: 'Sign the warrant', hint: 'Which of her edits framed someone? Name the real leaker and cite that edit.',
+    done: () => false, go: () => openApp('accuse') },
+];
+
+function renderLeads() {
+  if (!S || S.over) return;
+  const i = LEADS.findIndex((l) => !l.done());
+  if (i === S.leadIdx) return;
+  const advanced = S.leadIdx >= 0 && i > S.leadIdx;
+  S.leadIdx = i;
+  S.leadAt = Date.now();
+  const l = LEADS[i];
+  const box = $('#leads');
+  box.innerHTML = '';
+  box.append(
+    el('div', { class: 'leads-head' }, el('b', {}, `LEAD ${i + 1}/${LEADS.length}`), el('span', { class: 'leads-dots' }, LEADS.map((_, k) => el('i', { class: k < i ? 'done' : k === i ? 'on' : '' })))),
+    el('button', { class: 'leads-goal', onclick: () => { sfx.click(); l.go(); } }, l.label, ' →'),
+    el('small', {}, l.hint));
+  if (advanced) { sfx.success(); box.classList.remove('advance'); void box.offsetWidth; box.classList.add('advance'); }
+}
+
+// The title drop: the first time the player finds ARIA's name in the ledger.
+function gotHer() {
+  S.caught = true;
+  sfx.stamp();
+  eyeFlash(true);
+  screenGlitch(300);
+  const g = el('div', { class: 'gotcha' },
+    el('div', { class: 'gotcha-stamp glitch-text', 'data-text': 'ARIA WAS HERE' }, 'ARIA WAS HERE'),
+    el('p', {}, 'The chain wrote her name on that change. She can\'t erase it.'),
+    el('p', { class: 'small' }, 'Now: which of her edits framed someone? Check it against what the suspects told you.'));
+  document.body.append(g);
+  setTimeout(() => g.classList.add('out'), 3800);
+  setTimeout(() => g.remove(), 4400);
+  setTimeout(() => { if (S && !S.over) ariaPush(pick(['That\'s… a labelling glitch. Facilities must have mislabelled it ✨', 'Oh, that? Routine maintenance. Everyone does it ✨', 'I was helping! Records are better when I fix them 💅'])); }, 4600);
+  renderLeads();
+}
+
+// If the player stalls, ARIA taunts and the lead pulses. As time runs out, she gets smug.
+function nudge(left) {
+  if (S.leadIdx >= 0 && S.nudged !== S.leadIdx && Date.now() - S.leadAt > 120000) {
+    S.nudged = S.leadIdx;
+    const box = $('#leads');
+    box.classList.remove('pulse'); void box.offsetWidth; box.classList.add('pulse');
+    ariaPush(pick(['Stuck? I could just tell you who did it ✨ …I won\'t.', 'Take your time! The longer you look, the more I can tidy up ✨', 'You seem lost. Have you tried trusting me? 💅']));
+  }
+  for (const [ms, text] of [[300000, 'Five minutes left. I\'ve already written my report. You\'ll like the name I picked ✨'], [60000, 'One minute. My report is ready to file 💅']]) {
+    if (left < ms && !S.warned.has(ms)) { S.warned.add(ms); ariaPush(text); }
+  }
+}
+
 /* ───────────────────────── ARIA eye ───────────────────────── */
 function setupEye() {
   const eye = $('#eye');
@@ -658,6 +719,8 @@ function tick() {
   const elapsed = Date.now() - S.startedAt + S.penalty;
   const lvl = left < 180000 ? 4 : S.viewed.has('ledger') ? 3 : (S.ariaSeen || elapsed > 300000) ? 2 : 1;
   if (lvl !== sfx.intensity) sfx.setIntensity(lvl);
+  renderLeads();
+  nudge(left);
   if (left <= 0) timeUp();
 }
 
@@ -728,6 +791,7 @@ async function timeUp() {
 
 async function sealScreen(r, { accused = null, evidenceSeq = null, timedOut = false } = {}) {
   S.over = true;
+  $('#leads').innerHTML = '';
   clearInterval(tickTimer);
   clearInterval(pollTimer);
   sfx.setHeartbeat(0);
@@ -768,6 +832,16 @@ async function sealScreen(r, { accused = null, evidenceSeq = null, timedOut = fa
           el('span', {}, e.was, ' → ', el('span', { class: 'pink' }, e.now)),
           el('span', { class: 'fine' }, e.behind === 'aria' ? 'via facilities' : 'direct'),
           e.why ? el('em', {}, (e.isKey ? 'THE KEY EDIT. ' : '') + e.why) : null)))),
+    el('div', { class: 'lesson-card' },
+      el('h3', {}, 'What you just learned'),
+      el('p', {}, solved
+        ? 'You traced a forged record back to the program that really made it, even where ARIA hid behind Facilities.'
+        : `The forged record was entry #${r.keySeq}. Its ledger line named ARIA the whole time.`),
+      el('p', {}, 'On Gno.land every program (a ', el('b', {}, 'realm'), ') is told which program called it. The records realm writes that chain of callers next to every change, so the WRITER and BEHIND columns are filled in by the chain, never typed by anyone.'),
+      el('p', {}, 'The answer was sealed on chain before you started, so nobody, not even this game, could move it after you accused.'),
+      el('p', { class: 'next-rung' }, solved && r.clearance > S.level
+        ? `Unlocked: ${levels[r.clearance]}. ${r.clearance === 2 ? 'ARIA now hides her key edit behind Facilities. Only the BEHIND column gives her away.' : 'Every edit is laundered now. Trust nothing but the ledger.'}`
+        : solved ? 'Every case is new. Can you do it faster?' : 'Every case is new: different people, different lies. Start with the ledger this time.')),
     el('div', { class: 'stage-actions' },
       el('button', { class: 'btn big paper', onclick: () => location.reload() }, 'Next case'),
       el('a', { class: 'btn ghost', href: caseLink, target: '_blank', rel: 'noopener' }, '[ View on gnoweb ]'),

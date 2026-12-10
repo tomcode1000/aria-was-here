@@ -1,3 +1,4 @@
+import { playIntro } from './intro.js';
 import { startGame } from './game.js';
 import { api, shortAddr } from './api.js';
 import { wallet } from './wallet.js';
@@ -136,14 +137,21 @@ async function newCase(mode) {
       body = { mode: 'wallet', level, player: wallet.address, caseId: parseCaseId(data) };
     }
     const { sid } = await api('/api/case', body);
+    // The briefing plays while the chain work runs; BADGE IN appears once the case is sealed.
+    let markReady, markFailed;
+    const ready = new Promise((res, rej) => { markReady = res; markFailed = rej; });
+    const briefing = playIntro($('#intro'), ready);
     for (;;) {
       const s = await api('/api/state', { sid });
       drawSteps(s.steps);
-      if (s.status === 'ready') { clearInterval(spin); startGame(s, { register: REG, mode }); return; }
-      if (s.status === 'error') return fail(`Case office error: ${s.error}`);
+      if (s.status === 'ready') { clearInterval(spin); st.textContent = 'Case sealed on chain.'; markReady(); break; }
+      if (s.status === 'error') { markFailed(new Error(s.error)); $('#intro').innerHTML = ''; return fail(`Case office error: ${s.error}`); }
       await sleep(1500);
     }
+    await briefing;
+    startGame(await api('/api/state', { sid, begin: true }), { register: REG, mode });
   } catch (e) {
+    $('#intro').innerHTML = '';
     fail(String(e.message || e));
   }
 }

@@ -134,9 +134,15 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
     return hCache.h;
   }
 
-  async function state(sid, { viewed = [], room = null } = {}) {
+  async function state(sid, { viewed = [], room = null, begin = false } = {}) {
     const s = get(sid);
     if (!s) return null;
+    // The 15 minutes start when the player badges in, not while they read the briefing.
+    if (begin && s.status === 'ready' && !s.begun) {
+      s.begun = true;
+      s.startedAt = now();
+      s.nextAt = now() + rand(40000, 50000);
+    }
     for (const k of viewed.slice(0, 60)) s.viewed.add(String(k));
     s.room = room;
     const out = view(s);

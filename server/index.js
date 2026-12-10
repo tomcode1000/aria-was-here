@@ -116,7 +116,7 @@ const routes = {
     const s = game.start({ level: body.level, mode, player: body.player, caseId: body.caseId });
     return { sid: s.sid };
   },
-  'POST /api/state': async (req, body) => (await game.state(body.sid, { viewed: Array.isArray(body.viewed) ? body.viewed : [], room: body.room ?? null })) || [404, { error: 'no such session' }],
+  'POST /api/state': async (req, body) => (await game.state(body.sid, { viewed: Array.isArray(body.viewed) ? body.viewed : [], room: body.room ?? null, begin: body.begin === true })) || [404, { error: 'no such session' }],
   'POST /api/ask': async (req, body) => {
     if (!allow('llm', req)) return [429, { error: 'Slow down, detective — try again in a bit.' }];
     return game.askSuspect(body.sid, body.suspect, body.history);

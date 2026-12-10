@@ -244,3 +244,26 @@ test('after a live edit ARIA waits 42 to 65 seconds before the next one', async 
   await env.game.tick();
   assert.equal(env.chain.trail.length, n + 1);
 });
+
+test('the 15 minutes start when the player badges in, not while the briefing plays', async () => {
+  const env = setup();
+  const s = await ready(env);
+  env.clock.advance(90_000); // reading the briefing
+  const st = await env.game.state(s.sid, { begin: true });
+  assert.equal(st.remainingMs, ROUND_MS);
+  env.clock.advance(30_000);
+  const again = await env.game.state(s.sid, { begin: true }); // a second begin does not reset the clock
+  assert.equal(again.remainingMs, ROUND_MS - 30_000);
+});
+
+test('ARIA does not edit anything while the player is still in the briefing', async () => {
+  const env = setup();
+  const s = await ready(env);
+  await env.game.state(s.sid, { viewed: ['badge', 'email:e1', 'email:e3', 'email:e4'] });
+  const n = env.chain.trail.length;
+  env.clock.advance(30_000);
+  await env.game.state(s.sid, { begin: true });
+  env.clock.advance(30_000);
+  await env.game.tick();
+  assert.equal(env.chain.trail.length, n, 'her first live edit waits 40 s from badge-in');
+});

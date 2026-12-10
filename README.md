@@ -12,10 +12,19 @@ A detective game on [Gno.land](https://gno.land). Envydia's company AI, ARIA, ed
 you investigate and swears she didn't. You catch her the only way that works: the chain wrote down
 who changed every record, and nobody, ARIA included, can change that trail.
 
+**Play it in three steps (15 minutes):**
+1. **Watch ARIA change a record** in the 30-second briefing, then check the ledger and see her name in it.
+2. **Investigate:** talk to three suspects, read the badge log and the mail. ARIA keeps editing them while you play.
+3. **Find the edit that framed someone, and sign the warrant.** The answer was sealed on chain before you started.
+
+**What you learn:** on Gno.land every program (a *realm*) knows who called it, so the chain can write down
+who changed each record, even when the change is hidden behind another program.
+
 Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail).
 
-> **Status (Dec 10):** the five realms are live on the Onyx testnet, and the game plays end to end against them
-> locally (86 tests). The public site and the demo video are in progress; this page links each one as it goes live.
+> **Status (Dec 10):** five realms are live on the Onyx testnet and the game plays end to end against them
+> locally. A sixth realm, `archive` (a case played and judged entirely on chain, no server), is written and
+> tested and is next to deploy. The public site and the demo video are in progress; this page links each one as it goes live.
 
 ## For judges
 
@@ -28,7 +37,8 @@ Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tave
 | Wallets, even the game server's, cannot write records directly | tests [`TestWalletCannotWriteRecords`, `TestOperatorCannotWriteRecordsDirectly`](gno/r/ariawashere/records/records_test.gno) |
 | The browser never holds the answer: the game server builds every AI prompt and keeps the salt; what it sends the page is checked for secrets | [`server/game.js`](server/game.js) · test [`the state sent to the browser never contains the answer`](tests/game.test.js) |
 | The documents you read are the chain's records: badge rows as text, emails and clues as sha256 fingerprints you can hash in your browser | [`server/evidence.js`](server/evidence.js) · [tests](tests/evidence.test.js) |
-| 86 tests (45 realm tests in Gno, 41 game server tests in Node), run by CI on every push, with format, lint and CodeQL | [CI workflow](.github/workflows/ci.yml) · [CodeQL](.github/workflows/codeql.yml) | [CI workflow](.github/workflows/ci.yml) · [test summary](docs/assets/test-summary.json) |
+| 109 tests (66 realm tests in Gno, 43 game server tests in Node), run by CI on every push, with format, lint and CodeQL | [CI workflow](.github/workflows/ci.yml) · [CodeQL](.github/workflows/codeql.yml) · [test summary](docs/assets/test-summary.json) |
+| Archive mode: a case staged inside the player's own transaction and judged by contract rule, with no server, seal or operator | [`casefile.OpenArchive`](gno/r/ariawashere/casefile/casefile.gno) · [`archive.Stage`](gno/r/ariawashere/archive/archive.gno) · [21 tests](gno/r/ariawashere/archive/archive_test.gno) |
 | Deployed on the Gno.land testnet (Onyx), every upload recorded | [deployments/onyx-1.json](deployments/onyx-1.json) · gnoweb: [register](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/casefile) · [records trail](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/records) · [ARIA's statement](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria) · [badges](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/badges) |
 | A full case played on the live testnet: opened, record synced, ARIA launders a change through facilities, answer sealed, accused, revealed and solved; the trail read back from the chain names ARIA behind facilities | [saved run, 6 transactions + read-back](docs/runs/2026-12-10T11-44-18Z-live-case.json) · [case c4 on gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/casefile:case/c4) · [script](scripts/live-case.sh) · played on the first deployment, [onyx-1-awh.json](deployments/onyx-1-awh.json) |
 | Played in the browser on the live testnet: case c2 solved from the ledger (ARIA's key edit, entry #45); case c3 shows ARIA's live edits at Analyst level, some direct and some laundered through facilities | [c2 as the chain holds it](docs/runs/2026-12-10-case-c2.json) · [c3](docs/runs/2026-12-10-case-c3.json) · [export script](scripts/export-case.mjs) |
@@ -64,6 +74,7 @@ Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tave
 | [`aria`](gno/r/ariawashere/aria) | The company AI: `Amend` (direct) and `Launder` (through facilities) |
 | [`casefile`](gno/r/ariawashere/casefile) | Opens cases, seals answers, takes accusations, judges them |
 | [`badges`](gno/r/ariawashere/badges) | Badges, clearance levels and the leaderboard |
+| [`archive`](gno/r/ariawashere/archive) | CASE 00 written into the chain, so a case can be played and judged in gnoweb with no game server (generated from [`server/case00.js`](server/case00.js); CI checks it stays in step) |
 
 **What the game server (operator) can and cannot do.** It opens and seals cases and plays ARIA's moves.
 It cannot write a record without the trail naming the realm it went through, cannot accuse for you,
