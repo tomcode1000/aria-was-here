@@ -12,8 +12,8 @@ A detective game on [Gno.land](https://gno.land). Envydia's company AI, ARIA, ed
 you investigate and swears she didn't. You catch her the only way that works: the chain wrote down
 who changed every record, and nobody, ARIA included, can change that trail.
 
-**Play it in three steps. No wallet needed, no time limit:**
-Start at the landing page (`/`), or go straight to the game at `/play` and press **Play now**.
+**Play it in three steps, with no time limit:**
+Start at the landing page (`/`), or go straight to the game at `/play`. Badge in with Adena, or press **No wallet? Play now**.
 
 1. **Watch ARIA change a record** in the 30-second briefing, then check the ledger and see her name in it.
 2. **Investigate:** talk to three suspects, read the badge log and the mail. ARIA keeps editing them while you play.
@@ -120,9 +120,9 @@ GNOKEY_NAME=awh-operator GNOKEY_PASSFILE=~/.awh/keypass npm start   # http://loc
 
 Each case is one set of transactions: `casefile.Open` → `facilities.SyncAll` (the night's records) →
 ARIA's key edit → `casefile.Seed` (the sealed answer) → ARIA's live edits → `casefile.Accuse` → `casefile.Reveal`.
-Two ways to play. **No wallet:** press Play now and the game server signs these transactions for you, at Visitor
-level. **With [Adena](https://www.adena.app/):** you sign `Open` and `Accuse` yourself, the badge goes to your address,
-and your clearance unlocks the Analyst and Inspector cases.
+Two ways to play. **With [Adena](https://www.adena.app/):** you sign `Open` and `Accuse` yourself, the badge goes to your
+address, and your clearance unlocks the Analyst and Inspector cases. **No wallet:** the game server signs these
+transactions for you, at Visitor level.
 
 ## Host it
 

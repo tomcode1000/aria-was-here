@@ -254,7 +254,7 @@ tr.rowlink:hover td { background: rgba(0,0,0,.07); }
 .skill-row.got { color: var(--ink); }
 .skill-row.got span { color: var(--pink-ink); font-weight: 700; }
 
-/* ── play now first, Adena to keep your badge ── */
+/* ── Adena first, no-wallet play right under it ── */
 .bi-why { color: var(--grey); font-size: 12px; text-align: center; margin: -2px 0 2px; line-height: 1.45; }
 #bi-caption a { color: var(--paper); }
 #btn-guest { align-self: center; }

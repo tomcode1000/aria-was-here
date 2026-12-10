@@ -92,7 +92,7 @@ function caption() {
   if (REG.stale && wallet.address) {
     cap.innerHTML = `Badged in as <b>${shortAddr(wallet.address)}</b>. The ${REG.chainid} testnet is not answering right now, so cases can't open. This page retries by itself.`;
   } else if (!wallet.available() && PHONE) {
-    cap.innerHTML = `Adena, the Gno.land wallet, runs on desktop browsers for now (Chrome, Brave, Edge, Firefox). On this phone, press Play now above; badge in from a computer to keep your badge.`;
+    cap.innerHTML = `Adena, the Gno.land wallet, runs on desktop browsers for now (Chrome, Brave, Edge, Firefox). On this phone, press "No wallet? Play now" below; badge in from a computer to keep your badge.`;
   } else if (!wallet.available()) {
     cap.innerHTML = `To keep your badge: Adena is a free browser extension, about a minute to set up, and testnet GNOT is free at <a href="${FAUCET}" target="_blank" rel="noopener">faucet.gno.land</a>.`;
   } else if (!wallet.address) {
