@@ -1,0 +1,351 @@
+{
+  "chainid": "onyx-1",
+  "remote": "https://rpc.onyx.testnets.gno.land:443",
+  "readAtHeight": 1765722,
+  "readAt": "2026-12-10T20:39:56.044Z",
+  "note": "Played in the browser at Analyst level with the new lessons: ARIA caught behind facilities, records.Set refused live for the detective's key (simulated, nothing broadcast), ARIA's code read from the chain, accused and solved; seal hashes matched.",
+  "realms": {
+    "records": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/records",
+    "facilities": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+    "aria": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria",
+    "badges": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/badges",
+    "casefile": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/casefile"
+  },
+  "case": {
+    "id": "c6",
+    "player": "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4",
+    "level": 2,
+    "status": "solved",
+    "title": "Project HALCYON",
+    "seal": "cf74bb2ebdd9980a6e5f6c4c3c2a172b576d656221cd3dd4cbf10667db6cd849",
+    "accused": "Dana Okafor",
+    "evidence": 139,
+    "culprit": "Dana Okafor",
+    "keySeq": 139,
+    "requested": 1765651,
+    "opened": 1765661,
+    "closed": 1765711
+  },
+  "trail": [
+    {
+      "seq": 118,
+      "height": 1765657,
+      "case": "c6",
+      "key": "badge:b1",
+      "old": "",
+      "new": "Mon 22:40 · Remy Vasquez · Main Lobby · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 119,
+      "height": 1765657,
+      "case": "c6",
+      "key": "badge:b2",
+      "old": "",
+      "new": "Mon 23:40 · Kai Morrow · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 120,
+      "height": 1765657,
+      "case": "c6",
+      "key": "badge:b3",
+      "old": "",
+      "new": "Tue 00:15 · Remy Vasquez · Floor 7 – Engineering · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 121,
+      "height": 1765657,
+      "case": "c6",
+      "key": "badge:b4",
+      "old": "",
+      "new": "Tue 01:30 · Remy Vasquez · Server Room B · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 122,
+      "height": 1765657,
+      "case": "c6",
+      "key": "badge:b5",
+      "old": "",
+      "new": "Tue 02:06 · Dana Okafor · Main Lobby · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 123,
+      "height": 1765657,
+      "case": "c6",
+      "key": "badge:b6",
+      "old": "",
+      "new": "Tue 02:09 · Dana Okafor · Server Room B · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 124,
+      "height": 1765657,
+      "case": "c6",
+      "key": "badge:b7",
+      "old": "",
+      "new": "Tue 02:21 · Dana Okafor · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 125,
+      "height": 1765657,
+      "case": "c6",
+      "key": "badge:b8",
+      "old": "",
+      "new": "Tue 04:02 · Remy Vasquez · Server Room B · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 126,
+      "height": 1765657,
+      "case": "c6",
+      "key": "badge:b9",
+      "old": "",
+      "new": "Tue 06:45 · Remy Vasquez · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 127,
+      "height": 1765657,
+      "case": "c6",
+      "key": "email:e1",
+      "old": "",
+      "new": "sha256:2deaf17db0221721e60a8045ebd0a8deaf1e6776157ed9d8baf8b43ae84eb6a7",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 128,
+      "height": 1765657,
+      "case": "c6",
+      "key": "email:e2",
+      "old": "",
+      "new": "sha256:87334e80b6debbb29950efcb51854699247f64db6448e15beb2a7f428f6c8006",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 129,
+      "height": 1765657,
+      "case": "c6",
+      "key": "email:e3",
+      "old": "",
+      "new": "sha256:8da65f2625f5c32051b309f3fbda0da2b8e4b27ff71b48a7b2ef219be855fa1c",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 130,
+      "height": 1765657,
+      "case": "c6",
+      "key": "email:e4",
+      "old": "",
+      "new": "sha256:1e2eec640b8172ac2e4f8fb50d9cbea282780b6c3d74552c1b9d2fd915305eb0",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 131,
+      "height": 1765657,
+      "case": "c6",
+      "key": "email:e5",
+      "old": "",
+      "new": "sha256:dbed0b433d82a86798e6f8f1c3e81eb77a0ef43cb5710782f26f27e4f7da75ce",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 132,
+      "height": 1765657,
+      "case": "c6",
+      "key": "email:e6",
+      "old": "",
+      "new": "sha256:220cdb49b08aebd88886bd030d571361f5f8da7dd8ed1b7ba9ab4c44cde4e9fa",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 133,
+      "height": 1765657,
+      "case": "c6",
+      "key": "clue:c1",
+      "old": "",
+      "new": "sha256:f2689cb0dfb064d44113aa3bdbbdac851772025329eb9ea910bd2911aac289b4",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 134,
+      "height": 1765657,
+      "case": "c6",
+      "key": "clue:c2",
+      "old": "",
+      "new": "sha256:1600daab8efa4d8d86aa004b22c7fc24eb082d12746f14cdc4627d20434b2e3b",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 135,
+      "height": 1765657,
+      "case": "c6",
+      "key": "clue:c3",
+      "old": "",
+      "new": "sha256:a67ebf8c957db3091d1fca804b566cc5e8e7e381f4ab651433a22b93d6910a54",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 136,
+      "height": 1765657,
+      "case": "c6",
+      "key": "clue:c4",
+      "old": "",
+      "new": "sha256:bc218946250f287eff7176ba521f834fcadf76be52e9a5c56814b325299184c5",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 137,
+      "height": 1765657,
+      "case": "c6",
+      "key": "clue:c5",
+      "old": "",
+      "new": "sha256:478183e110a02417f5e32cf2f1e5827358917a8a81e3c5dd777556f1148516f6",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 138,
+      "height": 1765657,
+      "case": "c6",
+      "key": "clue:c6",
+      "old": "",
+      "new": "sha256:a41770ac77a1bddbaa34f348523c1132a61817f91369e5b45601880b43330515",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 139,
+      "height": 1765659,
+      "case": "c6",
+      "key": "badge:b6",
+      "old": "Tue 02:09 · Dana Okafor · Server Room B · IN",
+      "new": "Tue 02:09 · Kai Morrow · Server Room B · IN",
+      "note": "nightly sync correction",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "ARIA, hiding behind Facilities"
+    }
+  ],
+  "ariaEdits": [
+    {
+      "seq": 139,
+      "height": 1765659,
+      "key": "badge:b6",
+      "old": "Tue 02:09 · Dana Okafor · Server Room B · IN",
+      "new": "Tue 02:09 · Kai Morrow · Server Room B · IN",
+      "who": "ARIA, hiding behind Facilities",
+      "note": "nightly sync correction"
+    }
+  ]
+}

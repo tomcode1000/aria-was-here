@@ -68,7 +68,7 @@ export function startGame(st, { register, mode }) {
     notes: '', drafts: [], aria: [], ariaBusy: false,
     startedAt: Date.now() - (ROUND_MS - (st.remainingMs ?? ROUND_MS)),
     penalty: 0, over: false,
-    caught: false, leadIdx: -1, leadAt: Date.now(), nudged: -1, warned: new Set(),
+    caught: false, triedWrite: false, readCode: false, leadIdx: -1, leadAt: Date.now(), nudged: -1, warned: new Set(),
   };
   document.body.classList.add('playing');
   $('#boot').hidden = true;
@@ -157,6 +157,7 @@ const APPS = {
   inspect: { icon: '⌕', label: 'Inspect', title: 'EVIDENCE', w: 440, h: 340, dock: 'right', skin: 'card' },
   mail: { icon: '✉', label: 'Mail', title: 'MAIL ARCHIVE · MON/TUE', w: 680, h: 470, skin: 'paper' },
   badge: { icon: '⌸', label: 'Badge log', title: 'BADGE ACCESS LOG · HQ', w: 600, h: 460, skin: 'paper' },
+  source: { icon: '{}', label: 'Her code', title: 'ARIA\'S CODE · READ FROM GNO.LAND', w: 680, h: 540, skin: 'ledger' },
   accuse: { icon: '⚖', label: 'Warrant', title: 'WARRANT OF ACCUSATION', w: 640, h: 640, skin: 'paper warrant' },
 };
 
@@ -303,6 +304,7 @@ function ledgerBtn(filter, label) {
 
 /* ───────────────────────── apps ───────────────────────── */
 const RENDER = {
+  source: (body) => renderSource(body),
   case(body) {
     const c = S.pub;
     body.innerHTML = '';
@@ -434,7 +436,8 @@ const RENDER = {
     };
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); else if (e.key.length === 1) sfx.key(); });
     body.append(el('div', { class: 'aria-app' },
-      el('div', { class: 'aria-hero' }, el('div', { class: 'aria-orb' }), el('div', {}, el('b', {}, 'ARIA v5.0'), el('small', {}, 'Record amendments by ARIA today: 0 ✓'))),
+      el('div', { class: 'aria-hero' }, el('div', { class: 'aria-orb' }), el('div', {}, el('b', {}, 'ARIA v5.0'), el('small', {}, 'Record amendments by ARIA today: 0 ✓')),
+        el('button', { class: 'btn ghost small read-code', title: 'Her program is public on Gno.land', onclick: () => openApp('source') }, '{ } READ HER CODE')),
       log,
       el('div', { class: 'quick' },
         el('button', { class: 'btn ghost', onclick: () => send('Summarize all my interviews so far.') }, 'Summarize interviews'),
@@ -515,6 +518,11 @@ function entryDetail(e) {
       const h = 'sha256:' + await sha256(e.nowText);
       check.textContent = ` Your browser got ${h.slice(7, 19)}…  ${h === e.nowFp ? '= the fingerprint on chain ✓' : `≠ the chain's ${String(e.nowFp).slice(7, 19)}… ✗`}`;
     } }, 'Hash this text in my browser'), check));
+  }
+  if (e.aria) {
+    const out = el('div', { class: 'try-write', hidden: !S.tryResult || S.tryResult.seq !== e.seq });
+    if (S.tryResult && S.tryResult.seq === e.seq) fillTry(out, S.tryResult);
+    box.append(el('p', {}, el('button', { class: 'btn ghost small', onclick: () => tryWrite(e, out) }, '↶ Put it back yourself')), out);
   }
   box.append(el('div', { class: 'detail-actions' },
     el('button', { class: 'btn', onclick: () => { S.warrant.evidence = e.seq; openApp('accuse'); refresh('accuse'); } }, 'Cite as evidence'),
@@ -624,22 +632,28 @@ const LEADS = [
     done: () => S.viewed.has('badge') && [...S.viewed].some((v) => v.startsWith('email:')), go: () => openApp(S.viewed.has('badge') ? 'mail' : 'badge') },
   { label: 'Catch ARIA in the ledger', hint: 'Open the ledger. Click an entry where ARIA is the WRITER or BEHIND it.',
     done: () => S.caught, go: () => { S.ledgerFilter = null; openApp('ledger'); } },
+  { level: 2, label: 'Put her edit back yourself', hint: 'Open one of ARIA\'s ledger entries and press PUT IT BACK. Read what the chain says.',
+    done: () => S.triedWrite, go: () => { S.ledgerFilter = null; openApp('ledger'); } },
+  { level: 3, label: 'Read ARIA\'s code', hint: 'Her page says she made 0 edits. Open ARIA and press READ HER CODE.',
+    done: () => S.readCode, go: () => openApp('source') },
   { label: 'Sign the warrant', hint: 'Which of her edits framed someone? Name the real leaker and cite that edit.',
     done: () => false, go: () => openApp('accuse') },
 ];
+const leadsFor = () => LEADS.filter((l) => !l.level || l.level === S.level);
 
 function renderLeads() {
   if (!S || S.over) return;
-  const i = LEADS.findIndex((l) => !l.done());
+  const leads = leadsFor();
+  const i = leads.findIndex((l) => !l.done());
   if (i === S.leadIdx) return;
   const advanced = S.leadIdx >= 0 && i > S.leadIdx;
   S.leadIdx = i;
   S.leadAt = Date.now();
-  const l = LEADS[i];
+  const l = leads[i];
   const box = $('#leads');
   box.innerHTML = '';
   box.append(
-    el('div', { class: 'leads-head' }, el('b', {}, `LEAD ${i + 1}/${LEADS.length}`), el('span', { class: 'leads-dots' }, LEADS.map((_, k) => el('i', { class: k < i ? 'done' : k === i ? 'on' : '' })))),
+    el('div', { class: 'leads-head' }, el('b', {}, `LEAD ${i + 1}/${leads.length}`), el('span', { class: 'leads-dots' }, leads.map((_, k) => el('i', { class: k < i ? 'done' : k === i ? 'on' : '' })))),
     el('button', { class: 'leads-goal', onclick: () => { sfx.click(); l.go(); } }, l.label, ' →'),
     el('small', {}, l.hint));
   if (advanced) { sfx.success(); box.classList.remove('advance'); void box.offsetWidth; box.classList.add('advance'); }
@@ -648,6 +662,7 @@ function renderLeads() {
 // The title drop: the first time the player finds ARIA's name in the ledger.
 function gotHer() {
   S.caught = true;
+  setTimeout(() => learn('chain'), 4500);
   sfx.stamp();
   eyeFlash(true);
   screenGlitch(300);
@@ -673,6 +688,72 @@ function nudge(left) {
   for (const [ms, text] of [[300000, 'Five minutes left. I\'ve already written my report. You\'ll like the name I picked ✨'], [60000, 'One minute. My report is ready to file 💅']]) {
     if (left < ms && !S.warned.has(ms)) { S.warned.add(ms); ariaPush(text); }
   }
+}
+
+/* ───────────────────────── Gno skills: four ideas, each learned by doing ───────────────────────── */
+const SKILLS = [
+  { id: 'chain', name: 'A program can see who called it, all the way back', how: 'You found ARIA behind the program that made the change.' },
+  { id: 'perm', name: 'Programs decide who may call them', how: 'The records realm refused your write: only Envydia\'s programs may change a record.' },
+  { id: 'code', name: 'The code is public: read it, don\'t trust it', how: 'Her page prints 0 edits. Her code counts every one.' },
+  { id: 'seal', name: 'Commit first, reveal later', how: 'The answer was hashed on chain before you played, and your browser checked it.' },
+];
+const learned = () => { try { return new Set(JSON.parse(localStorage.getItem('awh.skills') || '[]')); } catch { return new Set(); } };
+function learn(id) {
+  const have = learned();
+  if (have.has(id)) return;
+  have.add(id);
+  try { localStorage.setItem('awh.skills', JSON.stringify([...have])); } catch { /* private mode */ }
+  const k = SKILLS.find((x) => x.id === id);
+  const box = $('#skill');
+  box.innerHTML = '';
+  box.append(el('small', {}, `GNO SKILL LEARNED · ${have.size}/${SKILLS.length}`), el('b', {}, k.name));
+  box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+  sfx.success();
+  setTimeout(() => box.classList.remove('show'), 5200);
+}
+
+async function tryWrite(e, out) {
+  out.hidden = false;
+  out.innerHTML = '';
+  out.append(el('p', { class: 'mono small' }, `Sending records.Set for #${e.seq} from your key… (simulated: nothing is spent)`));
+  let r;
+  try { r = await api('/api/try-write', { sid: S.sid, seq: e.seq }); } catch (err) { r = { error: err.message }; }
+  if (!S || S.over) return;
+  S.tryResult = { ...r, seq: e.seq };
+  fillTry(out, S.tryResult);
+  if (r.refused) { sfx.error(); S.triedWrite = true; setTimeout(() => learn('perm'), 1200); renderLeads(); }
+}
+
+function fillTry(out, r) {
+  out.innerHTML = '';
+  if (r.error) { out.append(el('p', { class: 'mono small' }, `The chain did not answer: ${r.error}. Try again in a moment.`)); return; }
+  if (!r.refused) { out.append(el('p', { class: 'mono small' }, 'The chain accepted it. That should not happen: please report it.')); return; }
+  out.append(
+    el('div', { class: 'refusal' }, el('small', {}, `✗ REFUSED BY THE CHAIN · ${r.call}`), el('code', {}, r.message)),
+    el('p', { class: 'small' }, 'Programs on Gno.land decide who may call them. ', el('b', {}, 'records'), ' only takes changes from Envydia\'s own programs, never from a wallet, not even yours. So ARIA had to go through one of them, and that is why the chain could write her name down.'));
+}
+
+let sourceCache = null;
+function renderSource(body) {
+  body.innerHTML = '';
+  if (!sourceCache) {
+    body.append(el('p', { class: 'mono small pad' }, 'Reading aria.gno from the chain…'));
+    api('/api/source', { realm: 'aria' }).then((r) => { sourceCache = r; refresh('source'); }).catch((err) => {
+      body.innerHTML = '';
+      body.append(el('p', { class: 'mono small pad' }, `The chain did not answer: ${err.message}`));
+    });
+    return;
+  }
+  const lines = sourceCache.source.split('\n');
+  const hot = (l) => /edits\+\+|_ = edits|amendments by ARIA today|^func (Launder|Amend|Act)\b/.test(l.trim());
+  const pre = el('div', { class: 'src scroll-keep' }, lines.map((l, i) => el('div', { class: `src-line ${hot(l) ? 'hot' : ''}` }, el('i', {}, String(i + 1)), el('span', {}, l || ' '))));
+  body.append(el('div', { class: 'source-app' },
+    el('p', { class: 'ledger-key' }, 'Read just now from the chain: ', el('code', {}, `${sourceCache.path}/${sourceCache.file}`), '. Every realm\'s code is public on Gno.land, and it is the code that runs.'),
+    pre,
+    el('p', { class: 'src-verdict' }, 'Her page prints a fixed ', el('b', {}, '0'), '. Her code adds one on every edit (', el('code', {}, 'edits++'), ') and keeps the number to herself. On Gno.land you can check what a program does, not just what it says.')));
+  const first = pre.querySelector('.hot');
+  if (first) setTimeout(() => { pre.scrollTop = first.offsetTop - 80; }, 0);
+  if (!S.readCode) { S.readCode = true; setTimeout(() => learn('code'), 1500); renderLeads(); }
 }
 
 /* ───────────────────────── ARIA eye ───────────────────────── */
@@ -817,6 +898,7 @@ async function sealScreen(r, { accused = null, evidenceSeq = null, timedOut = fa
       strip(`Seal stored on chain at block ${c.opened}, before you started`, r.seal),
       strip(`Hash of the revealed answer, computed in your browser: ${r.culprit.toLowerCase()} | ${r.keySeq} | ${r.salt}`, mine, mine === r.seal ? 'match' : 'nomatch'),
       el('div', { class: `big-stamp ${solved ? 'win' : 'lose'}` }, timedOut ? 'TIME UP' : solved ? 'SOLVED' : r.verdict === 'expired' ? 'EXPIRED' : 'FAILED')),
+    (mine === r.seal ? (setTimeout(() => learn('seal'), 2500), null) : null),
     el('p', { class: 'seal-match' }, mine === r.seal ? '✓ The two hashes match: the answer was fixed before you played. Nobody changed it after your accusation.' : '✗ The hashes do not match.'),
     el('div', { class: 'seal-row' },
       el('div', { class: 'folder-card' },
@@ -838,7 +920,7 @@ async function sealScreen(r, { accused = null, evidenceSeq = null, timedOut = fa
         ? 'You traced a forged record back to the program that really made it, even where ARIA hid behind Facilities.'
         : `The forged record was entry #${r.keySeq}. Its ledger line named ARIA the whole time.`),
       el('p', {}, 'On Gno.land every program (a ', el('b', {}, 'realm'), ') is told which program called it. The records realm writes that chain of callers next to every change, so the WRITER and BEHIND columns are filled in by the chain, never typed by anyone.'),
-      el('p', {}, 'The answer was sealed on chain before you started, so nobody, not even this game, could move it after you accused.'),
+      skillList(mine === r.seal),
       el('p', { class: 'next-rung' }, solved && r.clearance > S.level
         ? `Unlocked: ${levels[r.clearance]}. ${r.clearance === 2 ? 'ARIA now hides her key edit behind Facilities. Only the BEHIND column gives her away.' : 'Every edit is laundered now. Trust nothing but the ledger.'}`
         : solved ? 'Every case is new. Can you do it faster?' : 'Every case is new: different people, different lies. Start with the ledger this time.')),
@@ -848,6 +930,15 @@ async function sealScreen(r, { accused = null, evidenceSeq = null, timedOut = fa
       r.revealTx ? el('span', { class: 'fine' }, `Reveal tx ${r.revealTx.hash.slice(0, 12)}… at block ${r.revealTx.height}`) : null),
     el('p', { class: 'final-line' }, '“Thank you for using Envydia OS. According to my records, ARIA was never here.” — ARIA')));
   stage.scrollTop = 0;
+}
+
+function skillList(sealOk) {
+  const have = learned();
+  if (sealOk) have.add('seal');
+  return el('div', { class: 'skill-list' },
+    el('h4', {}, `GNO SKILLS ${have.size}/${SKILLS.length}`),
+    SKILLS.map((k) => el('div', { class: `skill-row ${have.has(k.id) ? 'got' : ''}` },
+      el('span', {}, have.has(k.id) ? '✓' : '·'), el('b', {}, k.name), el('small', {}, have.has(k.id) ? k.how : k.id === 'perm' ? 'Analyst level' : k.id === 'code' ? 'Inspector level' : 'keep playing'))));
 }
 
 export function debugState() { return S; }

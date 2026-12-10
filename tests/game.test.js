@@ -267,3 +267,33 @@ test('ARIA does not edit anything while the player is still in the briefing', as
   await env.game.tick();
   assert.equal(env.chain.trail.length, n, 'her first live edit waits 40 s from badge-in');
 });
+
+test('putting a record back yourself is refused by the chain, and nothing is written', async () => {
+  const env = setup();
+  const s = await ready(env);
+  const st = await env.game.state(s.sid);
+  const key = st.ledger.find((e) => e.aria);
+  const before = { trail: env.chain.trail.length, calls: env.chain.calls.length };
+  const r = await env.game.tryWrite(s.sid, key.seq);
+  assert.equal(r.refused, true);
+  assert.match(r.message, /^records: only Envydia systems may write records/);
+  assert.match(r.call, /^records\.Set\(/);
+  assert.equal(env.chain.trail.length, before.trail);
+  assert.equal(env.chain.calls.length, before.calls, 'a simulation is never broadcast');
+});
+
+test('trying to write needs a real ledger entry of your own case', async () => {
+  const env = setup();
+  const s = await ready(env);
+  await assert.rejects(env.game.tryWrite(s.sid, 99999), /no such ledger entry/);
+  await assert.rejects(env.game.tryWrite('nope', 1), /no such case/);
+});
+
+test('realm source is read from the chain, only for the game\'s realms', async () => {
+  const env = setup();
+  const r = await env.game.source('aria');
+  assert.equal(r.file, 'aria.gno');
+  assert.equal(r.path, env.chain.paths.aria);
+  assert.match(r.source, /Record amendments by ARIA today/);
+  await assert.rejects(env.game.source('../../etc'), /unknown realm/);
+});

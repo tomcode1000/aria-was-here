@@ -29,7 +29,7 @@ const llm = createLlm();
 const game = createGame({ chain, llm });
 
 /* ───────── limits: a public link must not drain the AI credits or the testnet key ───────── */
-const LIMITS = { llm: Number(process.env.LLM_PER_HOUR || 150), tts: Number(process.env.TTS_PER_HOUR || 120), case: Number(process.env.CASES_PER_HOUR || 6) };
+const LIMITS = { sim: 60, src: 120, llm: Number(process.env.LLM_PER_HOUR || 150), tts: Number(process.env.TTS_PER_HOUR || 120), case: Number(process.env.CASES_PER_HOUR || 6) };
 const MAX_LIVE_CASES = Number(process.env.MAX_LIVE_CASES || 8);
 const DAILY_CAP = Number(process.env.DAILY_CAP || 6000);
 const hits = new Map();
@@ -131,6 +131,14 @@ const routes = {
   },
   'POST /api/accuse': async (req, body) => game.accuse(body.sid, body.suspect, body.evidence),
   'POST /api/timeout': async (req, body) => game.timeout(body.sid),
+  'POST /api/try-write': async (req, body) => {
+    if (!allow('sim', req)) return [429, { error: 'Slow down, detective.' }];
+    return game.tryWrite(body.sid, body.seq);
+  },
+  'POST /api/source': async (req, body) => {
+    if (!allow('src', req)) return [429, { error: 'Slow down, detective.' }];
+    return game.source(String(body.realm || ''));
+  },
   'POST /api/tts': null,
 };
 
@@ -143,6 +151,7 @@ const TYPES = {
 function serveStatic(req, res, url) {
   let p = decodeURIComponent(url.pathname);
   if (p === '/') p = '/index.html';
+  if (p === '/play') p = '/play.html';
   const file = path.normalize(path.join(WEB, p));
   if (!file.startsWith(WEB + path.sep)) return send(res, 403, 'forbidden', 'text/plain');
   fs.readFile(file, (err, buf) => {

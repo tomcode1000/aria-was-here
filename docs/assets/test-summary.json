@@ -1,6 +1,6 @@
 {
-  "total": 109,
-  "passed": 109,
+  "total": 115,
+  "passed": 115,
   "failed": 0,
   "packages": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "package": "server (node)",
-      "tests": 43
+      "tests": 49
     }
   ],
   "tests": [
@@ -410,6 +410,21 @@
     },
     {
       "package": "server (node)",
+      "name": "chainError gives the realm's own words, not gnokey's banner",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "chainError falls back to a useful line when no realm spoke",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "parseGnoValue reads the shapes qeval returns",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
       "name": "sealOf matches the seal the chain stored for live case c4",
       "status": "pass"
     },
@@ -576,6 +591,21 @@
     {
       "package": "server (node)",
       "name": "ARIA does not edit anything while the player is still in the briefing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "putting a record back yourself is refused by the chain, and nothing is written",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "trying to write needs a real ledger entry of your own case",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "realm source is read from the chain, only for the game's realms",
       "status": "pass"
     }
   ]

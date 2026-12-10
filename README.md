@@ -13,12 +13,15 @@ you investigate and swears she didn't. You catch her the only way that works: th
 who changed every record, and nobody, ARIA included, can change that trail.
 
 **Play it in three steps (15 minutes):**
+Start at the landing page (`/`), or go straight to the game at `/play`.
+
 1. **Watch ARIA change a record** in the 30-second briefing, then check the ledger and see her name in it.
 2. **Investigate:** talk to three suspects, read the badge log and the mail. ARIA keeps editing them while you play.
 3. **Find the edit that framed someone, and sign the warrant.** The answer was sealed on chain before you started.
 
-**What you learn:** on Gno.land every program (a *realm*) knows who called it, so the chain can write down
-who changed each record, even when the change is hidden behind another program.
+**What you learn:** most blockchains record who signed. Gno.land records which program called which, so an
+AI can't hide behind another program. Four Gno skills, each one something you do to win: trace the caller
+chain, get refused by a realm's own permission check, read a realm's code from the chain, verify a sealed answer.
 
 Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail).
 
@@ -37,11 +40,12 @@ Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tave
 | Wallets, even the game server's, cannot write records directly | tests [`TestWalletCannotWriteRecords`, `TestOperatorCannotWriteRecordsDirectly`](gno/r/ariawashere/records/records_test.gno) |
 | The browser never holds the answer: the game server builds every AI prompt and keeps the salt; what it sends the page is checked for secrets | [`server/game.js`](server/game.js) · test [`the state sent to the browser never contains the answer`](tests/game.test.js) |
 | The documents you read are the chain's records: badge rows as text, emails and clues as sha256 fingerprints you can hash in your browser | [`server/evidence.js`](server/evidence.js) · [tests](tests/evidence.test.js) |
-| 109 tests (66 realm tests in Gno, 43 game server tests in Node), run by CI on every push, with format, lint and CodeQL | [CI workflow](.github/workflows/ci.yml) · [CodeQL](.github/workflows/codeql.yml) · [test summary](docs/assets/test-summary.json) |
+| 115 tests (66 realm tests in Gno, 49 game server tests in Node), run by CI on every push, with format, lint and CodeQL | [CI workflow](.github/workflows/ci.yml) · [CodeQL](.github/workflows/codeql.yml) · [test summary](docs/assets/test-summary.json) |
 | Archive mode: a case staged inside the player's own transaction and judged by contract rule, with no server, seal or operator | [`casefile.OpenArchive`](gno/r/ariawashere/casefile/casefile.gno) · [`archive.Stage`](gno/r/ariawashere/archive/archive.gno) · [21 tests](gno/r/ariawashere/archive/archive_test.gno) |
 | Deployed on the Gno.land testnet (Onyx), every upload recorded | [deployments/onyx-1.json](deployments/onyx-1.json) · gnoweb: [register](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/casefile) · [records trail](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/records) · [ARIA's statement](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria) · [badges](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/badges) |
 | A full case played on the live testnet: opened, record synced, ARIA launders a change through facilities, answer sealed, accused, revealed and solved; the trail read back from the chain names ARIA behind facilities | [saved run, 6 transactions + read-back](docs/runs/2026-12-10T11-44-18Z-live-case.json) · [case c4 on gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/casefile:case/c4) · [script](scripts/live-case.sh) · played on the first deployment, [onyx-1-awh.json](deployments/onyx-1-awh.json) |
 | Played in the browser on the live testnet: case c2 solved from the ledger (ARIA's key edit, entry #45); case c3 shows ARIA's live edits at Analyst level, some direct and some laundered through facilities | [c2 as the chain holds it](docs/runs/2026-12-10-case-c2.json) · [c3](docs/runs/2026-12-10-case-c3.json) · [export script](scripts/export-case.mjs) |
+| Each Gno idea is something the player does: catch ARIA behind facilities, have the chain refuse your own write to `records` (simulated with `gnokey -simulate only`, nothing broadcast), read ARIA's code from the chain (`vm/qfile`), check the seal; case c6 played this way on the live testnet | [c6 run](docs/runs/2026-12-10-case-c6.json) · [`tryWrite`, `source`](server/game.js) · tests [`putting a record back yourself is refused…`](tests/game.test.js), [`chainError`](tests/chain.test.js) |
 | Reviewed against Gno's own contract-review checklist: `cur.IsCurrent()` on every state change, `IsUserCall()` for wallet-only calls, copies instead of pointers, sanitized `Render` | tests [`TestGetEntryReturnsACopy`, `TestRenderEscapesCaseIDAndValues`](gno/r/ariawashere/records/records_test.gno), [`TestAccusedNameCannotInjectMarkdown`](gno/r/ariawashere/casefile/casefile_test.gno) |
 
 ## How a case plays

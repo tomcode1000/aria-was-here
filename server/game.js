@@ -318,5 +318,30 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
   // forget sessions an hour after they start
   if (timers) setInterval(() => { for (const [k, s] of sessions) if (s.startedAt && now() - s.startedAt > 3600_000) sessions.delete(k); }, 600_000).unref();
 
-  return { start, get, state, tick, askSuspect, askAria, objection, accuse, timeout, sessions, publicCase };
+  /* ───────── lessons the player can run against the chain ───────── */
+  // The detective tries to put a record back with a key of their own. Nothing is broadcast:
+  // the chain runs the call and records refuses it, because only Envydia's programs may write.
+  async function tryWrite(sid, seq) {
+    const s = get(sid);
+    if (!s || s.status !== 'ready') throw new Error('no such case');
+    const e = (await trail(s.caseId)).find((x) => x.seq === Number(seq));
+    if (!e) throw new Error('no such ledger entry');
+    const r = await chain.simulate('records', 'Set', [s.caseId, e.key, e.old || e.new, 'restored by the detective']);
+    return { refused: r.refused, message: r.message, call: `records.Set("${s.caseId}", "${e.key}", …)`, signer: chain.operator };
+  }
+
+  // A realm's code as the chain stores it.
+  const SOURCES = ['aria', 'records', 'facilities', 'casefile', 'badges', 'archive'];
+  const sources = new Map();
+  async function source(realm) {
+    if (!SOURCES.includes(realm)) throw new Error('unknown realm');
+    if (!sources.has(realm)) {
+      const p = chain.file(realm, `${realm}.gno`);
+      sources.set(realm, p);
+      p.catch(() => sources.delete(realm));
+    }
+    return { realm, path: chain.paths[realm], file: `${realm}.gno`, source: await sources.get(realm) };
+  }
+
+  return { start, get, state, tick, tryWrite, source, askSuspect, askAria, objection, accuse, timeout, sessions, publicCase };
 }

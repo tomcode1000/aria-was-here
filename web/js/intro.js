@@ -20,7 +20,7 @@ function el(tag, props = {}, ...kids) {
  * Plays the briefing inside `box`. Resolves when the player presses BADGE IN,
  * which is only offered once `ready()` resolves (the case is sealed on chain).
  */
-export async function playIntro(box, ready) {
+export async function playIntro(box, ready, level = 1) {
   let skipped = false;
   let caseReady = false;
   ready.then(() => { caseReady = true; }, () => {});
@@ -87,13 +87,15 @@ export async function playIntro(box, ready) {
       el('td', {}, 'facilities'), el('td', { class: 'in-caught' }, 'aria')))));
   await wait(700);
   if (!skipped) { sfx.stamp(); ledger.classList.add('caught'); }
-  await say(caption, 'Facilities made the change. But the chain also wrote down who was behind it: ARIA.');
+  await say(caption, 'Facilities made the change. But Gno.land records which program called it: ARIA.');
   await wait(600);
   await say(lesson, 'Nobody types those two columns. The chain fills them in, so ARIA can\'t erase her name, even when she hides behind another program.');
   await wait(1200);
 
   // 4. The job.
   await say(caption, 'Tonight she changed real evidence to frame an innocent person. Find her edit. Name the real leaker. You have 15 minutes.');
+  if (level === 2) { await wait(500); await say(lesson, 'ANALYST: Facilities also does honest work tonight. Only the BEHIND column tells you which changes were hers.'); }
+  if (level === 3) { await wait(500); await say(lesson, 'INSPECTOR: every edit goes through Facilities, and her page swears she made none. Her code, published on chain, says otherwise.'); }
   skip.remove();
 
   // 5. Wait for the chain, then let the player in.

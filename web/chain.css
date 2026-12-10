@@ -205,7 +205,7 @@ tr.rowlink:hover td { background: rgba(0,0,0,.07); }
 @keyframes leadpulse { to { border-color: var(--pink); box-shadow: 0 0 18px var(--pink), 4px 4px 0 #000; } }
 
 /* ── the title drop: ARIA WAS HERE ── */
-.gotcha { position: fixed; inset: 0; z-index: 9500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: rgba(8,4,6,.72); pointer-events: none; text-align: center; }
+.gotcha { position: fixed; inset: 0; z-index: 9500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: rgba(8,4,6,.9); pointer-events: none; text-align: center; }
 .gotcha-stamp { font: 72px/1 var(--pixel); color: var(--pink); border: 6px solid var(--pink); padding: 6px 22px; transform: rotate(-6deg); animation: stampin .35s cubic-bezier(.2,1.6,.4,1); text-shadow: 0 0 22px rgba(255,46,136,.6); }
 .gotcha p { font: 18px/1.5 var(--mono); color: var(--paper); margin: 14px 0 0; max-width: 620px; }
 .gotcha p.small { font-size: 15px; color: var(--grey); margin-top: 4px; }
@@ -222,3 +222,34 @@ tr.rowlink:hover td { background: rgba(0,0,0,.07); }
   #leads { left: 8px; right: 8px; width: auto; bottom: 52px; }
   .gotcha-stamp { font-size: 40px; }
 }
+
+/* ── Gno skill learned ── */
+#skill { position: fixed; left: 50%; top: 14px; transform: translate(-50%, -140%); z-index: 9600; background: var(--paper); color: var(--ink); border: 2px solid #000; border-left: 6px solid var(--pink); padding: 8px 18px 10px; box-shadow: 6px 6px 0 #000; font-family: var(--mono); transition: transform .35s steps(5); max-width: 560px; }
+#skill.show { transform: translate(-50%, 0); }
+#skill small { display: block; font-size: 11px; letter-spacing: 2px; color: var(--pink-ink); font-weight: 600; }
+#skill b { font: 22px/1.2 var(--pixel); letter-spacing: .5px; }
+
+/* ── put it back yourself ── */
+.try-write { margin: 4px 0 10px; }
+.refusal { background: #170409; border: 1px solid var(--pink); padding: 8px 10px; margin: 6px 0; }
+.refusal small { display: block; color: var(--pink); font: 600 11px var(--mono); letter-spacing: 1px; margin-bottom: 4px; }
+.refusal code { color: #ffd9e8; font: 13px/1.5 var(--mono); word-break: break-word; }
+
+/* ── ARIA's code, read from the chain ── */
+.aria-hero .read-code { margin-left: auto; }
+.source-app { display: flex; flex-direction: column; height: 100%; gap: 8px; }
+.source-app .pad, .win-body > .pad { padding: 12px; }
+.src { flex: 1; min-height: 0; overflow: auto; background: #050605; border: 1px solid var(--ink3); font: 12.5px/1.55 var(--mono); padding: 6px 0; }
+.src-line { display: flex; white-space: pre; color: #b9b5a8; }
+.src-line i { flex: 0 0 42px; text-align: right; padding-right: 12px; color: var(--grey2); font-style: normal; user-select: none; }
+.src-line.hot { background: rgba(255,46,136,.16); color: #fff; box-shadow: inset 3px 0 0 var(--pink); }
+.src-verdict { margin: 0; font: 13px/1.5 var(--mono); color: var(--paper); border-left: 3px solid var(--pink); padding-left: 10px; }
+.src-verdict b { color: var(--pink); }
+
+/* ── skills on the seal screen ── */
+.skill-list { margin: 10px 0 4px; border-top: 2px solid var(--ink); padding-top: 8px; }
+.skill-list h4 { font: 20px var(--pixel); margin: 0 0 4px; letter-spacing: 1px; }
+.skill-row { display: grid; grid-template-columns: 18px 1fr; column-gap: 6px; padding: 3px 0; color: #77746b; }
+.skill-row small { grid-column: 2; font-size: 12px; }
+.skill-row.got { color: var(--ink); }
+.skill-row.got span { color: var(--pink-ink); font-weight: 700; }

@@ -30,6 +30,15 @@ export function unquote(inner) {
   return JSON.parse(`"${fixed}"`);
 }
 
+// Pull the realm's own words out of gnokey's output ("records: only Envydia systems may write ...").
+export function chainError(out) {
+  const own = /\b((?:records|facilities|aria|badges|archive|casefile): [^\n"\\]+)/.exec(out);
+  if (own) return own[1].trim();
+  const lines = out.split('\n').map((l) => l.trim()).filter((l) => l && !/^--=.*=--$/.test(l));
+  const line = lines.find((l) => /panic|insufficient|unauthorized|out of gas|connection|timeout|refused|deadline/i.test(l));
+  return (line || lines.pop() || 'unknown error').slice(0, 300);
+}
+
 export function createChain({ chainid, remote, operator, paths }, opts = {}) {
   const key = opts.key || process.env.GNOKEY_NAME || 'awh-operator';
   const passfile = opts.passfile || process.env.GNOKEY_PASSFILE || path.join(os.homedir(), '.awh', 'keypass');
@@ -85,10 +94,7 @@ export function createChain({ chainid, remote, operator, paths }, opts = {}) {
       p.on('close', (code) => {
         const hash = /TX HASH:\s*(\S+)/.exec(out)?.[1];
         const h = Number(/HEIGHT:\s*(\d+)/.exec(out)?.[1] || 0);
-        if (code !== 0 || !hash) {
-          const msg = /(?:panic|Data|error|Error)[^\n]*/.exec(out)?.[0] || out.slice(-300);
-          return reject(new Error(`${realm}.${func}: ${msg.trim()}`));
-        }
+        if (code !== 0 || !hash) return reject(new Error(`${realm}.${func}: ${chainError(out)}`));
         const retLine = out.split('\n').find((l) => l.startsWith('('));
         resolve({ realm, func, args, hash, height: h, value: retLine ? parseGnoValue(retLine) : null });
       });
@@ -99,5 +105,31 @@ export function createChain({ chainid, remote, operator, paths }, opts = {}) {
     return next;
   }
 
-  return { chainid, remote, operator, paths, evaluate, evaluateAll, height, call, canSign };
+  // Run a call without broadcasting it: nothing is spent, and a realm's refusal comes back word for word.
+  function simulate(realm, func, args = []) {
+    return new Promise((resolve, reject) => {
+      if (!canSign()) return reject(new Error('operator key password not available'));
+      const argv = ['maketx', 'call', '-pkgpath', paths[realm], '-func', func];
+      for (const a of args) argv.push('-args', String(a));
+      argv.push('-gas-fee', '100000ugnot', '-gas-wanted', '30000000', '-simulate', 'only', '-broadcast',
+        '-chainid', chainid, '-remote', remote, '-insecure-password-stdin', key);
+      const p = spawn(gnokey, argv, { stdio: ['pipe', 'pipe', 'pipe'] });
+      let out = '';
+      p.stdout.on('data', (d) => { out += d; });
+      p.stderr.on('data', (d) => { out += d; });
+      p.on('error', reject);
+      p.on('close', (code) => resolve({ refused: code !== 0, message: code !== 0 ? chainError(out) : '' }));
+      p.stdin.end(password + '\n');
+    });
+  }
+
+  // A realm's published source, read from the chain (vm/qfile).
+  async function file(realm, name) {
+    const data = Buffer.from(`${paths[realm]}/${name}`).toString('base64');
+    const res = (await rpc('abci_query', { path: 'vm/qfile', data })).response.ResponseBase;
+    if (res.Error) throw new Error(`qfile ${realm}/${name}: ${res.Log || JSON.stringify(res.Error)}`);
+    return Buffer.from(res.Data || '', 'base64').toString();
+  }
+
+  return { chainid, remote, operator, paths, evaluate, evaluateAll, height, call, simulate, file, canSign };
 }

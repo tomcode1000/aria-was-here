@@ -140,7 +140,7 @@ async function newCase(mode) {
     // The briefing plays while the chain work runs; BADGE IN appears once the case is sealed.
     let markReady, markFailed;
     const ready = new Promise((res, rej) => { markReady = res; markFailed = rej; });
-    const briefing = playIntro($('#intro'), ready);
+    const briefing = playIntro($('#intro'), ready, level);
     for (;;) {
       const s = await api('/api/state', { sid });
       drawSteps(s.steps);

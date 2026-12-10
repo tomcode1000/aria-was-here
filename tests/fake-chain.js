@@ -76,6 +76,12 @@ export function fakeChain({ operator = 'g1operator000000000000000000000000000000
       if ((m = /^Solved\("(.*)"\)$/.exec(expr))) return solved.get(m[1]) || 0;
       throw new Error('fake chain cannot evaluate ' + expr);
     },
+    // Like the real records realm: a wallet calling Set directly is refused, and nothing is written.
+    async simulate(realm, func, args = []) {
+      if (realm === 'records' && func === 'Set') return { refused: true, message: `records: only Envydia systems may write records; caller ${operator} (a wallet)` };
+      return { refused: false, message: '' };
+    },
+    async file(realm, name) { return `package ${realm}\n\n// ${name} as the chain stores it\nfunc Render(path string) string { return "Record amendments by ARIA today: **0**" }\n`; },
     async evaluateAll(realm, expr) { if (expr === 'Stats()') return [nextID, solvedN, failedN]; return [await this.evaluate(realm, expr)]; },
   };
 }
