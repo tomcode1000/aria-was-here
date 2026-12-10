@@ -47,7 +47,6 @@ let cascade = 0;
 let tickTimer = null;
 let pollTimer = null;
 let world = null;
-const ROUND_MS = 15 * 60 * 1000;
 const REPO = 'https://github.com/tomcode1000/aria-was-here/blob/main/gno/r/ariawashere';
 
 export function startGame(st, { register, mode }) {
@@ -66,7 +65,7 @@ export function startGame(st, { register, mode }) {
     ledgerFilter: null, ledgerSel: null, showImport: false,
     warrant: { suspect: null, evidence: null },
     notes: '', drafts: [], aria: [], ariaBusy: false,
-    startedAt: Date.now() - (ROUND_MS - (st.remainingMs ?? ROUND_MS)),
+    startedAt: Date.now() - (st.elapsedMs ?? 0),
     penalty: 0, over: false,
     caught: false, triedWrite: false, readCode: false, leadIdx: -1, leadAt: Date.now(), nudged: -1, warned: new Set(),
   };
@@ -202,11 +201,9 @@ function buildTaskbar() {
 }
 
 function updateTaskbar() {
-  const left = remaining();
-  const mm = Math.max(0, Math.floor(left / 60000)), ss = Math.max(0, Math.floor((left % 60000) / 1000));
-  const t = $('#timer');
-  t.textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-  t.classList.toggle('urgent', left < 180000);
+  const spent = elapsedMs();
+  const mm = Math.floor(spent / 60000), ss = Math.floor((spent % 60000) / 1000);
+  $('#timer').textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
   const elapsedMin = Math.floor((Date.now() - S.startedAt + S.penalty) / 60000);
   $('#clock').textContent = `WED 03:${String(Math.min(59, elapsedMin)).padStart(2, '0')}`;
   $('#tb-case').textContent = `CASE ${S.caseId}`;
@@ -218,7 +215,8 @@ function updateTaskbar() {
   for (const [id, w] of Object.entries(wins)) chips.append(el('button', { class: `chip ${w.el.classList.contains('focused') ? 'on' : ''}`, onclick: () => focusWin(id) }, APPS[id].label));
 }
 
-const remaining = () => ROUND_MS - (Date.now() - S.startedAt) - S.penalty;
+// Time on the case, including the minute added for each reconsidered accusation. No limit: it is your score.
+const elapsedMs = () => Math.max(0, Date.now() - S.startedAt + S.penalty);
 
 /* ───────────────────────── window manager ───────────────────────── */
 function openApp(id) {
@@ -677,16 +675,16 @@ function gotHer() {
   renderLeads();
 }
 
-// If the player stalls, ARIA taunts and the lead pulses. As time runs out, she gets smug.
-function nudge(left) {
+// If the player stalls, ARIA taunts and the lead pulses. The longer the case runs, the smugger she gets.
+function nudge(elapsed) {
   if (S.leadIdx >= 0 && S.nudged !== S.leadIdx && Date.now() - S.leadAt > 120000) {
     S.nudged = S.leadIdx;
     const box = $('#leads');
     box.classList.remove('pulse'); void box.offsetWidth; box.classList.add('pulse');
     ariaPush(pick(['Stuck? I could just tell you who did it ✨ …I won\'t.', 'Take your time! The longer you look, the more I can tidy up ✨', 'You seem lost. Have you tried trusting me? 💅']));
   }
-  for (const [ms, text] of [[300000, 'Five minutes left. I\'ve already written my report. You\'ll like the name I picked ✨'], [60000, 'One minute. My report is ready to file 💅']]) {
-    if (left < ms && !S.warned.has(ms)) { S.warned.add(ms); ariaPush(text); }
+  for (const [ms, text] of [[600000, 'Ten minutes in. I\'ve already written my report. You\'ll like the name I picked ✨'], [1200000, 'Still here? My report is ready whenever you give up 💅']]) {
+    if (elapsed > ms && !S.warned.has(ms)) { S.warned.add(ms); ariaPush(text); }
   }
 }
 
@@ -794,15 +792,11 @@ function screenGlitch(ms = 350) {
 function tick() {
   if (!S || S.over) return;
   updateTaskbar();
-  const left = remaining();
-  if (left < 60000) sfx.setHeartbeat(110);
-  else if (left < 180000) sfx.setHeartbeat(68);
-  const elapsed = Date.now() - S.startedAt + S.penalty;
-  const lvl = left < 180000 ? 4 : S.viewed.has('ledger') ? 3 : (S.ariaSeen || elapsed > 300000) ? 2 : 1;
+  const elapsed = elapsedMs();
+  const lvl = S.caught && S.viewed.has('ledger') ? 4 : S.viewed.has('ledger') ? 3 : (S.ariaSeen || elapsed > 300000) ? 2 : 1;
   if (lvl !== sfx.intensity) sfx.setIntensity(lvl);
   renderLeads();
-  nudge(left);
-  if (left <= 0) timeUp();
+  nudge(elapsed);
 }
 
 /* ───────────────────────── accusation & the seal ───────────────────────── */
@@ -826,7 +820,7 @@ async function fileAccusation(suspectId, evidenceSeq) {
   actions.hidden = false;
   actions.append(
     el('button', { class: 'btn danger big', onclick: () => sign(s, evidenceSeq, actions) }, 'I STAND BY IT'),
-    el('button', { class: 'btn ghost', onclick: () => { stage.hidden = true; S.penalty += 60000; sfx.duck(false); voice.stop(); toast('Reconsidering cost you 60 seconds.'); } }, 'RECONSIDER (−60s)'));
+    el('button', { class: 'btn ghost', onclick: () => { stage.hidden = true; S.penalty += 60000; sfx.duck(false); voice.stop(); toast('Reconsidering added 60 seconds to your time.'); } }, 'RECONSIDER (+60s)'));
 }
 
 async function sign(s, evidenceSeq, actions) {
@@ -855,19 +849,6 @@ async function typewrite(node, text, totalMs = null) {
     node.textContent += ch;
     await sleep(per ?? (ch === '.' || ch === '?' ? 160 : 24));
   }
-}
-
-async function timeUp() {
-  if (S.over) return;
-  S.over = true;
-  const stage = $('#stage');
-  stage.hidden = false;
-  stage.innerHTML = '';
-  stage.append(el('div', { class: 'objection' }, el('h1', { class: 'glitch-text', 'data-text': 'TIME UP' }, 'TIME UP'), el('p', { class: 'speech' }, 'ARIA is filing her own report…')));
-  try {
-    const r = await api('/api/timeout', { sid: S.sid }, { timeoutMs: 120000 });
-    sealScreen(r, { timedOut: true });
-  } catch (e) { stage.append(el('p', { class: 'speech small' }, String(e.message))); }
 }
 
 async function sealScreen(r, { accused = null, evidenceSeq = null, timedOut = false } = {}) {
@@ -904,6 +885,7 @@ async function sealScreen(r, { accused = null, evidenceSeq = null, timedOut = fa
       el('div', { class: 'folder-card' },
         timedOut ? el('p', {}, `ARIA filed her own report: "${r.scapegoat.name} is the leaker." The case office recorded it.`)
           : el('p', {}, `You accused ${accused?.name ?? c.accused}, citing ledger entry #${evidenceSeq ?? c.evidence}.`),
+        timedOut ? null : el('p', { class: 'case-time' }, `Time on the case: ${String(Math.floor(elapsedMs() / 60000)).padStart(2, '0')}:${String(Math.floor((elapsedMs() % 60000) / 1000)).padStart(2, '0')}${S.penalty ? ` (includes +${S.penalty / 60000} min for reconsidering)` : ''}`),
         solved ? el('p', {}, before && r.clearance > before ? `Clearance raised: ${levels[before]} → ${levels[r.clearance]}.` : `Clearance: ${levels[r.clearance]}.`, el('br'), `Badge ${r.solved} awarded by the badges realm.`)
           : el('p', {}, `The truth: ${r.culprit}, and the key edit was entry #${r.keySeq}. No badge this time.`),
         el('div', { class: 'truth-row' }, portraitEl(r.leaker.look, 'sad', 72), el('p', { class: 'small' }, r.truthSummary))),
@@ -929,7 +911,7 @@ async function sealScreen(r, { accused = null, evidenceSeq = null, timedOut = fa
       el('p', {}, 'Badge in with Adena and you sign your own case: the badge, your clearance and your record live on your own address. Analyst and Inspector cases, and the no-server archive case, are for wallet players. Testnet gas is free.'),
       el('button', { class: 'btn big paper', onclick: () => location.reload() }, 'Badge in with Adena →')) : null,
     el('div', { class: 'stage-actions' },
-      el('button', { class: S.mode === 'wallet' ? 'btn big paper' : 'btn ghost', onclick: () => location.reload() }, S.mode === 'wallet' ? 'Next case' : 'Another guest case'),
+      el('button', { class: S.mode === 'wallet' ? 'btn big paper' : 'btn ghost', onclick: () => location.reload() }, S.mode === 'wallet' ? 'Next case' : 'Play another case'),
       el('a', { class: 'btn ghost', href: caseLink, target: '_blank', rel: 'noopener' }, '[ View on gnoweb ]'),
       r.revealTx ? el('span', { class: 'fine' }, `Reveal tx ${r.revealTx.hash.slice(0, 12)}… at block ${r.revealTx.height}`) : null),
     el('p', { class: 'final-line' }, '“Thank you for using Envydia OS. According to my records, ARIA was never here.” — ARIA')));

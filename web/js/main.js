@@ -77,7 +77,7 @@ async function loadRegister() {
     $('#register').textContent = REG.stale
       ? `Public register: the ${REG.chainid} testnet is not answering right now${REG.height ? ` (last seen at block ${REG.height})` : ''}`
       : `Public register: ${REG.opened} cases opened, ${REG.solved} solved · ${REG.chainid} block ${REG.height}`;
-    if (!wallet.address) setClearance(1); // guests get a one-case trial at Visitor
+    if (!wallet.address) setClearance(1); // without a wallet you play at Visitor
     caption();
   } catch {
     if (!REG) $('#bi-caption').textContent = 'The game server is not answering. Try again in a minute.';
@@ -92,9 +92,9 @@ function caption() {
   if (REG.stale && wallet.address) {
     cap.innerHTML = `Badged in as <b>${shortAddr(wallet.address)}</b>. The ${REG.chainid} testnet is not answering right now, so cases can't open. This page retries by itself.`;
   } else if (!wallet.available() && PHONE) {
-    cap.innerHTML = `Adena, the Gno.land wallet, runs on desktop browsers for now (Chrome, Brave, Edge, Firefox). On this phone, play a guest case below; badge in from a computer to keep your badge.`;
+    cap.innerHTML = `Adena, the Gno.land wallet, runs on desktop browsers for now (Chrome, Brave, Edge, Firefox). On this phone, press Play now above; badge in from a computer to keep your badge.`;
   } else if (!wallet.available()) {
-    cap.innerHTML = `Adena is the Gno.land wallet: a free browser extension, about a minute to set up. Then get free testnet GNOT at <a href="${FAUCET}" target="_blank" rel="noopener">faucet.gno.land</a>.`;
+    cap.innerHTML = `To keep your badge: Adena is a free browser extension, about a minute to set up, and testnet GNOT is free at <a href="${FAUCET}" target="_blank" rel="noopener">faucet.gno.land</a>.`;
   } else if (!wallet.address) {
     cap.innerHTML = `Adena found. Connecting switches it to the Gno.land testnet (${REG.chainid}).`;
   } else if (wallet.gnot < 1) {

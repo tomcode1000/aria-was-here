@@ -245,7 +245,7 @@ test('after a live edit ARIA waits 42 to 65 seconds before the next one', async 
   assert.equal(env.chain.trail.length, n + 1);
 });
 
-test('the 15 minutes start when the player badges in, not while the briefing plays', async () => {
+test('the clock starts when the player badges in, not while the briefing plays', async () => {
   const env = setup();
   const s = await ready(env);
   env.clock.advance(90_000); // reading the briefing
@@ -296,4 +296,36 @@ test('realm source is read from the chain, only for the game\'s realms', async (
   assert.equal(r.path, env.chain.paths.aria);
   assert.match(r.source, /Record amendments by ARIA today/);
   await assert.rejects(env.game.source('../../etc'), /unknown realm/);
+});
+
+test('no time limit: a case can still be solved after 40 minutes', async () => {
+  const env = setup();
+  const s = await ready(env);
+  await env.game.state(s.sid, { begin: true });
+  env.clock.advance(40 * 60_000);
+  for (let i = 0; i < 5; i++) await env.game.tick();
+  assert.equal(s.status, 'ready', 'the case is still open');
+  const r = await env.game.accuse(s.sid, 'dana', s.keySeq);
+  assert.equal(r.verdict, 'solved');
+});
+
+test('ARIA stops live edits once her night\'s work is done, and the case stays open', async () => {
+  const env = setup();
+  const s = await ready(env);
+  await env.game.state(s.sid, { begin: true, viewed: ['badge', 'email:e1', 'email:e3', 'email:e4'] });
+  env.clock.advance(ROUND_MS + 1000);
+  const n = env.chain.trail.length;
+  for (let i = 0; i < 5; i++) { env.clock.advance(70_000); await env.game.tick(); }
+  assert.equal(env.chain.trail.length, n);
+  assert.equal(s.status, 'ready');
+});
+
+test('the browser gets the time already spent, so a reload keeps the clock', async () => {
+  const env = setup();
+  const s = await ready(env);
+  await env.game.state(s.sid, { begin: true });
+  env.clock.advance(20 * 60_000);
+  const st = await env.game.state(s.sid);
+  assert.equal(st.elapsedMs, 20 * 60_000);
+  assert.equal(st.remainingMs, 0, 'ARIA\'s live window is over');
 });

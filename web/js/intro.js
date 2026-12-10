@@ -93,7 +93,7 @@ export async function playIntro(box, ready, level = 1) {
   await wait(1200);
 
   // 4. The job.
-  await say(caption, 'Tonight she changed real evidence to frame an innocent person. Find her edit. Name the real leaker. You have 15 minutes.');
+  await say(caption, 'Tonight she changed real evidence to frame an innocent person. Find her edit. Name the real leaker. She is still editing.');
   if (level === 2) { await wait(500); await say(lesson, 'ANALYST: Facilities also does honest work tonight. Only the BEHIND column tells you which changes were hers.'); }
   if (level === 3) { await wait(500); await say(lesson, 'INSPECTOR: every edit goes through Facilities, and her page swears she made none. Her code, published on chain, says otherwise.'); }
   skip.remove();

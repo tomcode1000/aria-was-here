@@ -121,7 +121,7 @@ const routes = {
     if (liveCases() >= MAX_LIVE_CASES) return [503, { error: 'The case office is full right now. Try again in a few minutes.' }];
     const mode = body.mode === 'wallet' ? 'wallet' : 'guest';
     if (mode === 'wallet' && (!/^g1[0-9a-z]{38}$/.test(String(body.player)) || (body.caseId != null && !/^c\d+$/.test(String(body.caseId))))) return [400, { error: 'wallet cases need a g1 address' }];
-    // Guests get a one-case trial at Visitor: clearance belongs to a player's own address.
+    // Without a wallet you play at Visitor: clearance belongs to a player's own address.
     const s = game.start({ level: mode === 'guest' ? 1 : body.level, mode, player: body.player, caseId: body.caseId });
     return { sid: s.sid };
   },

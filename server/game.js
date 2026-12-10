@@ -10,6 +10,7 @@ import { generateCase, fallbackCase } from './casegen.js';
 import { applyTamper, describe, documents, recordLines, sealOf, textLibrary, keyOf } from './evidence.js';
 import { suspectSystem, ariaSystem, objectionPrompt, fallbackObjection } from './prompts.js';
 
+// ARIA edits live for this long after you badge in. There is no time limit: the case stays open until you accuse.
 export const ROUND_MS = 15 * 60 * 1000;
 const NOTES_LAUNDER = ['nightly sync correction', 'door controller re-sync', 'deduplicated entry', 'clock drift fix'];
 const NOTES_DIRECT = ['formatting cleanup', 'typo fix', 'normalised record'];
@@ -137,7 +138,7 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
   async function state(sid, { viewed = [], room = null, begin = false } = {}) {
     const s = get(sid);
     if (!s) return null;
-    // The 15 minutes start when the player badges in, not while they read the briefing.
+    // The clock starts when the player badges in, not while they read the briefing.
     if (begin && s.status === 'ready' && !s.begun) {
       s.begun = true;
       s.startedAt = now();
@@ -156,7 +157,8 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
     out.ledger = t.map((e) => describe(e, s.orig, s.lib)).sort((a, b) => a.seq - b.seq);
     out.height = await heightNow();
     out.startedAt = s.startedAt;
-    out.remainingMs = Math.max(0, ROUND_MS - (now() - s.startedAt));
+    out.remainingMs = Math.max(0, ROUND_MS - (now() - s.startedAt)); // how long ARIA keeps editing live
+    out.elapsedMs = Math.max(0, now() - s.startedAt);
     if (s.result) out.result = s.result;
     return out;
   }
@@ -165,7 +167,7 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
   async function tick() {
     for (const s of sessions.values()) {
       if (s.status !== 'ready' || s.busy || now() < s.nextAt) continue;
-      if (now() - s.startedAt > ROUND_MS + 60000) { s.status = 'expired'; continue; }
+      if (now() - s.startedAt > ROUND_MS) continue; // she has done her night's work; the case stays open
       s.busy = true;
       let acted = true;
       try { acted = await liveEdit(s); } catch (e) { console.warn('aria edit', s.sid, e.message); } finally {
@@ -315,8 +317,8 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
   }
 
   if (timers) setInterval(() => { tick(); }, 2000).unref();
-  // forget sessions an hour after they start
-  if (timers) setInterval(() => { for (const [k, s] of sessions) if (s.startedAt && now() - s.startedAt > 3600_000) sessions.delete(k); }, 600_000).unref();
+  // forget sessions six hours after they start (there is no time limit, but memory is not forever)
+  if (timers) setInterval(() => { for (const [k, s] of sessions) if (s.startedAt && now() - s.startedAt > 6 * 3600_000) sessions.delete(k); }, 600_000).unref();
 
   /* ───────── lessons the player can run against the chain ───────── */
   // The detective tries to put a record back with a key of their own. Nothing is broadcast:

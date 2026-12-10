@@ -1,6 +1,6 @@
 {
-  "total": 469,
-  "passed": 469,
+  "total": 472,
+  "passed": 472,
   "failed": 0,
   "packages": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "package": "server (node)",
-      "tests": 389
+      "tests": 392
     }
   ],
   "tests": [
@@ -655,7 +655,7 @@
     },
     {
       "package": "server (node)",
-      "name": "the 15 minutes start when the player badges in, not while the briefing plays",
+      "name": "the clock starts when the player badges in, not while the briefing plays",
       "status": "pass"
     },
     {
@@ -676,6 +676,21 @@
     {
       "package": "server (node)",
       "name": "realm source is read from the chain, only for the game's realms",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "no time limit: a case can still be solved after 40 minutes",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "ARIA stops live edits once her night's work is done, and the case stays open",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "the browser gets the time already spent, so a reload keeps the clock",
       "status": "pass"
     },
     {
