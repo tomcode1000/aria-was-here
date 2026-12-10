@@ -1,6 +1,6 @@
 {
-  "total": 85,
-  "passed": 85,
+  "total": 86,
+  "passed": 86,
   "failed": 0,
   "packages": [
     {
@@ -25,7 +25,7 @@
     },
     {
       "package": "server (node)",
-      "tests": 40
+      "tests": 41
     }
   ],
   "tests": [
@@ -452,6 +452,11 @@
     {
       "package": "server (node)",
       "name": "wallet mode finds the wallet's newest waiting case when Adena did not return its id",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "after a live edit ARIA waits 42 to 65 seconds before the next one",
       "status": "pass"
     }
   ]

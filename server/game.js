@@ -161,9 +161,10 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
       if (s.status !== 'ready' || s.busy || now() < s.nextAt) continue;
       if (now() - s.startedAt > ROUND_MS + 60000) { s.status = 'expired'; continue; }
       s.busy = true;
-      try { await liveEdit(s); } catch (e) { console.warn('aria edit', s.sid, e.message); } finally {
+      let acted = true;
+      try { acted = await liveEdit(s); } catch (e) { console.warn('aria edit', s.sid, e.message); } finally {
         s.busy = false;
-        s.nextAt = now() + rand(42000, 65000);
+        s.nextAt = now() + (acted ? rand(42000, 65000) : 8000); // nothing to edit yet: look again soon
       }
     }
   }
@@ -186,9 +187,10 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
           const cur = (await trail(s.caseId, 0)).filter((e) => e.key === k).at(-1);
           await chain.call('facilities', 'Sync', [s.caseId, k, cur.new, 'verified against door controller']);
           trailCache.delete(s.caseId);
+          return true;
         }
-      } else s.nextAt = now() + 8000;
-      return;
+      }
+      return false;
     }
     const t = ready[0] === s.pending[0] && !s.applied.some((a) => !a.key) ? ready[0] : pick(ready);
     s.pending = s.pending.filter((x) => x !== t);
@@ -197,6 +199,7 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
     const r = await chain.call('aria', launder ? 'Launder' : 'Amend', [s.caseId, w.key, w.value, launder ? pick(NOTES_LAUNDER) : pick(NOTES_DIRECT)]);
     s.applied.push({ ...t, recordKey: w.key, seq: r.value });
     trailCache.delete(s.caseId);
+    return true;
   }
 
   /* ───────── talking ───────── */

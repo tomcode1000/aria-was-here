@@ -75,7 +75,7 @@ test('ARIA edits a record live only after you have read it', async () => {
   await env.game.tick();
   assert.equal(env.chain.trail.length, n, 'nothing read yet, nothing edited');
   await env.game.state(s.sid, { viewed: ['email:e4'] });
-  env.clock.advance(60_000);
+  env.clock.advance(10_000);
   await env.game.tick();
   const last = env.chain.trail.at(-1);
   assert.equal(env.chain.trail.length, n + 1);
@@ -92,9 +92,9 @@ test('a clue only changes while you are out of its room', async () => {
   await env.game.tick();
   assert.equal(env.chain.trail.length, n);
   await env.game.state(s.sid, { viewed: ['clue:c3'], room: 'lobby' });
-  env.clock.advance(60_000);
+  env.clock.advance(10_000);
   await env.game.tick();
-  assert.equal(env.chain.trail.at(-1).key, 'clue:c3');
+  assert.equal(env.chain.trail.at(-1).key, 'clue:c3', 'retried within seconds once you left');
 });
 
 test('at level 2, facilities also does honest re-syncs that ARIA is not behind', async () => {
@@ -228,4 +228,19 @@ test('wallet mode finds the wallet\'s newest waiting case when Adena did not ret
   await env.chain.call('casefile', 'Open', [1], { signer: 'g1someoneelse' });
   const s = await ready(env, { mode: 'wallet', player: wallet });
   assert.equal(s.caseId, mine.value);
+});
+
+test('after a live edit ARIA waits 42 to 65 seconds before the next one', async () => {
+  const env = setup();
+  const s = await ready(env);
+  await env.game.state(s.sid, { viewed: ['badge', 'email:e1', 'email:e3', 'email:e4'] });
+  env.clock.advance(60_000);
+  await env.game.tick();
+  const n = env.chain.trail.length;
+  env.clock.advance(41_000);
+  await env.game.tick();
+  assert.equal(env.chain.trail.length, n);
+  env.clock.advance(25_000);
+  await env.game.tick();
+  assert.equal(env.chain.trail.length, n + 1);
 });
