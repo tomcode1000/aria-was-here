@@ -14,8 +14,8 @@ who changed every record, and nobody, ARIA included, can change that trail.
 
 Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail).
 
-> **Status (Dec 10):** the five realms are live on the Onyx testnet with 45 tests. The game client, the live site
-> and the demo video are in progress; this page links each one as it goes live.
+> **Status (Dec 10):** the five realms are live on the Onyx testnet, and the game plays end to end against them
+> locally (85 tests). The public site and the demo video are in progress; this page links each one as it goes live.
 
 ## For judges
 
@@ -26,7 +26,9 @@ Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tave
 | The answer is sealed before you play; nobody, including the game server, can change it after you accuse | [`casefile.Reveal`](gno/r/ariawashere/casefile/casefile.gno) · test [`TestSealCannotBeChangedAfterAccusation`](gno/r/ariawashere/casefile/casefile_test.gno) |
 | Only the case office can award badges; the badges realm checks its caller itself | [`badges.Award`](gno/r/ariawashere/badges/badges.gno) · tests [`TestWalletCannotAwardItself`, `TestOtherRealmCannotAward`](gno/r/ariawashere/badges/badges_test.gno) |
 | Wallets, even the game server's, cannot write records directly | tests [`TestWalletCannotWriteRecords`, `TestOperatorCannotWriteRecordsDirectly`](gno/r/ariawashere/records/records_test.gno) |
-| 45 tests, run by CI on every push, with format and lint checks | [CI workflow](.github/workflows/ci.yml) · [test summary](docs/assets/test-summary.json) |
+| The browser never holds the answer: the game server builds every AI prompt and keeps the salt; what it sends the page is checked for secrets | [`server/game.js`](server/game.js) · test [`the state sent to the browser never contains the answer`](tests/game.test.js) |
+| The documents you read are the chain's records: badge rows as text, emails and clues as sha256 fingerprints you can hash in your browser | [`server/evidence.js`](server/evidence.js) · [tests](tests/evidence.test.js) |
+| 85 tests (45 realm tests in Gno, 40 game server tests in Node), run by CI on every push, with format, lint and CodeQL | [CI workflow](.github/workflows/ci.yml) · [CodeQL](.github/workflows/codeql.yml) | [CI workflow](.github/workflows/ci.yml) · [test summary](docs/assets/test-summary.json) |
 | Deployed on the Gno.land testnet (Onyx), every upload recorded | [deployments/onyx-1.json](deployments/onyx-1.json) · gnoweb: [register](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/casefile) · [records trail](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/records) · [ARIA's statement](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria) · [badges](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/badges) |
 | A full case played on the live testnet: opened, record synced, ARIA launders a change through facilities, answer sealed, accused, revealed and solved; the trail read back from the chain names ARIA behind facilities | [saved run, 6 transactions + read-back](docs/runs/2026-12-10T11-44-18Z-live-case.json) · [case c4 on gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/casefile:case/c4) · [script](scripts/live-case.sh) · played on the first deployment, [onyx-1-awh.json](deployments/onyx-1-awh.json) |
 | Reviewed against Gno's own contract-review checklist: `cur.IsCurrent()` on every state change, `IsUserCall()` for wallet-only calls, copies instead of pointers, sanitized `Render` | tests [`TestGetEntryReturnsACopy`, `TestRenderEscapesCaseIDAndValues`](gno/r/ariawashere/records/records_test.gno), [`TestAccusedNameCannotInjectMarkdown`](gno/r/ariawashere/casefile/casefile_test.gno) |
@@ -72,9 +74,25 @@ Needs [gno v1.8.1](https://github.com/gnolang/gno/releases/tag/v1.8.1) with `GNO
 same tag's source (Linux/macOS; on Windows use WSL).
 
 ```sh
-(cd gno && gno test ./... -v)
-(cd gno && gno test ./... -v 2>&1) | node scripts/test-summary.mjs   # refresh the badge numbers
+(cd gno && gno test ./... -v)          # realms
+npm test                               # game server
+node --test --test-reporter=tap tests/*.test.js > /tmp/node.txt
+(cd gno && gno test ./... -v 2>&1) | node scripts/test-summary.mjs /tmp/node.txt   # refresh the badge numbers
 ```
+
+## Run the game
+
+Node 20+, and `gnokey` with the operator key (the deploy key) for the server to sign case transactions.
+`.env` holds `DEEPSEEK_API_KEY` (cases, suspects, ARIA) and optionally `FISH_AUDIO_API_KEY` (voices).
+
+```sh
+GNOKEY_NAME=awh-operator GNOKEY_PASSFILE=~/.awh/keypass npm start   # http://localhost:5177
+```
+
+Each case is one set of transactions: `casefile.Open` → `facilities.SyncAll` (the night's records) →
+ARIA's key edit → `casefile.Seed` (the sealed answer) → ARIA's live edits → `casefile.Accuse` → `casefile.Reveal`.
+Guests play with the server's wallet; with [Adena](https://www.adena.app/) you sign `Open` and `Accuse` yourself
+and the badge goes to your address.
 
 ## Credits
 

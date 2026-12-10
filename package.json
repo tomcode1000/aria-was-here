@@ -1,0 +1,14 @@
+{
+  "name": "aria-was-here",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A detective game on Gno.land: the AI rewrites the evidence, the chain remembers who did it.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

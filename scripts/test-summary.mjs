@@ -1,7 +1,8 @@
-// Reads `gno test -v` output on stdin and writes the files the README badge reads:
+// Reads `gno test -v` output on stdin, and optionally the game server's node test
+// output (TAP) from a file, and writes the files the README badge reads:
 //   docs/assets/test-summary.json  (counts per package and per test)
 //   docs/assets/test-badge.json    (shields.io endpoint)
-// Usage: gno test ./... -v 2>&1 | node scripts/test-summary.mjs
+// Usage: gno test ./... -v 2>&1 | node scripts/test-summary.mjs [node-tap.txt]
 import { readFileSync, writeFileSync } from "node:fs";
 
 const out = readFileSync(0, "utf8");
@@ -14,6 +15,12 @@ for (const line of out.split(/\r?\n/)) {
   if (p) {
     for (const t of pending) tests.push({ package: p[2], ...t });
     pending = [];
+  }
+}
+if (process.argv[2]) {
+  for (const line of readFileSync(process.argv[2], "utf8").split(/\r?\n/)) {
+    const m = line.match(/^(ok|not ok) \d+ - (.+?)(?: # .*)?$/); // top level only: no indent
+    if (m) tests.push({ package: "server (node)", name: m[2], status: m[1] === "ok" ? "pass" : "fail" });
   }
 }
 tests.sort((a, b) => a.package.localeCompare(b.package)); // packages finish in any order

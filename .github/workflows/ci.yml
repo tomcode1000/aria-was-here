@@ -38,9 +38,11 @@ jobs:
       - name: Lint
         working-directory: gno
         run: gno lint ./...
-      - name: Tests
-        run: (cd gno && gno test ./... -v 2>&1) | tee /tmp/gno-test.txt
-      - name: Test summary must match the suite (feeds the README badge)
+      - name: Realm tests
+        run: set -o pipefail; (cd gno && gno test ./... -v 2>&1) | tee /tmp/gno-test.txt
+      - name: Game server tests
+        run: set -o pipefail; node --test --test-reporter=tap tests/*.test.js | tee /tmp/node-test.txt
+      - name: Test summary must match the suites (feeds the README badge)
         run: |
-          node scripts/test-summary.mjs < /tmp/gno-test.txt
+          node scripts/test-summary.mjs /tmp/node-test.txt < /tmp/gno-test.txt
           git diff --exit-code docs/assets

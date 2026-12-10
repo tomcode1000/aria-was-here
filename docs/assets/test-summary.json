@@ -1,6 +1,6 @@
 {
-  "total": 45,
-  "passed": 45,
+  "total": 85,
+  "passed": 85,
   "failed": 0,
   "packages": [
     {
@@ -22,6 +22,10 @@
     {
       "package": "r/ariawashere/records",
       "tests": 12
+    },
+    {
+      "package": "server (node)",
+      "tests": 40
     }
   ],
   "tests": [
@@ -248,6 +252,206 @@
     {
       "package": "r/ariawashere/records",
       "name": "TestRenderEscapesCaseIDAndValues",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "CASE 00 validates and its first tamper is the key edit: the leaker's scene entry moved onto the scapegoat",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "validate does not change its input",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a key edit is made when the model forgot one",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "at most one ARIA edit per record",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "ids the model invents are renumbered and tampers follow them",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "tampers that do not match the evidence are dropped",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a case needs exactly three suspects and one leaker",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a scapegoat that is the leaker is replaced by an innocent",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "generateCase validates what the model returns",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sealOf matches the seal the chain stored for live case c4",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sealOf ignores the culprit name case, like casefile.SealOf",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge rows round-trip through their on-chain text",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "badge values cannot break the batch format or overflow a record",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "every CASE 00 record fits one SyncAll batch and one record",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "emails and clues go on chain as sha256 fingerprints of their text",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "applyTamper changes the working copy and gives the record write",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "authorship reads the caller chain in plain words",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "describe shows only the badge field that changed",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "describe gives both texts of an edited email so the player can diff and hash them",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "documents follow the latest record on chain and tint ARIA's edits",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a guest case goes Open -> SyncAll -> ARIA -> Seed, in that order, on chain",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "the seal on chain commits to the leaker and the key edit, and the salt is saved before sealing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "level 1: ARIA edits directly; level 2+: she launders the key edit through facilities",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "the state sent to the browser never contains the answer",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "ARIA edits a record live only after you have read it",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a clue only changes while you are out of its room",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "at level 2, facilities also does honest re-syncs that ARIA is not behind",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "accusing the leaker with the key edit solves the case on chain",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "the right person with the wrong evidence fails",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "ARIA's scapegoat fails",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a case cannot be accused twice",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "an unknown suspect is refused before anything is signed",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "wallet mode: the player opens and accuses from their own wallet; the server only seals and reveals",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "wallet mode refuses a case that belongs to someone else",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "time up: a guest case is closed on chain with ARIA's scapegoat, and fails",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "the suspect prompt carries the real records; the reply is cleaned up",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "ARIA knows her own ledger entries",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a failed model still gives ARIA an objection",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a chain failure during setup is reported, not swallowed",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "wallet mode finds the wallet's newest waiting case when Adena did not return its id",
       "status": "pass"
     }
   ]
