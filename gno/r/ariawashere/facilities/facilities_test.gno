@@ -62,11 +62,11 @@ func TestOperatorSyncAllWritesEveryLine(cur realm, t *testing.T) {
 
 func TestSyncAllRefusesNonOperators(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(testutils.TestAddress("stranger")))
-	uassert.AbortsContains(t, cur, "operator wallet only", func() {
+	uassert.AbortsContains(t, cur, "operator wallet and the archive only", func() {
 		facilities.SyncAll(cross(cur), "f5", "k=v", "")
 	})
 	testing.SetRealm(testing.NewCodeRealm("gno.land/r/ariawashere/aria"))
-	uassert.AbortsContains(t, cur, "operator wallet only", func() {
+	uassert.AbortsContains(t, cur, "operator wallet and the archive only", func() {
 		facilities.SyncAll(cross(cur), "f5", "k=v", "")
 	})
 }

@@ -29,7 +29,8 @@ func Sync(cur realm, caseID, key, value, note string) int {
 		panic("spoofed realm")
 	}
 	prev := cur.Previous()
-	if !(prev.PkgPath() == "" && prev.Address() == operator) && prev.PkgPath() != sibling(cur.PkgPath(), "aria") {
+	if !(prev.PkgPath() == "" && prev.Address() == operator) && prev.PkgPath() != sibling(cur.PkgPath(), "aria") &&
+		prev.PkgPath() != sibling(cur.PkgPath(), "archive") {
 		panic("facilities: sync refused for " + prev.String())
 	}
 	syncs++
@@ -39,15 +40,15 @@ func Sync(cur realm, caseID, key, value, note string) int {
 }
 
 // SyncAll writes the night's records for a case in one transaction, one
-// "key=value" per line. Operator wallet only: ARIA cannot batch her edits,
+// "key=value" per line. Operator wallet or the archive only: ARIA cannot batch her edits,
 // each one she makes is its own trail entry. Returns the first entry's seq.
 func SyncAll(cur realm, caseID, lines, note string) int {
 	if !cur.IsCurrent() {
 		panic("spoofed realm")
 	}
 	prev := cur.Previous()
-	if prev.PkgPath() != "" || prev.Address() != operator {
-		panic("facilities: batch sync is for the operator wallet only")
+	if !(prev.PkgPath() == "" && prev.Address() == operator) && prev.PkgPath() != sibling(cur.PkgPath(), "archive") {
+		panic("facilities: batch sync is for the operator wallet and the archive only")
 	}
 	rows := strings.Split(strings.TrimSpace(lines), "\n")
 	if len(rows) == 0 || rows[0] == "" || len(rows) > MaxBatch {

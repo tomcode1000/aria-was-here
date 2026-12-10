@@ -30,6 +30,10 @@ jobs:
           mkdir -p "$HOME/gno-src"
           curl -fsSL "https://codeload.github.com/gnolang/gno/tar.gz/refs/tags/$GNO_VERSION" | tar -xz -C "$HOME/gno-src" --strip-components=1
           echo "GNOROOT=$HOME/gno-src" >> "$GITHUB_ENV"
+      - name: The on-chain archive case is generated from the game's case file
+        run: |
+          node scripts/gen-archive.mjs
+          git diff --exit-code gno/r/ariawashere/archive/case00.gno
       - name: Format
         working-directory: gno
         run: |

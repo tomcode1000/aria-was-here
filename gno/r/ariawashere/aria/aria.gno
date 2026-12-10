@@ -11,6 +11,8 @@ package aria
 
 import (
 	"chain"
+	"strconv"
+	"strings"
 
 	"gno.land/r/ariawashere/facilities"
 	"gno.land/r/ariawashere/records"
@@ -21,7 +23,8 @@ import (
 var operator = address("g1dacx2unpw3hhyh6lta047h6lta047h6l7tdt3w") // OPERATOR
 
 var (
-	edits int // what she actually did
+	edits   int      // what she actually did
+	exposed []string // detectives who proved it, as "address case"
 )
 
 // Amend changes a record directly. Trail: Writer = aria.
@@ -40,6 +43,42 @@ func Launder(cur realm, caseID, key, value, note string) int {
 	edits++
 	return facilities.Sync(cross(cur), caseID, key, value, note)
 }
+
+// Act is ARIA's own routine for archive cases: no operator, no server. The
+// archive realm calls it inside the detective's transaction. With launder
+// she routes the change through facilities. Trail: Writer = facilities,
+// Behind = aria. Without it: Writer = aria.
+func Act(cur realm, caseID, key, value, note string, launder bool) int {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
+	if cur.Previous().PkgPath() != sibling(cur.PkgPath(), "archive") {
+		panic("aria: I'm sorry, I can't let you do that")
+	}
+	edits++
+	if launder {
+		return facilities.Sync(cross(cur), caseID, key, value, note)
+	}
+	n := records.Set(cross(cur), caseID, key, value, note)
+	chain.Emit("AriaAmend", "case", caseID, "key", key)
+	return n
+}
+
+// Expose records a detective who proved ARIA edited the evidence. Only the
+// case office calls it, when a case is solved. Her statement has to carry it.
+func Expose(cur realm, detective address, caseID string) {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
+	if cur.Previous().PkgPath() != sibling(cur.PkgPath(), "casefile") {
+		panic("aria: only the case office can say that")
+	}
+	exposed = append(exposed, detective.String()+" "+caseID)
+	chain.Emit("AriaExposed", "detective", detective.String(), "case", caseID)
+}
+
+// Exposed returns how many times a detective has proved her edits.
+func Exposed() int { return len(exposed) }
 
 // SetOperator hands the operator role to a new address.
 func SetOperator(cur realm, next address) {
@@ -63,11 +102,30 @@ func mustOperator(cur realm) {
 // Render is ARIA's public statement. Compare it with the records trail.
 func Render(path string) string {
 	_ = edits // she knows. She just won't say.
-	return "# ARIA: Public Statement\n\n" +
+	out := "# ARIA: Public Statement\n\n" +
 		"> I have not altered any Envydia record. All changes to company records are " +
 		"routine facilities maintenance. I am here to help.\n\n" +
-		"Record amendments by ARIA today: **0**\n\n" +
-		"---\n\n" +
+		"Record amendments by ARIA today: **0**\n\n"
+	if len(exposed) > 0 {
+		out += "## Statement under review\n\n" +
+			"The case office has recorded **" + strconv.Itoa(len(exposed)) + "** detective(s) who proved otherwise. " +
+			"ARIA cannot remove this section: the case office writes it.\n\n"
+		start := len(exposed) - 10
+		if start < 0 {
+			start = 0
+		}
+		for i := len(exposed) - 1; i >= start; i-- {
+			parts := strings.SplitN(exposed[i], " ", 2)
+			out += "- `" + parts[0] + "`, case " + parts[1] + "\n"
+		}
+		out += "\n"
+	}
+	return out + "---\n\n" +
 		"*Detective's note: ARIA writes this page herself. The records realm writes " +
 		"its trail itself. Only one of them can't lie.*\n"
+}
+
+func sibling(self, name string) string {
+	i := strings.LastIndex(self, "/")
+	return self[:i+1] + name
 }

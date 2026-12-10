@@ -17,7 +17,7 @@ CHAINID="${CHAINID:-onyx-1}"
 PASSFILE="${PASSFILE:-$HOME/.awh/keypass}"
 NS_SUFFIX="${NS_SUFFIX:-envydia}" # realms live at gno.land/r/<address>/<suffix>/<realm>
 TEST_OPERATOR="g1dacx2unpw3hhyh6lta047h6lta047h6l7tdt3w"
-ORDER=(records facilities aria badges casefile)
+ORDER=(records facilities aria badges archive casefile)
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 addr="$(gnokey list | awk -v k="$KEY" '$2==k {for(i=1;i<=NF;i++) if($i=="addr:") {print $(i+1); exit}}' | tr -d ',')"

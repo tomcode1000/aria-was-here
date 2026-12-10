@@ -17,6 +17,8 @@ import (
 	"strings"
 
 	"gno.land/p/nt/avl/v0"
+	"gno.land/r/ariawashere/archive"
+	"gno.land/r/ariawashere/aria"
 	"gno.land/r/ariawashere/badges"
 	"gno.land/r/ariawashere/records"
 )
@@ -45,6 +47,7 @@ type Case struct {
 	Opened    int64
 	Closed    int64
 	Requested int64
+	Archive   bool // judged on chain by Accuse, with no seal and no operator
 }
 
 // operator runs the game server. scripts/deploy rewrites this address to the
@@ -72,13 +75,41 @@ func Open(cur realm, level int) string {
 	if level < badges.LevelVisitor || level > badges.LevelInspector {
 		panic("casefile: no such clearance level")
 	}
-	player := prev.Address()
+	c := newCase(cur.PkgPath(), prev.Address(), level)
+	chain.Emit("CaseRequested", "case", c.ID, "player", c.Player.String(), "level", strconv.Itoa(level))
+	return c.ID
+}
+
+// OpenArchive opens Case 00 from the archive, with no game server. In this
+// same transaction the archive writes the records and ARIA frames someone,
+// so the trail names your own address as the signer. Accuse judges it.
+func OpenArchive(cur realm, level int) string {
+	if !cur.IsCurrent() {
+		panic("spoofed realm")
+	}
+	prev := cur.Previous()
+	if !prev.IsUserCall() {
+		panic("casefile: cases are opened by detectives, not realms")
+	}
+	if level < badges.LevelVisitor || level > badges.LevelInspector {
+		panic("casefile: no such clearance level")
+	}
+	c := newCase(cur.PkgPath(), prev.Address(), level)
+	c.Archive = true
+	c.Title = archive.Title()
+	archive.Stage(cross(cur), c.ID, level)
+	c.Status = StatusOpen
+	c.Opened = runtime.ChainHeight()
+	chain.Emit("ArchiveCaseOpened", "case", c.ID, "player", c.Player.String(), "level", strconv.Itoa(level))
+	return c.ID
+}
+
+func newCase(self string, player address, level int) *Case {
 	if badges.Clearance(player) < level {
 		panic("casefile: your clearance is " + badges.LevelName(badges.Clearance(player)) +
 			"; this case needs " + badges.LevelName(level))
 	}
 	if nsRelCache == "" { // remember our namespace for links in Render
-		self := cur.PkgPath()
 		nsRelCache = strings.TrimPrefix(self[:strings.LastIndex(self, "/")+1], "gno.land/r/")
 	}
 	nextID++
@@ -96,15 +127,14 @@ func Open(cur realm, level int) string {
 		ids = v.([]string)
 	}
 	byPlayer.Set(player.String(), append(ids, id))
-	chain.Emit("CaseRequested", "case", id, "player", player.String(), "level", strconv.Itoa(level))
-	return id
+	return c
 }
 
 // Seed seals the answer and titles the case. Operator only.
 func Seed(cur realm, id, title, seal string) {
 	mustOperator(cur)
 	c := mustCase(id)
-	if c.Status != StatusRequested {
+	if c.Archive || c.Status != StatusRequested {
 		panic("casefile: case already seeded")
 	}
 	if len(seal) != 64 {
@@ -141,6 +171,14 @@ func Accuse(cur realm, id, suspect string, evidenceSeq int) {
 	c.Evidence = evidenceSeq
 	c.Status = StatusAccused
 	chain.Emit("Accused", "case", id, "suspect", suspect, "evidence", strconv.Itoa(evidenceSeq))
+	if c.Archive {
+		// The rule for archive cases, in full: name the leaker, and cite the
+		// trail entry of ARIA's frame-up. Nobody is asked; the chain decides.
+		if judge(c, archive.Culprit(), archive.KeySeq(id)) {
+			badges.Award(cross(cur), c.Player, c.ID)
+			aria.Expose(cross(cur), c.Player, c.ID)
+		}
+	}
 }
 
 // Reveal opens the seal. Anyone may call it: the hash check is the authority.
@@ -155,19 +193,29 @@ func Reveal(cur realm, id, culprit string, keySeq int, salt string) string {
 	if SealOf(culprit, keySeq, salt) != c.Seal {
 		panic("casefile: that answer does not match the seal")
 	}
+	if judge(c, culprit, keySeq) {
+		badges.Award(cross(cur), c.Player, c.ID)
+		aria.Expose(cross(cur), c.Player, c.ID)
+	}
+	return c.Status
+}
+
+// judge closes an accused case against the true answer. It reports whether
+// the detective solved it; the caller then awards the badge.
+func judge(c *Case, culprit string, keySeq int) bool {
 	c.Culprit = culprit
 	c.KeySeq = keySeq
 	c.Closed = runtime.ChainHeight()
-	if strings.EqualFold(c.Accused, culprit) && c.Evidence == keySeq {
+	ok := strings.EqualFold(c.Accused, culprit) && c.Evidence == keySeq
+	if ok {
 		c.Status = StatusSolved
 		solved++
-		badges.Award(cross(cur), c.Player, id)
 	} else {
 		c.Status = StatusFailed
 		failed++
 	}
-	chain.Emit("CaseClosed", "case", id, "status", c.Status, "culprit", culprit)
-	return c.Status
+	chain.Emit("CaseClosed", "case", c.ID, "status", c.Status, "culprit", culprit)
+	return ok
 }
 
 // SealOf computes the seal for an answer: hex sha256("culprit|keySeq|salt").
@@ -223,7 +271,8 @@ func CaseJSON(id string) string {
 		`,"keySeq":` + strconv.Itoa(c.KeySeq) +
 		`,"requested":` + strconv.FormatInt(c.Requested, 10) +
 		`,"opened":` + strconv.FormatInt(c.Opened, 10) +
-		`,"closed":` + strconv.FormatInt(c.Closed, 10) + `}`
+		`,"closed":` + strconv.FormatInt(c.Closed, 10) +
+		`,"archive":` + strconv.FormatBool(c.Archive) + `}`
 }
 
 // Operator returns the current operator address.

@@ -1,8 +1,12 @@
 {
-  "total": 86,
-  "passed": 86,
+  "total": 107,
+  "passed": 107,
   "failed": 0,
   "packages": [
+    {
+      "package": "r/ariawashere/archive",
+      "tests": 21
+    },
     {
       "package": "r/ariawashere/aria",
       "tests": 4
@@ -29,6 +33,111 @@
     }
   ],
   "tests": [
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestOpenArchiveWritesTheNightAndTheFrameUpInYourTransaction",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestNightRecordsUseTheServersFormat",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestDocumentsShowAriasVersion",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestAccusingTheLeakerWithTheFrameUpSolvesAndExposesAria",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestAccusingTheScapegoatFails",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestTheRightNameWithTheWrongEntryFails",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestOnlyTheDetectiveCanAccuse",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestAClosedArchiveCaseCannotBeAccusedAgain",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestArchiveCasesCannotBeSeededOrRevealed",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestLevel2LaundersTheFrameUpAndEditsTheText",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestLevel2FacilitiesAlsoDoesHonestWork",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestOpenArchiveNeedsClearance",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestRealmsCannotOpenArchiveCases",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestStageIsForTheCaseOfficeOnly",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestAriasRoutineAnswersOnlyToTheArchive",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestOnlyTheCaseOfficeCanExposeAria",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestTwoDetectivesGetTheirOwnCases",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestCaseJSONAndRegisterMarkArchiveCases",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestBriefingTellsYouHowToPlay",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestUnknownCasesAndHostileIdsRenderSafely",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/archive",
+      "name": "TestKeySeqIsZeroForCasesTheArchiveNeverStaged",
+      "status": "pass"
+    },
     {
       "package": "r/ariawashere/aria",
       "name": "TestStrangerCannotCommandAria",
