@@ -189,8 +189,14 @@ function drawSteps(steps = []) {
 }
 
 $('#btn-guest').onclick = () => newCase('guest');
+// Adena injects window.adena a moment after the page loads; give it time before sending anyone to install it.
+async function adenaReady(ms = 2500) {
+  for (const end = Date.now() + ms; !wallet.available() && Date.now() < end;) await sleep(100);
+  return wallet.available();
+}
 $('#btn-adena').onclick = async () => {
-  if (!wallet.available()) { window.open('https://www.adena.app/', '_blank', 'noopener'); return; }
+  if (!(await adenaReady())) { window.open('https://www.adena.app/', '_blank', 'noopener'); return; }
+  if (!REG) { $('#bi-caption').textContent = 'Still reaching Gno.land… try again in a moment.'; return; }
   if (!wallet.address || wallet.gnot < 0.2) {
     try {
       await wallet.connect(REG.chainid, REG.rpc);
@@ -204,7 +210,7 @@ $('#btn-adena').onclick = async () => {
 };
 if (!wallet.available()) $('#btn-adena').textContent = 'Get Adena, the free Gno.land wallet';
 // Extensions inject window.adena a moment after load.
-setTimeout(() => { if (wallet.available()) { $('#btn-adena').textContent = 'Badge in with Adena'; caption(); } }, 1200);
+adenaReady(6000).then((ok) => { if (ok && !wallet.address) { $('#btn-adena').textContent = 'Badge in with Adena'; caption(); } });
 
 async function clearanceOf(addr) {
   try { return (await api('/api/clearance', { address: addr })).clearance; } catch { return 1; }
