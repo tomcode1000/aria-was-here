@@ -8,7 +8,8 @@ import { spawn } from 'node:child_process';
 export function loadDeployment(root, chainid = process.env.CHAINID || 'onyx-1') {
   const dep = JSON.parse(fs.readFileSync(path.join(root, 'deployments', `${chainid}.json`), 'utf8'));
   const paths = Object.fromEntries(Object.entries(dep.realms).map(([k, v]) => [k, v.pkgpath]));
-  return { chainid: dep.chainid, remote: process.env.GNO_RPC || dep.remote, operator: dep.operator, paths };
+  // GNO_OPERATOR: the key that signs now, if the role was handed over (scripts/hand-over.sh)
+  return { chainid: dep.chainid, remote: process.env.GNO_RPC || dep.remote, operator: process.env.GNO_OPERATOR || dep.operator, paths };
 }
 
 // gnokey prints return values Go-style: ("c4" string), (8 int), (true bool).

@@ -31,6 +31,7 @@ Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tave
 | 86 tests (45 realm tests in Gno, 41 game server tests in Node), run by CI on every push, with format, lint and CodeQL | [CI workflow](.github/workflows/ci.yml) · [CodeQL](.github/workflows/codeql.yml) | [CI workflow](.github/workflows/ci.yml) · [test summary](docs/assets/test-summary.json) |
 | Deployed on the Gno.land testnet (Onyx), every upload recorded | [deployments/onyx-1.json](deployments/onyx-1.json) · gnoweb: [register](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/casefile) · [records trail](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/records) · [ARIA's statement](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria) · [badges](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/badges) |
 | A full case played on the live testnet: opened, record synced, ARIA launders a change through facilities, answer sealed, accused, revealed and solved; the trail read back from the chain names ARIA behind facilities | [saved run, 6 transactions + read-back](docs/runs/2026-12-10T11-44-18Z-live-case.json) · [case c4 on gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/casefile:case/c4) · [script](scripts/live-case.sh) · played on the first deployment, [onyx-1-awh.json](deployments/onyx-1-awh.json) |
+| Played in the browser on the live testnet: case c2 solved from the ledger (ARIA's key edit, entry #45); case c3 shows ARIA's live edits at Analyst level, some direct and some laundered through facilities | [c2 as the chain holds it](docs/runs/2026-12-10-case-c2.json) · [c3](docs/runs/2026-12-10-case-c3.json) · [export script](scripts/export-case.mjs) |
 | Reviewed against Gno's own contract-review checklist: `cur.IsCurrent()` on every state change, `IsUserCall()` for wallet-only calls, copies instead of pointers, sanitized `Render` | tests [`TestGetEntryReturnsACopy`, `TestRenderEscapesCaseIDAndValues`](gno/r/ariawashere/records/records_test.gno), [`TestAccusedNameCannotInjectMarkdown`](gno/r/ariawashere/casefile/casefile_test.gno) |
 
 ## How a case plays
@@ -93,6 +94,31 @@ Each case is one set of transactions: `casefile.Open` → `facilities.SyncAll` (
 ARIA's key edit → `casefile.Seed` (the sealed answer) → ARIA's live edits → `casefile.Accuse` → `casefile.Reveal`.
 Guests play with the server's wallet; with [Adena](https://www.adena.app/) you sign `Open` and `Accuse` yourself
 and the badge goes to your address.
+
+## Host it
+
+On a Lightsail box that already runs Caddy (Lightsail → instance → Connect using SSH):
+
+```sh
+sudo mkdir -p /opt/aria-was-here && sudo chown "$USER":"$USER" /opt/aria-was-here
+git clone https://github.com/tomcode1000/aria-was-here.git /opt/aria-was-here
+bash /opt/aria-was-here/deploy/lightsail-add.sh aria-was-here.<ip-with-dashes>.sslip.io
+```
+
+The script installs a checksum-verified `gnokey`, creates a new key on the server (its recovery phrase never
+leaves the box) and prints its address. Fund it at faucet.gno.land, add the AI keys to `/opt/aria-was-here/.env`,
+then the current operator hands the role over on chain with `scripts/hand-over.sh <address>` (three public
+`SetOperator` transactions). Update later with `bash /opt/aria-was-here/deploy/update.sh`.
+
+## Honest limitations
+
+- **The game server is trusted for the story, not the verdict.** It writes the case and plays ARIA. It cannot
+  change the sealed answer, accuse for you, award a badge, or hide a write from the trail.
+- **Guests share the server's wallet**, so guest badges accrue to one address. Play with Adena to earn your own.
+- **Adena play is untested with a real wallet so far.** Guest play is tested end to end on Onyx.
+- **Every case costs testnet gas** (about 9–12 transactions, roughly 1 GNOT in fees), paid by the operator key.
+- **The ledger makes ARIA's edits findable by design.** The puzzle is reading which edit framed whom, not finding
+  that she edited; from Analyst up she hides behind facilities, which also makes honest syncs.
 
 ## Credits
 

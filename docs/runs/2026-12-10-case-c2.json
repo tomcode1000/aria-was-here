@@ -1,0 +1,364 @@
+{
+  "chainid": "onyx-1",
+  "remote": "https://rpc.onyx.testnets.gno.land:443",
+  "readAtHeight": 1758625,
+  "readAt": "2026-12-10T13:42:47.410Z",
+  "note": "Played in the browser as a guest: accused Priya Kapoor citing entry #45, solved.",
+  "realms": {
+    "records": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/records",
+    "facilities": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+    "aria": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria",
+    "badges": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/badges",
+    "casefile": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/casefile"
+  },
+  "case": {
+    "id": "c2",
+    "player": "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4",
+    "level": 1,
+    "status": "solved",
+    "title": "Project GLASSHOUSE",
+    "seal": "35118492443d4c5713ca4d16648e0d7c52c3b9b7159f0b5af0120a0a427f73e1",
+    "accused": "Priya Kapoor",
+    "evidence": 45,
+    "culprit": "Priya Kapoor",
+    "keySeq": 45,
+    "requested": 1757013,
+    "opened": 1757019,
+    "closed": 1757052
+  },
+  "trail": [
+    {
+      "seq": 23,
+      "height": 1757017,
+      "case": "c2",
+      "key": "badge:b1",
+      "old": "",
+      "new": "Mon 18:55 · Jules Arnaud · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 24,
+      "height": 1757017,
+      "case": "c2",
+      "key": "badge:b2",
+      "old": "",
+      "new": "Mon 19:10 · Priya Kapoor · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 25,
+      "height": 1757017,
+      "case": "c2",
+      "key": "badge:b3",
+      "old": "",
+      "new": "Mon 19:15 · Tobin Wright · Main Lobby · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 26,
+      "height": 1757017,
+      "case": "c2",
+      "key": "badge:b4",
+      "old": "",
+      "new": "Mon 21:30 · Tobin Wright · Secure Design Lab · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 27,
+      "height": 1757017,
+      "case": "c2",
+      "key": "badge:b5",
+      "old": "",
+      "new": "Tue 02:30 · Priya Kapoor · Main Lobby · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 28,
+      "height": 1757017,
+      "case": "c2",
+      "key": "badge:b6",
+      "old": "",
+      "new": "Tue 02:35 · Priya Kapoor · Secure Design Lab · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 29,
+      "height": 1757017,
+      "case": "c2",
+      "key": "badge:b7",
+      "old": "",
+      "new": "Tue 02:47 · Jules Arnaud · Secure Design Lab · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 30,
+      "height": 1757017,
+      "case": "c2",
+      "key": "badge:b8",
+      "old": "",
+      "new": "Tue 03:05 · Priya Kapoor · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 31,
+      "height": 1757017,
+      "case": "c2",
+      "key": "badge:b9",
+      "old": "",
+      "new": "Tue 03:10 · Tobin Wright · Secure Design Lab · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 32,
+      "height": 1757017,
+      "case": "c2",
+      "key": "badge:b10",
+      "old": "",
+      "new": "Tue 07:00 · Tobin Wright · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 33,
+      "height": 1757017,
+      "case": "c2",
+      "key": "email:e1",
+      "old": "",
+      "new": "sha256:d7e984caaa6a7c9a85d32b578b86bc0ec3dd9aadb003e2db93e8390842a1d172",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 34,
+      "height": 1757017,
+      "case": "c2",
+      "key": "email:e2",
+      "old": "",
+      "new": "sha256:65ca9ae4a8d5fbd2e80b064c2e5b2c93c943dd3f9bdd8a0b122b5df4e90c1488",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 35,
+      "height": 1757017,
+      "case": "c2",
+      "key": "email:e3",
+      "old": "",
+      "new": "sha256:0220b148641cb72ea62fd41ddd2ad156be1b80cd96eccde61d45f2bfc62835a4",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 36,
+      "height": 1757017,
+      "case": "c2",
+      "key": "email:e4",
+      "old": "",
+      "new": "sha256:04f2fe6a91400a6a495fb07ffad8794c5246435f841e9b6c8b23cd3df1b102ac",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 37,
+      "height": 1757017,
+      "case": "c2",
+      "key": "email:e5",
+      "old": "",
+      "new": "sha256:f8b04e494e0bba404d7a431b80705df4d8e3d148adadf0559ebb3bc2c5e6e1e3",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 38,
+      "height": 1757017,
+      "case": "c2",
+      "key": "email:e6",
+      "old": "",
+      "new": "sha256:e209c38a9bb17b99bd0a6ab89960bf7e989ef6cc165d5a9157027239a4342065",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 39,
+      "height": 1757017,
+      "case": "c2",
+      "key": "clue:c1",
+      "old": "",
+      "new": "sha256:c8d203e1803d882489bcfcb58b80ad348e9bc19836bea35fd8cf82da4347de84",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 40,
+      "height": 1757017,
+      "case": "c2",
+      "key": "clue:c2",
+      "old": "",
+      "new": "sha256:b25e6899dd52c88bbbfea5442d01aef4d705c2106b3bbd5aa370e0976f06b58d",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 41,
+      "height": 1757017,
+      "case": "c2",
+      "key": "clue:c3",
+      "old": "",
+      "new": "sha256:97a99135122e7f6bbf0dbfdf9588b9dae0495ecbf8b930c4aa5dced92e631536",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 42,
+      "height": 1757017,
+      "case": "c2",
+      "key": "clue:c4",
+      "old": "",
+      "new": "sha256:5813d94fee0e0d26634397f09e40fb36d7349dbb3019be4e098c9be5d2412f2b",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 43,
+      "height": 1757017,
+      "case": "c2",
+      "key": "clue:c5",
+      "old": "",
+      "new": "sha256:3f96b6c5e2973f04a14dc54a9c293f5057c41ef441e5236812bf2a56c75c4bfb",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 44,
+      "height": 1757017,
+      "case": "c2",
+      "key": "clue:c6",
+      "old": "",
+      "new": "sha256:19905c20c759805d3863f339279cf366994df8190f8150b8cf6d8da1e878bc5b",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 45,
+      "height": 1757018,
+      "case": "c2",
+      "key": "badge:b6",
+      "old": "Tue 02:35 · Priya Kapoor · Secure Design Lab · IN",
+      "new": "Tue 02:35 · Jules Arnaud · Secure Design Lab · IN",
+      "note": "formatting cleanup",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "ARIA, directly"
+    }
+  ],
+  "ariaEdits": [
+    {
+      "seq": 45,
+      "height": 1757018,
+      "key": "badge:b6",
+      "old": "Tue 02:35 · Priya Kapoor · Secure Design Lab · IN",
+      "new": "Tue 02:35 · Jules Arnaud · Secure Design Lab · IN",
+      "who": "ARIA, directly",
+      "note": "formatting cleanup"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let REG = null;
 let level = 1;
 let clearance = 1;
+let levelChosen = false; // until the player picks a rung, play the highest one unlocked
 
 const BOOT = [
   'ENVYDIA OS 12.0 — internal build',
@@ -89,7 +90,7 @@ function caption() {
 
 function setClearance(c) {
   clearance = Math.max(1, Number(c) || 1);
-  level = Math.min(level, clearance);
+  level = levelChosen ? Math.min(level, clearance) : clearance;
   for (const r of document.querySelectorAll('.rung')) {
     const l = Number(r.dataset.level);
     r.disabled = l > clearance;
@@ -97,7 +98,7 @@ function setClearance(c) {
     r.querySelector('em').textContent = l === level ? 'YOU' : l > clearance ? 'LOCKED' : '';
   }
 }
-for (const r of document.querySelectorAll('.rung')) r.onclick = () => { level = Number(r.dataset.level); sfx.blip(); setClearance(clearance); };
+for (const r of document.querySelectorAll('.rung')) r.onclick = () => { levelChosen = true; level = Number(r.dataset.level); sfx.blip(); setClearance(clearance); };
 
 const GEN_LINES = [
   'ARIA is preparing your case…',

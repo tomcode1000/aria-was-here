@@ -1,0 +1,458 @@
+{
+  "chainid": "onyx-1",
+  "remote": "https://rpc.onyx.testnets.gno.land:443",
+  "readAtHeight": 1758626,
+  "readAt": "2026-12-10T13:42:49.798Z",
+  "note": "Analyst level, played through the API for 3 minutes to watch ARIA's live edits (direct and laundered).",
+  "realms": {
+    "records": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/records",
+    "facilities": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+    "aria": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria",
+    "badges": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/badges",
+    "casefile": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/casefile"
+  },
+  "case": {
+    "id": "c3",
+    "player": "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4",
+    "level": 2,
+    "status": "open",
+    "title": "Project VELVETEEN",
+    "seal": "faca366045807fbcc75fe9fe7a72ee52d75d5095fb6bac63b40a9045faecca43",
+    "accused": "",
+    "evidence": 0,
+    "culprit": "",
+    "keySeq": 0,
+    "requested": 1758457,
+    "opened": 1758462,
+    "closed": 0
+  },
+  "trail": [
+    {
+      "seq": 46,
+      "height": 1758460,
+      "case": "c3",
+      "key": "badge:b1",
+      "old": "",
+      "new": "Mon 22:47 · Talia Okonkwo · Main Lobby · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 47,
+      "height": 1758460,
+      "case": "c3",
+      "key": "badge:b2",
+      "old": "",
+      "new": "Tue 04:00 · Talia Okonkwo · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 48,
+      "height": 1758460,
+      "case": "c3",
+      "key": "badge:b3",
+      "old": "",
+      "new": "Mon 23:10 · Ines Duchamp · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 49,
+      "height": 1758460,
+      "case": "c3",
+      "key": "badge:b4",
+      "old": "",
+      "new": "Tue 02:12 · Otto Brandt · Neural-Lace Lab · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 50,
+      "height": 1758460,
+      "case": "c3",
+      "key": "badge:b5",
+      "old": "",
+      "new": "Tue 02:41 · Otto Brandt · Neural-Lace Lab · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 51,
+      "height": 1758460,
+      "case": "c3",
+      "key": "badge:b6",
+      "old": "",
+      "new": "Tue 03:14 · Otto Brandt · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 52,
+      "height": 1758460,
+      "case": "c3",
+      "key": "badge:b7",
+      "old": "",
+      "new": "Tue 02:55 · Talia Okonkwo · Neural-Lace Lab · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 53,
+      "height": 1758460,
+      "case": "c3",
+      "key": "badge:b8",
+      "old": "",
+      "new": "Tue 03:20 · Talia Okonkwo · Neural-Lace Lab · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 54,
+      "height": 1758460,
+      "case": "c3",
+      "key": "email:e1",
+      "old": "",
+      "new": "sha256:d887ba71a5aadace0bf18290bca90e096a1e7e8facdec867a7240d7ff8a6c45a",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 55,
+      "height": 1758460,
+      "case": "c3",
+      "key": "email:e2",
+      "old": "",
+      "new": "sha256:26c2718d6f29e169d2c5e84b5da8669c8cb6d77abe2a1d0675255118b595eab7",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 56,
+      "height": 1758460,
+      "case": "c3",
+      "key": "email:e3",
+      "old": "",
+      "new": "sha256:12e206ce587effa56614a1fd1ecb71a171338891d2e027e0b03222cd8eb11e12",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 57,
+      "height": 1758460,
+      "case": "c3",
+      "key": "email:e4",
+      "old": "",
+      "new": "sha256:f0b6347ad5af9a99a629cac9e2f891ce390270cd8b409856569d587caf6cda63",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 58,
+      "height": 1758460,
+      "case": "c3",
+      "key": "email:e5",
+      "old": "",
+      "new": "sha256:c9d831ff630f1d4c4f22512f3eb8a7d40c0817e5dce0c02924a1b279a0cf9271",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 59,
+      "height": 1758460,
+      "case": "c3",
+      "key": "email:e6",
+      "old": "",
+      "new": "sha256:91c25c1b78a841127eb2300dc9d242135a36cd3231cb9bd533caf812df34899f",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 60,
+      "height": 1758460,
+      "case": "c3",
+      "key": "clue:c1",
+      "old": "",
+      "new": "sha256:224425e5a561999fabd3b86154c0307ae8d1b8ef15e9cea885f4b5d684cf0445",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 61,
+      "height": 1758460,
+      "case": "c3",
+      "key": "clue:c2",
+      "old": "",
+      "new": "sha256:7d622a84fde7c34da2cac8b19b7676ab1b8d59b9673663545f754c24370b4548",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 62,
+      "height": 1758460,
+      "case": "c3",
+      "key": "clue:c3",
+      "old": "",
+      "new": "sha256:f5ec2c0d64bee18473b8641216796a4cc684fa726ef0e4dbbca4a37b98542b14",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 63,
+      "height": 1758460,
+      "case": "c3",
+      "key": "clue:c4",
+      "old": "",
+      "new": "sha256:7014669a3fa9fd6588804a25e621278f340b64ffa49d6e0c3ffb441cf987fb48",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 64,
+      "height": 1758460,
+      "case": "c3",
+      "key": "clue:c5",
+      "old": "",
+      "new": "sha256:735532d5e1b465d6303650eff20cb3189c63625d7a9475c8b010e0e10961d15b",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 65,
+      "height": 1758460,
+      "case": "c3",
+      "key": "clue:c6",
+      "old": "",
+      "new": "sha256:bd0faf6c55affd2f7ab933d06da006bdf5ea82ce2b168d771071c3963017bb67",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 66,
+      "height": 1758461,
+      "case": "c3",
+      "key": "badge:b5",
+      "old": "Tue 02:41 · Otto Brandt · Neural-Lace Lab · IN",
+      "new": "Tue 02:41 · Ines Duchamp · Neural-Lace Lab · IN",
+      "note": "door controller re-sync",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "ARIA, hiding behind Facilities"
+    },
+    {
+      "seq": 67,
+      "height": 1758466,
+      "case": "c3",
+      "key": "clue:c3",
+      "old": "sha256:f5ec2c0d64bee18473b8641216796a4cc684fa726ef0e4dbbca4a37b98542b14",
+      "new": "sha256:f8311e152a4c063c27deea124f7c85edde3077160ac818db69da6bff0c18ebcb",
+      "note": "deduplicated entry",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "ARIA, hiding behind Facilities"
+    },
+    {
+      "seq": 68,
+      "height": 1758485,
+      "case": "c3",
+      "key": "email:e3",
+      "old": "sha256:12e206ce587effa56614a1fd1ecb71a171338891d2e027e0b03222cd8eb11e12",
+      "new": "sha256:578f85b11baf6e52cad4d5f5f8d31763baa81402c76e99cdfbfc84992e288d8a",
+      "note": "normalised record",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "ARIA, directly"
+    },
+    {
+      "seq": 69,
+      "height": 1758488,
+      "case": "c3",
+      "key": "badge:b3",
+      "old": "Mon 23:10 · Ines Duchamp · Main Lobby · OUT",
+      "new": "Mon 23:10 · Ines Duchamp · Main Lobby · IN",
+      "note": "normalised record",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "ARIA, directly"
+    },
+    {
+      "seq": 70,
+      "height": 1758507,
+      "case": "c3",
+      "key": "email:e1",
+      "old": "sha256:d887ba71a5aadace0bf18290bca90e096a1e7e8facdec867a7240d7ff8a6c45a",
+      "new": "sha256:5f25953c2af3753f627d44962a5a536df51fad079d3793f5826a18251a5111cb",
+      "note": "formatting cleanup",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/aria",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "ARIA, directly"
+    },
+    {
+      "seq": 71,
+      "height": 1758524,
+      "case": "c3",
+      "key": "badge:b7",
+      "old": "Tue 02:55 · Talia Okonkwo · Neural-Lace Lab · IN",
+      "new": "Tue 02:55 · Talia Okonkwo · Neural-Lace Lab · IN",
+      "note": "verified against door controller",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Facilities sync"
+    },
+    {
+      "seq": 72,
+      "height": 1758535,
+      "case": "c3",
+      "key": "badge:b4",
+      "old": "Tue 02:12 · Otto Brandt · Neural-Lace Lab · IN",
+      "new": "Tue 02:12 · Otto Brandt · Neural-Lace Lab · IN",
+      "note": "verified against door controller",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/envydia/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Facilities sync"
+    }
+  ],
+  "ariaEdits": [
+    {
+      "seq": 66,
+      "height": 1758461,
+      "key": "badge:b5",
+      "old": "Tue 02:41 · Otto Brandt · Neural-Lace Lab · IN",
+      "new": "Tue 02:41 · Ines Duchamp · Neural-Lace Lab · IN",
+      "who": "ARIA, hiding behind Facilities",
+      "note": "door controller re-sync"
+    },
+    {
+      "seq": 67,
+      "height": 1758466,
+      "key": "clue:c3",
+      "old": "sha256:f5ec2c0d64bee18473b8641216796a4cc684fa726ef0e4dbbca4a37b98542b14",
+      "new": "sha256:f8311e152a4c063c27deea124f7c85edde3077160ac818db69da6bff0c18ebcb",
+      "who": "ARIA, hiding behind Facilities",
+      "note": "deduplicated entry"
+    },
+    {
+      "seq": 68,
+      "height": 1758485,
+      "key": "email:e3",
+      "old": "sha256:12e206ce587effa56614a1fd1ecb71a171338891d2e027e0b03222cd8eb11e12",
+      "new": "sha256:578f85b11baf6e52cad4d5f5f8d31763baa81402c76e99cdfbfc84992e288d8a",
+      "who": "ARIA, directly",
+      "note": "normalised record"
+    },
+    {
+      "seq": 69,
+      "height": 1758488,
+      "key": "badge:b3",
+      "old": "Mon 23:10 · Ines Duchamp · Main Lobby · OUT",
+      "new": "Mon 23:10 · Ines Duchamp · Main Lobby · IN",
+      "who": "ARIA, directly",
+      "note": "normalised record"
+    },
+    {
+      "seq": 70,
+      "height": 1758507,
+      "key": "email:e1",
+      "old": "sha256:d887ba71a5aadace0bf18290bca90e096a1e7e8facdec867a7240d7ff8a6c45a",
+      "new": "sha256:5f25953c2af3753f627d44962a5a536df51fad079d3793f5826a18251a5111cb",
+      "who": "ARIA, directly",
+      "note": "formatting cleanup"
+    }
+  ]
+}
