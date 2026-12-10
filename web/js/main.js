@@ -74,11 +74,13 @@ async function health() {
 async function loadRegister() {
   try {
     REG = await api('/api/register');
-    $('#register').textContent = `Public register: ${REG.opened} cases opened, ${REG.solved} solved · ${REG.chainid} block ${REG.height}`;
+    $('#register').textContent = REG.stale
+      ? `Public register: the ${REG.chainid} testnet is not answering right now${REG.height ? ` (last seen at block ${REG.height})` : ''}`
+      : `Public register: ${REG.opened} cases opened, ${REG.solved} solved · ${REG.chainid} block ${REG.height}`;
     if (!wallet.address) setClearance(1); // guests get a one-case trial at Visitor
     caption();
   } catch {
-    $('#bi-caption').textContent = 'The chain is not answering. Try again in a minute.';
+    if (!REG) $('#bi-caption').textContent = 'The game server is not answering. Try again in a minute.';
   }
 }
 
@@ -86,7 +88,9 @@ const FAUCET = 'https://faucet.gno.land';
 function caption() {
   if (!REG) return;
   const cap = $('#bi-caption');
-  if (!wallet.available()) {
+  if (REG.stale && wallet.address) {
+    cap.innerHTML = `Badged in as <b>${shortAddr(wallet.address)}</b>. The ${REG.chainid} testnet is not answering right now, so cases can't open. This page retries by itself.`;
+  } else if (!wallet.available()) {
     cap.innerHTML = `Adena is the Gno.land wallet: a free browser extension, about a minute to set up. Then get free testnet GNOT at <a href="${FAUCET}" target="_blank" rel="noopener">faucet.gno.land</a>.`;
   } else if (!wallet.address) {
     cap.innerHTML = `Adena found. Connecting switches it to the Gno.land testnet (${REG.chainid}).`;
@@ -119,6 +123,7 @@ const GEN_LINES = [
 ];
 
 async function newCase(mode) {
+  if (REG?.stale) { $('#bi-caption').textContent = `The ${REG.chainid} testnet is not answering right now, so a case can't be opened on chain. This page retries by itself; try again in a minute.`; return; }
   sfx.unlock(); sfx.stopTitleMusic(); sfx.boot();
   const btns = document.querySelectorAll('#boot-actions button');
   btns.forEach((b) => (b.disabled = true));

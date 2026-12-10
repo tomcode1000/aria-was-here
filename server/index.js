@@ -85,13 +85,21 @@ async function tts(req, res) {
 }
 
 let registerCache = { at: 0, data: null };
+// The testnet RPC sometimes drops out. What never changes (chain id, realm paths) is always served,
+// with the last numbers the chain gave, so a wallet can still connect and the page says it is stale.
 async function register() {
   if (Date.now() - registerCache.at < 4000 && registerCache.data) return registerCache.data;
-  const [height, stats, clearance] = await Promise.all([
-    chain.height(),
-    chain.evaluateAll('casefile', 'Stats()'),
-    chain.evaluate('badges', `Clearance(${JSON.stringify(chain.operator)})`),
-  ]);
+  let height, stats, clearance;
+  try {
+    [height, stats, clearance] = await Promise.all([
+      chain.height(),
+      chain.evaluateAll('casefile', 'Stats()'),
+      chain.evaluate('badges', `Clearance(${JSON.stringify(chain.operator)})`),
+    ]);
+  } catch (e) {
+    const last = registerCache.data;
+    return { ...(last || { chainid: chain.chainid, height: null, opened: null, solved: null, failed: null, operator: chain.operator, guestClearance: 1, paths: chain.paths, gnoweb: process.env.GNOWEB || 'https://onyx.testnets.gno.land', rpc: chain.remote }), stale: true, chainError: String(e.message || e) };
+  }
   const data = { chainid: chain.chainid, height, opened: stats[0], solved: stats[1], failed: stats[2], operator: chain.operator, guestClearance: clearance, paths: chain.paths, gnoweb: process.env.GNOWEB || 'https://onyx.testnets.gno.land', rpc: chain.remote };
   registerCache = { at: Date.now(), data };
   return data;
