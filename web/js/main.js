@@ -75,18 +75,26 @@ async function loadRegister() {
   try {
     REG = await api('/api/register');
     $('#register').textContent = `Public register: ${REG.opened} cases opened, ${REG.solved} solved · ${REG.chainid} block ${REG.height}`;
-    if (!wallet.address) setClearance(REG.guestClearance);
+    if (!wallet.address) setClearance(1); // guests get a one-case trial at Visitor
     caption();
   } catch {
     $('#bi-caption').textContent = 'The chain is not answering. Try again in a minute.';
   }
 }
 
+const FAUCET = 'https://faucet.gno.land';
 function caption() {
   if (!REG) return;
-  $('#bi-caption').innerHTML = wallet.address
-    ? `Badged in as <b>${shortAddr(wallet.address)}</b>. Gno.land testnet ${REG.chainid}, block ${REG.height}.`
-    : `Your wallet is your badge. Guests play with the game server's wallet. Gno.land testnet ${REG.chainid}, block ${REG.height}.`;
+  const cap = $('#bi-caption');
+  if (!wallet.available()) {
+    cap.innerHTML = `Adena is the Gno.land wallet: a free browser extension, about a minute to set up. Then get free testnet GNOT at <a href="${FAUCET}" target="_blank" rel="noopener">faucet.gno.land</a>.`;
+  } else if (!wallet.address) {
+    cap.innerHTML = `Adena found. Connecting switches it to the Gno.land testnet (${REG.chainid}).`;
+  } else if (wallet.gnot < 1) {
+    cap.innerHTML = `<b>${shortAddr(wallet.address)}</b> has ${wallet.gnot.toFixed(2)} GNOT. Each case needs about 0.2. Get free testnet GNOT at <a href="${FAUCET}" target="_blank" rel="noopener">faucet.gno.land</a>, then press the button again.`;
+  } else {
+    cap.innerHTML = `Badged in as <b>${shortAddr(wallet.address)}</b> · ${wallet.gnot.toFixed(1)} testnet GNOT · block ${REG.height}. Adena will ask you to sign two things: opening the case, and your accusation.`;
+  }
 }
 
 function setClearance(c) {
@@ -96,7 +104,8 @@ function setClearance(c) {
     const l = Number(r.dataset.level);
     r.disabled = l > clearance;
     r.classList.toggle('you', l === level);
-    r.querySelector('em').textContent = l === level ? 'YOU' : l > clearance ? 'LOCKED' : '';
+    r.querySelector('em').textContent = l === level ? 'YOU' : l > clearance ? (wallet.address ? 'LOCKED' : 'ADENA') : '';
+    if (l > 1 && !wallet.address) r.title = 'Clearance is kept on your own address: badge in with Adena to climb';
   }
 }
 for (const r of document.querySelectorAll('.rung')) r.onclick = () => { levelChosen = true; level = Number(r.dataset.level); sfx.blip(); setClearance(clearance); };
@@ -129,9 +138,9 @@ async function newCase(mode) {
     setClearance(clearance);
   };
   try {
-    let body = { mode: 'guest', level };
+    let body = { mode: 'guest', level: 1 };
     if (mode === 'wallet') {
-      st.textContent = 'Approve "casefile.Open" in Adena. This opens your case on chain.';
+      st.textContent = 'Approve "casefile.Open" in Adena. This opens your case on chain, signed by you.';
       clearInterval(spin);
       const data = await wallet.call(REG.paths.casefile, 'Open', [level]);
       body = { mode: 'wallet', level, player: wallet.address, caseId: parseCaseId(data) };
@@ -182,10 +191,10 @@ function drawSteps(steps = []) {
 $('#btn-guest').onclick = () => newCase('guest');
 $('#btn-adena').onclick = async () => {
   if (!wallet.available()) { window.open('https://www.adena.app/', '_blank', 'noopener'); return; }
-  if (!wallet.address) {
+  if (!wallet.address || wallet.gnot < 0.2) {
     try {
       await wallet.connect(REG.chainid, REG.rpc);
-      $('#btn-adena').textContent = 'Start a case with Adena';
+      $('#btn-adena').textContent = wallet.gnot < 0.2 ? 'Check my balance again' : 'Start my case';
       caption();
       setClearance(await clearanceOf(wallet.address));
     } catch (e) { $('#bi-caption').textContent = String(e.message || e); }
@@ -193,7 +202,9 @@ $('#btn-adena').onclick = async () => {
   }
   newCase('wallet');
 };
-if (!wallet.available()) $('#btn-adena').textContent = 'Get Adena (Gno.land wallet)';
+if (!wallet.available()) $('#btn-adena').textContent = 'Get Adena, the free Gno.land wallet';
+// Extensions inject window.adena a moment after load.
+setTimeout(() => { if (wallet.available()) { $('#btn-adena').textContent = 'Badge in with Adena'; caption(); } }, 1200);
 
 async function clearanceOf(addr) {
   try { return (await api('/api/clearance', { address: addr })).clearance; } catch { return 1; }

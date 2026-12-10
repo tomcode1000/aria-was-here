@@ -54,7 +54,9 @@ h1 { font: clamp(84px, 11vw, 150px)/.86 var(--pixel); margin: 0 0 34px; letter-s
 .lede { font: 17px/1.65 var(--mono); max-width: 600px; margin: 0 0 34px; color: #cfcabb; }
 .lede b { font-weight: 400; color: var(--paper); box-shadow: inset 0 -2px 0 var(--pink); }
 .cta { display: flex; gap: 16px; flex-wrap: wrap; }
-.register { margin: 30px 0 0; font-size: 12px; color: var(--grey); letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+.wallet-note { margin: 22px 0 0; font-size: 13px; color: var(--grey); max-width: 560px; }
+.wallet-note a { color: var(--paper); }
+.register { margin: 14px 0 0; font-size: 12px; color: var(--grey); letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
 .register i { width: 8px; height: 8px; border-radius: 50%; background: var(--grey2); flex: none; }
 .register.live i { background: #5bd38a; box-shadow: 0 0 6px #5bd38a; animation: blink 1.6s infinite steps(1); }
 @keyframes blink { 50% { opacity: .2; } }

@@ -4,6 +4,7 @@ const adena = () => window.adena;
 export const wallet = {
   available: () => !!adena(),
   address: null,
+  gnot: 0,
 
   async connect(chainId, rpcUrl) {
     const a = adena();
@@ -19,6 +20,8 @@ export const wallet = {
     const acc = await a.GetAccount();
     if (acc?.status !== 'success') throw new Error(acc?.message || 'Adena has no account');
     wallet.address = acc.data.address;
+    // coins look like "12345678ugnot"
+    wallet.gnot = Number(/(\d+)ugnot/.exec(acc.data.coins || '')?.[1] || 0) / 1e6;
     return wallet.address;
   },
 

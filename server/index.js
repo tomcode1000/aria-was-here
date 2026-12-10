@@ -113,7 +113,8 @@ const routes = {
     if (liveCases() >= MAX_LIVE_CASES) return [503, { error: 'The case office is full right now. Try again in a few minutes.' }];
     const mode = body.mode === 'wallet' ? 'wallet' : 'guest';
     if (mode === 'wallet' && (!/^g1[0-9a-z]{38}$/.test(String(body.player)) || (body.caseId != null && !/^c\d+$/.test(String(body.caseId))))) return [400, { error: 'wallet cases need a g1 address' }];
-    const s = game.start({ level: body.level, mode, player: body.player, caseId: body.caseId });
+    // Guests get a one-case trial at Visitor: clearance belongs to a player's own address.
+    const s = game.start({ level: mode === 'guest' ? 1 : body.level, mode, player: body.player, caseId: body.caseId });
     return { sid: s.sid };
   },
   'POST /api/state': async (req, body) => (await game.state(body.sid, { viewed: Array.isArray(body.viewed) ? body.viewed : [], room: body.room ?? null, begin: body.begin === true })) || [404, { error: 'no such session' }],

@@ -107,8 +107,8 @@ GNOKEY_NAME=awh-operator GNOKEY_PASSFILE=~/.awh/keypass npm start   # http://loc
 
 Each case is one set of transactions: `casefile.Open` → `facilities.SyncAll` (the night's records) →
 ARIA's key edit → `casefile.Seed` (the sealed answer) → ARIA's live edits → `casefile.Accuse` → `casefile.Reveal`.
-Guests play with the server's wallet; with [Adena](https://www.adena.app/) you sign `Open` and `Accuse` yourself
-and the badge goes to your address.
+With [Adena](https://www.adena.app/) you sign `Open` and `Accuse` yourself and the badge goes to your address; that is
+the way to play. Guests get a one-case trial at Visitor, signed by the server.
 
 ## Host it
 
@@ -129,7 +129,7 @@ then the current operator hands the role over on chain with `scripts/hand-over.s
 
 - **The game server is trusted for the story, not the verdict.** It writes the case and plays ARIA. It cannot
   change the sealed answer, accuse for you, award a badge, or hide a write from the trail.
-- **Guests share the server's wallet**, so guest badges accrue to one address. Play with Adena to earn your own.
+- **Play with Adena; guest mode is a trial.** With [Adena](https://www.adena.app/) you sign `Open` and `Accuse` yourself, and badges and clearance go to your own address (testnet gas is free from [the faucet](https://faucet.gno.land)). Guests get one Visitor case signed by the game server's key: the server acts for them, and their badge goes to a shared wallet. The archive mode needs no server at all.
 - **Adena play is untested with a real wallet so far.** Guest play is tested end to end on Onyx.
 - **Every case costs testnet gas** (about 9–12 transactions, roughly 1 GNOT in fees), paid by the operator key.
 - **The ledger makes ARIA's edits findable by design.** The puzzle is reading which edit framed whom, not finding

@@ -924,8 +924,12 @@ async function sealScreen(r, { accused = null, evidenceSeq = null, timedOut = fa
       el('p', { class: 'next-rung' }, solved && r.clearance > S.level
         ? `Unlocked: ${levels[r.clearance]}. ${r.clearance === 2 ? 'ARIA now hides her key edit behind Facilities. Only the BEHIND column gives her away.' : 'Every edit is laundered now. Trust nothing but the ledger.'}`
         : solved ? 'Every case is new. Can you do it faster?' : 'Every case is new: different people, different lies. Start with the ledger this time.')),
+    S.mode !== 'wallet' ? el('div', { class: 'keep-badge' },
+      el('b', {}, 'That badge went to the shared guest wallet, not to you.'),
+      el('p', {}, 'Badge in with Adena and you sign your own case: the badge, your clearance and your record live on your own address. Analyst and Inspector cases, and the no-server archive case, are for wallet players. Testnet gas is free.'),
+      el('button', { class: 'btn big paper', onclick: () => location.reload() }, 'Badge in with Adena →')) : null,
     el('div', { class: 'stage-actions' },
-      el('button', { class: 'btn big paper', onclick: () => location.reload() }, 'Next case'),
+      el('button', { class: S.mode === 'wallet' ? 'btn big paper' : 'btn ghost', onclick: () => location.reload() }, S.mode === 'wallet' ? 'Next case' : 'Another guest case'),
       el('a', { class: 'btn ghost', href: caseLink, target: '_blank', rel: 'noopener' }, '[ View on gnoweb ]'),
       r.revealTx ? el('span', { class: 'fine' }, `Reveal tx ${r.revealTx.hash.slice(0, 12)}… at block ${r.revealTx.height}`) : null),
     el('p', { class: 'final-line' }, '“Thank you for using Envydia OS. According to my records, ARIA was never here.” — ARIA')));
