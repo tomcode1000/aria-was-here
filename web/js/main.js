@@ -208,7 +208,12 @@ $('#btn-adena').onclick = async () => {
       $('#btn-adena').textContent = wallet.gnot < 0.2 ? 'Check my balance again' : 'Start my case';
       caption();
       setClearance(await clearanceOf(wallet.address));
-    } catch (e) { $('#bi-caption').textContent = String(e.message || e); }
+    } catch (e) {
+      const m = String(e.message || e);
+      $('#bi-caption').textContent = /timed out|timeout|network/i.test(m)
+        ? `Adena couldn't reach the ${REG.chainid} testnet ("${m}"). The testnet is having a moment; press the button again in a minute.`
+        : m;
+    }
     return;
   }
   newCase('wallet');
