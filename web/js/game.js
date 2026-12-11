@@ -886,7 +886,9 @@ async function sealScreen(r, { accused = null, evidenceSeq = null, timedOut = fa
         timedOut ? el('p', {}, `ARIA filed her own report: "${r.scapegoat.name} is the leaker." The case office recorded it.`)
           : el('p', {}, `You accused ${accused?.name ?? c.accused}, citing ledger entry #${evidenceSeq ?? c.evidence}.`),
         timedOut ? null : el('p', { class: 'case-time' }, `Time on the case: ${String(Math.floor(elapsedMs() / 60000)).padStart(2, '0')}:${String(Math.floor((elapsedMs() % 60000) / 1000)).padStart(2, '0')}${S.penalty ? ` (includes +${S.penalty / 60000} min for reconsidering)` : ''}`),
-        solved ? el('p', {}, before && r.clearance > before ? `Clearance raised: ${levels[before]} → ${levels[r.clearance]}.` : `Clearance: ${levels[r.clearance]}.`, el('br'), `Badge ${r.solved} awarded by the badges realm.`)
+        solved ? (S.mode === 'wallet'
+          ? el('p', {}, before && r.clearance > before ? `Clearance raised: ${levels[before]} → ${levels[r.clearance]}.` : `Clearance: ${levels[r.clearance]}.`, el('br'), `Badge ${r.solved} awarded by the badges realm.`)
+          : el('p', {}, 'Badge awarded by the badges realm, on chain.'))
           : el('p', {}, `The truth: ${r.culprit}, and the key edit was entry #${r.keySeq}. No badge this time.`),
         el('div', { class: 'truth-row' }, portraitEl(r.leaker.look, 'sad', 72), el('p', { class: 'small' }, r.truthSummary))),
       el('div', { class: 'aria-changed' },
