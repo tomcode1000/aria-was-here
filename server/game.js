@@ -26,7 +26,7 @@ export function createStore(dir = process.env.AWH_DATA || path.join(os.homedir()
   };
 }
 
-export function createGame({ chain, llm, store = createStore(), now = () => Date.now(), timers = true, generate } = {}) {
+export function createGame({ chain, llm, store = createStore(), now = () => Date.now(), timers = true, generate, pause = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   const sessions = new Map();
   const trailCache = new Map(); // caseId -> { at, trail }
   const gen = generate || (() => generateCase(llm.chatJson));
@@ -65,9 +65,21 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
         const r = await step(s, 'Open a case file', () => chain.call('casefile', 'Open', [s.level], { recover: () => latestRequested(chain.operator) }));
         s.caseId = r.value;
       } else {
-        if (!s.caseId) s.caseId = await latestRequested(s.player);
-        const c = JSON.parse(await chain.evaluate('casefile', `CaseJSON(${JSON.stringify(s.caseId)})`));
-        if (!c || c.player !== s.player || c.status !== 'requested') throw new Error('that case is not waiting for this wallet');
+        // The node we read from can lag a few seconds behind the one that took the player's transaction,
+        // and Adena does not always hand back the new case id: look for the wallet's waiting case, a few times.
+        const mine = async (id) => {
+          if (!id || id === 'none') return null;
+          const c = await chain.evaluate('casefile', `CaseJSON(${JSON.stringify(id)})`).then(JSON.parse).catch(() => null);
+          return c && c.player === s.player && c.status === 'requested' ? c : null;
+        };
+        let found = null;
+        for (let i = 0; i < 6 && !found; i++) {
+          if (i) await pause(2500);
+          found = (await mine(s.caseId)) || (await mine(await latestRequested(s.player).catch(() => null)));
+        }
+        if (!found) throw new Error('that case is not waiting for this wallet');
+        s.caseId = found.id;
+        s.level = Math.max(1, Math.min(3, Number(found.level) || s.level));
         s.steps.push({ label: 'Open a case file (signed by your wallet)', state: 'done' });
       }
       s.statusText = 'ARIA is preparing your case…';
@@ -352,5 +364,11 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
     return { realm, path: chain.paths[realm], file: `${realm}.gno`, source: await sources.get(realm) };
   }
 
-  return { start, get, state, tick, tryWrite, source, askSuspect, askAria, objection, accuse, timeout, sessions, publicCase };
+  // A case this wallet opened that was never set up (the tab closed, the testnet dropped out): play it instead of opening another.
+  async function waiting(player) {
+    const id = await latestRequested(player);
+    return id === 'none' ? null : id;
+  }
+
+  return { start, get, state, tick, tryWrite, source, askSuspect, askAria, objection, accuse, timeout, sessions, publicCase, waiting };
 }

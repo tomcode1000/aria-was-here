@@ -13,7 +13,7 @@ function setup({ level = 1, llm } = {}) {
   const saved = [];
   const store = { save: (chainid, id, data) => saved.push({ chainid, id, data }) };
   const fakeLlm = llm || { chatJson: async () => ({ reply: 'Everything is fine ✨', mood: 'calm' }) };
-  const game = createGame({ chain, llm: fakeLlm, store, now: clock.now, timers: false, generate: async () => validate(CASE00) });
+  const game = createGame({ chain, llm: fakeLlm, store, now: clock.now, timers: false, pause: async () => {}, generate: async () => validate(CASE00) });
   return { chain, clock, saved, game, level };
 }
 
@@ -328,4 +328,34 @@ test('the browser gets the time already spent, so a reload keeps the clock', asy
   const st = await env.game.state(s.sid);
   assert.equal(st.elapsedMs, 20 * 60_000);
   assert.equal(st.remainingMs, 0, 'ARIA\'s live window is over');
+});
+
+test('wallet mode waits for a lagging node: the case is found once the chain shows it', async () => {
+  const env = setup();
+  const wallet = 'g1player0000000000000000000000000000000000';
+  const open = await env.chain.call('casefile', 'Open', [1], { signer: wallet });
+  const real = env.chain.evaluate.bind(env.chain);
+  let misses = 2; // the first two reads come from a node that has not seen the transaction yet
+  env.chain.evaluate = async (realm, expr) => (/^CaseJSON/.test(expr) && misses-- > 0 ? 'null' : real(realm, expr));
+  const s = await ready(env, { mode: 'wallet', player: wallet, caseId: open.value });
+  assert.equal(s.caseId, open.value);
+});
+
+test('wallet mode ignores a wrong case id from the wallet and finds the player\'s own waiting case', async () => {
+  const env = setup();
+  const wallet = 'g1player0000000000000000000000000000000000';
+  const other = await env.chain.call('casefile', 'Open', [1], { signer: 'g1someoneelse' });
+  const mine = await env.chain.call('casefile', 'Open', [1], { signer: wallet });
+  const s = await ready(env, { mode: 'wallet', player: wallet, caseId: other.value });
+  assert.equal(s.caseId, mine.value);
+});
+
+test('a case the wallet opened but never played is offered again, so nothing is signed twice', async () => {
+  const env = setup();
+  const wallet = 'g1player0000000000000000000000000000000000';
+  assert.equal(await env.game.waiting(wallet), null);
+  const open = await env.chain.call('casefile', 'Open', [1], { signer: wallet });
+  assert.equal(await env.game.waiting(wallet), open.value);
+  await ready(env, { mode: 'wallet', player: wallet, caseId: open.value });
+  assert.equal(await env.game.waiting(wallet), null, 'once sealed it is no longer waiting');
 });

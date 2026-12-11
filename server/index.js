@@ -116,6 +116,10 @@ const routes = {
     const [clearance, solved] = await Promise.all([chain.evaluate('badges', `Clearance(${a})`), chain.evaluate('badges', `Solved(${a})`)]);
     return { clearance, solved };
   },
+  'POST /api/waiting': async (req, body) => {
+    if (!/^g1[0-9a-z]{38}$/.test(String(body.player))) return [400, { error: 'not a g1 address' }];
+    return { caseId: await game.waiting(body.player) };
+  },
   'POST /api/case': async (req, body) => {
     if (!allow('case', req)) return [429, { error: 'Too many cases from here this hour. Try again later.' }];
     if (liveCases() >= MAX_LIVE_CASES) return [503, { error: 'The case office is full right now. Try again in a few minutes.' }];

@@ -148,10 +148,15 @@ async function newCase(mode) {
   try {
     let body = { mode: 'guest', level: 1 };
     if (mode === 'wallet') {
-      st.textContent = 'Approve "casefile.Open" in Adena. This opens your case on chain, signed by you.';
-      clearInterval(spin);
-      const data = await wallet.call(REG.paths.casefile, 'Open', [level]);
-      body = { mode: 'wallet', level, player: wallet.address, caseId: parseCaseId(data) };
+      // A case this wallet already opened but never played (tab closed, testnet dropped): resume it, no second signature.
+      let caseId = (await api('/api/waiting', { player: wallet.address }).catch(() => ({}))).caseId;
+      if (caseId) st.textContent = `Resuming case ${caseId}, which your wallet already opened…`;
+      else {
+        st.textContent = 'Approve "casefile.Open" in Adena. This opens your case on chain, signed by you.';
+        clearInterval(spin);
+        caseId = parseCaseId(await wallet.call(REG.paths.casefile, 'Open', [level]));
+      }
+      body = { mode: 'wallet', level, player: wallet.address, caseId };
     }
     const { sid } = await api('/api/case', body);
     // The briefing plays while the chain work runs; BADGE IN appears once the case is sealed.
