@@ -68,3 +68,26 @@ export function makeWallet(getAdena, { sleep = (ms) => new Promise((r) => setTim
 }
 
 export const wallet = makeWallet(() => globalThis.window?.adena);
+
+// Adena can lose its reply when a testnet node drops the connection, even
+// though the signed accusation landed. So while the wallet is open, the game
+// keeps asking the case office, which opens the seal only once the chain itself
+// shows the case as accused. A rejection in Adena still stops everything.
+export async function accuseFromWallet({ sign, ask, onLanded = () => {}, every = 5000, giveUpMs = 180000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), now = Date.now } = {}) {
+  let signed = false;
+  let failed = null;
+  const signing = Promise.resolve().then(sign).then(() => { signed = true; onLanded(); }, (e) => { failed = e; });
+  const started = now();
+  for (let asked = false; ; asked = true) {
+    // Wait for Adena or the next check; once Adena has answered, just pace the checks.
+    if (!signed && !failed) await Promise.race([signing, sleep(every)]);
+    else if (asked) await sleep(every);
+    if (failed && !isNetworkBlip(failed.message)) throw failed;
+    try {
+      return await ask();
+    } catch (e) {
+      if (!/sign the warrant/i.test(String(e?.message))) throw e;
+      if (now() - started > giveUpMs) throw failed || new Error('your accusation has not reached the chain yet');
+    }
+  }
+}

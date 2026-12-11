@@ -1,6 +1,6 @@
 {
-  "total": 501,
-  "passed": 501,
+  "total": 514,
+  "passed": 514,
   "failed": 0,
   "packages": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "package": "server (node)",
-      "tests": 421
+      "tests": 434
     }
   ],
   "tests": [
@@ -435,6 +435,56 @@
     },
     {
       "package": "server (node)",
+      "name": "Adena answers: the seal opens on the first check",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "Adena never answers but the accusation landed: the seal still opens",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "Adena drops the connection after signing: the seal opens once the chain shows it",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "the player rejects in Adena: it stops with that reason and opens nothing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a node lagging behind Adena: keeps checking until the chain catches up",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "checks are paced, never a tight loop, once Adena has answered",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "nothing reaches the chain: gives up after the limit with a plain reason",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "nothing reaches the chain after a dropped connection: reports the connection error",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "any other case-office error is reported at once",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "the wallet is asked to sign exactly once, however many checks run",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
       "name": "CASE 00 validates and its first tamper is the key edit: the leaker's scene entry moved onto the scapegoat",
       "status": "pass"
     },
@@ -691,6 +741,21 @@
     {
       "package": "server (node)",
       "name": "the browser gets the time already spent, so a reload keeps the clock",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "wallet mode waits for a lagging node: the case is found once the chain shows it",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "wallet mode ignores a wrong case id from the wallet and finds the player's own waiting case",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a case the wallet opened but never played is offered again, so nothing is signed twice",
       "status": "pass"
     },
     {

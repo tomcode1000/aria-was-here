@@ -1,0 +1,338 @@
+{
+  "chainid": "onyx-1",
+  "remote": "https://rpc.onyx.testnets.gno.land:443",
+  "readAtHeight": 1784966,
+  "readAt": "2026-12-11T15:27:51.087Z",
+  "note": "Adena wallet game: the player's own wallet signed casefile.Open and casefile.Accuse (Elena Voss, citing ARIA's edit #116); the case office revealed the seal: solved, wallet clearance raised to 2.",
+  "realms": {
+    "records": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/records",
+    "facilities": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+    "aria": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria",
+    "badges": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/badges",
+    "archive": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive",
+    "casefile": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile"
+  },
+  "case": {
+    "id": "c5",
+    "player": "g163vdz9dr8vun3dcnc0r2gcg0w077ypx9vy3cew",
+    "level": 1,
+    "status": "solved",
+    "title": "Project PALE_ECHO",
+    "seal": "d44fe906f8c997f0a4eebcdbdb0cdc2e8d7f59532decaf69e77bedd0183686ae",
+    "accused": "Elena Voss",
+    "evidence": 116,
+    "culprit": "Elena Voss",
+    "keySeq": 116,
+    "requested": 1784596,
+    "opened": 1784683,
+    "closed": 1784960,
+    "archive": false
+  },
+  "trail": [
+    {
+      "seq": 96,
+      "height": 1784679,
+      "case": "c5",
+      "key": "badge:b1",
+      "old": "",
+      "new": "Mon 22:30 · Marcus Bell · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 97,
+      "height": 1784679,
+      "case": "c5",
+      "key": "badge:b2",
+      "old": "",
+      "new": "Tue 01:00 · Elena Voss · Data Center · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 98,
+      "height": 1784679,
+      "case": "c5",
+      "key": "badge:b3",
+      "old": "",
+      "new": "Tue 01:10 · Sam Okoro · Security Hub · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 99,
+      "height": 1784679,
+      "case": "c5",
+      "key": "badge:b4",
+      "old": "",
+      "new": "Tue 01:30 · Elena Voss · Server Racks – East · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 100,
+      "height": 1784679,
+      "case": "c5",
+      "key": "badge:b5",
+      "old": "",
+      "new": "Tue 02:00 · Sam Okoro · Loading Bay · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 101,
+      "height": 1784679,
+      "case": "c5",
+      "key": "badge:b6",
+      "old": "",
+      "new": "Tue 03:45 · Elena Voss · Server Racks – East · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 102,
+      "height": 1784679,
+      "case": "c5",
+      "key": "badge:b7",
+      "old": "",
+      "new": "Tue 04:10 · Sam Okoro · Loading Bay · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 103,
+      "height": 1784679,
+      "case": "c5",
+      "key": "badge:b8",
+      "old": "",
+      "new": "Tue 05:00 · Elena Voss · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 104,
+      "height": 1784679,
+      "case": "c5",
+      "key": "email:e1",
+      "old": "",
+      "new": "sha256:52843ea9e8901406495184b48327d04534d2274ff01af129af8f3a9667c01d0b",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 105,
+      "height": 1784679,
+      "case": "c5",
+      "key": "email:e2",
+      "old": "",
+      "new": "sha256:fd22f89e2fabc2f2d7afbf843b218bf0b57db55c108515c5434291d216facc12",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 106,
+      "height": 1784679,
+      "case": "c5",
+      "key": "email:e3",
+      "old": "",
+      "new": "sha256:7c8971901d62aa304a57df9143daae364a7acf55b6d73a1e650ea36fe11512cd",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 107,
+      "height": 1784679,
+      "case": "c5",
+      "key": "email:e4",
+      "old": "",
+      "new": "sha256:98c94cab4ad7ff7107cbb4e3ed64b2801fdd61aa335201c9f9394cbeca4a0ef1",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 108,
+      "height": 1784679,
+      "case": "c5",
+      "key": "email:e5",
+      "old": "",
+      "new": "sha256:d6a0359c323d63e0913f6425931e0a7ea41e08fd761a3dfe96a174580bc1a18d",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 109,
+      "height": 1784679,
+      "case": "c5",
+      "key": "email:e6",
+      "old": "",
+      "new": "sha256:9a993a0428930851bdc37faa6a40891cd4bf79ae91672d6d352aef382c37415e",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 110,
+      "height": 1784679,
+      "case": "c5",
+      "key": "clue:c1",
+      "old": "",
+      "new": "sha256:b623d420cb592b4dd0571beac0346c6c2d008091e7a395d853df24b6bde03d98",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 111,
+      "height": 1784679,
+      "case": "c5",
+      "key": "clue:c2",
+      "old": "",
+      "new": "sha256:4066503f133cf2bf8ae358bad497087bc0327f59893aebfb5399b07145381d68",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 112,
+      "height": 1784679,
+      "case": "c5",
+      "key": "clue:c3",
+      "old": "",
+      "new": "sha256:f5eb5e2cb54fd137c65c31d6ea91fa0fb058268cc3aa4e4c73167d0c91d7df0f",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 113,
+      "height": 1784679,
+      "case": "c5",
+      "key": "clue:c4",
+      "old": "",
+      "new": "sha256:502b2d28c27e86664bef1b45d726a9e120f374bc4ab744d8833f1f5be57a7aa9",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 114,
+      "height": 1784679,
+      "case": "c5",
+      "key": "clue:c5",
+      "old": "",
+      "new": "sha256:422acdbd1049dcc70929ded11be0bc73b77329013d67b3c4b932ac00ff11eaca",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 115,
+      "height": 1784679,
+      "case": "c5",
+      "key": "clue:c6",
+      "old": "",
+      "new": "sha256:20c8cc0bea3955bcb011bdad476ab6fef512ad6cc415ebb0bc24ac946d14a330",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 116,
+      "height": 1784681,
+      "case": "c5",
+      "key": "badge:b6",
+      "old": "Tue 03:45 · Elena Voss · Server Racks – East · OUT",
+      "new": "Tue 03:45 · Marcus Bell · Server Racks – East · OUT",
+      "note": "normalised record",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "ARIA, directly"
+    }
+  ],
+  "ariaEdits": [
+    {
+      "seq": 116,
+      "height": 1784681,
+      "key": "badge:b6",
+      "old": "Tue 03:45 · Elena Voss · Server Racks – East · OUT",
+      "new": "Tue 03:45 · Marcus Bell · Server Racks – East · OUT",
+      "who": "ARIA, directly",
+      "note": "normalised record"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { api, sha256, shortAddr } from './api.js';
-import { wallet } from './wallet.js';
+import { wallet, accuseFromWallet } from './wallet.js';
 import { sfx } from './sfx.js';
 import { portraitEl } from './portraits.js';
 import { createWorld } from './world.js';
@@ -317,7 +317,7 @@ const RENDER = {
       el('ul', {},
         el('li', {}, 'Interview the suspects. Read the mail. Check the badge log.'),
         el('li', {}, 'Every record in this building is on the Gno.land chain. ARIA can change a record. She cannot hide that she did: the ledger names the program that wrote each change, and the program behind it.'),
-        el('li', { class: 'warn' }, 'Name the leaker and cite the ledger entry that proves the frame-up, before the timer hits 00:00.')),
+        el('li', { class: 'warn' }, 'Name the leaker and cite the ledger entry that proves the frame-up. Take as long as you need: the clock is your score.')),
       el('h3', {}, 'ON CHAIN'),
       el('p', { class: 'mono small' }, `The answer was sealed at the case office before you badged in:`, el('br'), el('code', {}, S.seal)),
       el('p', { class: 'small' }, el('a', { href: `${S.reg.gnoweb}/${S.reg.paths.casefile.replace('gno.land/', '')}:case/${S.caseId}`, target: '_blank', rel: 'noopener' }, 'This case on gnoweb ↗'), '  ·  ',
@@ -829,12 +829,19 @@ async function sign(s, evidenceSeq, actions) {
   actions.append(status);
   voice.stop();
   try {
+    const body = { sid: S.sid, suspect: s.id, evidence: evidenceSeq };
+    let r;
     if (S.mode === 'wallet') {
       status.textContent = 'Approve casefile.Accuse in Adena…';
-      await wallet.call(S.reg.paths.casefile, 'Accuse', [S.caseId, s.name, evidenceSeq]);
+      r = await accuseFromWallet({
+        sign: () => wallet.call(S.reg.paths.casefile, 'Accuse', [S.caseId, s.name, evidenceSeq]),
+        ask: () => api('/api/accuse', body, { timeoutMs: 120000 }),
+        onLanded: () => { status.textContent = 'Accusation on chain. The case office is opening the seal…'; },
+      });
+    } else {
+      status.textContent = 'Signing the warrant on chain, then opening the seal…';
+      r = await api('/api/accuse', body, { timeoutMs: 120000 });
     }
-    status.textContent = S.mode === 'wallet' ? 'Accusation on chain. The case office is opening the seal…' : 'Signing the warrant on chain, then opening the seal…';
-    const r = await api('/api/accuse', { sid: S.sid, suspect: s.id, evidence: evidenceSeq }, { timeoutMs: 120000 });
     sealScreen(r, { accused: s, evidenceSeq });
   } catch (e) {
     status.textContent = `The chain refused: ${e.message}`;
