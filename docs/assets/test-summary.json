@@ -1,6 +1,6 @@
 {
-  "total": 472,
-  "passed": 472,
+  "total": 501,
+  "passed": 501,
   "failed": 0,
   "packages": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "package": "server (node)",
-      "tests": 392
+      "tests": 421
     }
   ],
   "tests": [
@@ -691,6 +691,151 @@
     {
       "package": "server (node)",
       "name": "the browser gets the time already spent, so a reload keeps the clock",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a transaction that goes through first time is sent once",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a request dropped before reaching the chain is sent again, and lands once",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a transaction that landed but whose reply was lost is not sent again: its result is read back",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "two drops then success: three sends, one landing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a drop, then a lost reply: stops as soon as one copy landed",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a testnet that stays down gives up after three tries with the time-out",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "a realm refusing the call is reported at once, not retried",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "if the sequence can't be read before sending, a drop is not retried (it might have landed)",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "if the sequence can't be read after a drop, it asks again before deciding",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "if the sequence stays unreadable after a drop, it stops rather than risk a second copy",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "each retry waits a little longer",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "without a recover function, a landed call resolves with no value instead of failing",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"casefile.Seed: Data: RPC error -32603 - Internal error: request timeout\" counts as a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"rpc status: HTTP 502\" counts as a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"HTTP 503\" counts as a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"context deadline exceeded\" counts as a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"dial tcp: i/o timeout\" counts as a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"connection refused\" counts as a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"connection reset by peer\" counts as a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"unexpected EOF\" counts as a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"no such host\" counts as a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"read ETIMEDOUT\" counts as a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"casefile.Seed: case is already sealed\" is a real answer from the chain, not a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"records: only Envydia systems may write records\" is a real answer from the chain, not a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"insufficient funds\" is a real answer from the chain, not a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"out of gas\" is a real answer from the chain, not a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"unauthorized: signature verification failed\" is a real answer from the chain, not a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"casefile: only the detective can accuse\" is a real answer from the chain, not a dropped request",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "\"block 1502\" is a real answer from the chain, not a dropped request",
       "status": "pass"
     },
     {

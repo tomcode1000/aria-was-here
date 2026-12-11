@@ -39,6 +39,29 @@ export function chainError(out) {
   return (line || lines.pop() || 'unknown error').slice(0, 300);
 }
 
+// The Onyx RPC drops requests mid-transaction. Then gnokey can't tell us whether the transaction landed.
+export const isRpcBlip = (m) => /request timeout|timed? ?out|deadline exceeded|HTTP 50[234]|\b50[234]\b|connection (refused|reset)|i\/o timeout|unexpected EOF|no such host|ECONN|ETIMEDOUT/i.test(String(m || ''));
+
+// Send a transaction so that a dropped request never leaves the game stuck and never makes a call happen twice.
+// The account's sequence number decides: if it moved, one of our attempts landed, so read the result back from
+// the chain (recover); if it did not, nothing landed and resending is safe (a resend reuses the same sequence,
+// so at most one copy can ever be included).
+export async function settle({ send, seq, recover = async () => ({ value: null }), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), tries = 3, wait = 4000 }) {
+  const before = await seq().catch(() => null);
+  let last;
+  for (let i = 1; i <= tries; i++) {
+    try { return await send(); } catch (e) { last = e; }
+    if (i === 1 && !isRpcBlip(last.message)) throw last; // the realm refused: a real answer, not a dropped request
+    if (before === null) throw last; // can't tell whether it landed, so don't risk sending it twice
+    await sleep(wait * i);
+    let after = null;
+    for (let k = 0; k < 3 && after === null; k++) after = await seq().catch(() => (sleep(wait), null));
+    if (after === null) throw last; // still can't tell whether it landed: never risk a second copy
+    if (after > before) return { ...(await recover()), hash: null, height: null, recovered: true };
+  }
+  throw last;
+}
+
 export function createChain({ chainid, remote, operator, paths }, opts = {}) {
   const key = opts.key || process.env.GNOKEY_NAME || 'awh-operator';
   const passfile = opts.passfile || process.env.GNOKEY_PASSFILE || path.join(os.homedir(), '.awh', 'keypass');
@@ -77,9 +100,17 @@ export function createChain({ chainid, remote, operator, paths }, opts = {}) {
     return Number(s.sync_info.latest_block_height);
   }
 
+  // The operator's sequence number: it goes up by one for every transaction that lands.
+  async function accountSeq(addr = operator) {
+    const res = (await rpc('abci_query', { path: `auth/accounts/${addr}`, data: '' })).response.ResponseBase;
+    const m = /"sequence":\s*"?(\d+)/.exec(Buffer.from(res.Data || '', 'base64').toString());
+    if (!m) throw new Error('no account sequence');
+    return Number(m[1]);
+  }
+
   // One signer, one sequence number: transactions go out strictly one after another.
   let queue = Promise.resolve();
-  function call(realm, func, args = [], { gasWanted = 30_000_000 } = {}) {
+  function call(realm, func, args = [], { gasWanted = 30_000_000, recover } = {}) {
     const run = () => new Promise((resolve, reject) => {
       if (!canSign()) return reject(new Error('operator key password not available'));
       const argv = ['maketx', 'call', '-pkgpath', paths[realm], '-func', func];
@@ -100,7 +131,8 @@ export function createChain({ chainid, remote, operator, paths }, opts = {}) {
       });
       p.stdin.end(password + '\n');
     });
-    const next = queue.then(run, run);
+    const sendSafely = () => settle({ send: run, seq: accountSeq, recover: recover ? async () => ({ realm, func, args, value: await recover() }) : undefined });
+    const next = queue.then(sendSafely, sendSafely);
     queue = next.catch(() => {});
     return next;
   }
@@ -131,5 +163,5 @@ export function createChain({ chainid, remote, operator, paths }, opts = {}) {
     return Buffer.from(res.Data || '', 'base64').toString();
   }
 
-  return { chainid, remote, operator, paths, evaluate, evaluateAll, height, call, simulate, file, canSign };
+  return { chainid, remote, operator, paths, evaluate, evaluateAll, height, call, simulate, file, canSign, accountSeq };
 }

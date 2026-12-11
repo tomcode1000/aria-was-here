@@ -1,0 +1,352 @@
+{
+  "chainid": "onyx-1",
+  "remote": "https://rpc.onyx.testnets.gno.land:443",
+  "readAtHeight": 1784189,
+  "readAt": "2026-12-11T14:41:33.048Z",
+  "note": "No-wallet play on the hq deployment, 2026-12-11: opened, synced, ARIA's edit, sealed, accused (Zoe Chen, entry #95) and solved in 59 seconds, all signed by the game server from the browser's 'No wallet? Play now' button.",
+  "realms": {
+    "records": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/records",
+    "facilities": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+    "aria": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria",
+    "badges": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/badges",
+    "archive": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive",
+    "casefile": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile"
+  },
+  "case": {
+    "id": "c4",
+    "player": "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4",
+    "level": 1,
+    "status": "solved",
+    "title": "Project ECHO",
+    "seal": "51c2c68c20d7f9885e3a7571f0f27441371a615ec47fd6582e4d7120988378d6",
+    "accused": "Zoe Chen",
+    "evidence": 95,
+    "culprit": "Zoe Chen",
+    "keySeq": 95,
+    "requested": 1784153,
+    "opened": 1784160,
+    "closed": 1784187,
+    "archive": false
+  },
+  "trail": [
+    {
+      "seq": 74,
+      "height": 1784156,
+      "case": "c4",
+      "key": "badge:b1",
+      "old": "",
+      "new": "Mon 22:40 · Dinesh Patel · Main Lobby · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 75,
+      "height": 1784156,
+      "case": "c4",
+      "key": "badge:b2",
+      "old": "",
+      "new": "Mon 23:30 · Lars Voss · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 76,
+      "height": 1784156,
+      "case": "c4",
+      "key": "badge:b3",
+      "old": "",
+      "new": "Tue 00:15 · Dinesh Patel · Floor 7 – Engineering · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 77,
+      "height": 1784156,
+      "case": "c4",
+      "key": "badge:b4",
+      "old": "",
+      "new": "Tue 01:00 · Dinesh Patel · Server Room B · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 78,
+      "height": 1784156,
+      "case": "c4",
+      "key": "badge:b5",
+      "old": "",
+      "new": "Tue 01:40 · Zoe Chen · Main Lobby · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 79,
+      "height": 1784156,
+      "case": "c4",
+      "key": "badge:b6",
+      "old": "",
+      "new": "Tue 01:43 · Zoe Chen · Server Room B · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 80,
+      "height": 1784156,
+      "case": "c4",
+      "key": "badge:b7",
+      "old": "",
+      "new": "Tue 01:55 · Zoe Chen · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 81,
+      "height": 1784156,
+      "case": "c4",
+      "key": "badge:b8",
+      "old": "",
+      "new": "Tue 04:02 · Dinesh Patel · Server Room B · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 82,
+      "height": 1784156,
+      "case": "c4",
+      "key": "badge:b9",
+      "old": "",
+      "new": "Tue 06:45 · Dinesh Patel · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 83,
+      "height": 1784156,
+      "case": "c4",
+      "key": "email:e1",
+      "old": "",
+      "new": "sha256:6e7c806fed20f507237446554e66e915037c35e8fae98645ad190e4846f04450",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 84,
+      "height": 1784156,
+      "case": "c4",
+      "key": "email:e2",
+      "old": "",
+      "new": "sha256:0568b2923de810a511c4a98945f80944160e8910c1cdb1d85e5a27d68be509da",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 85,
+      "height": 1784156,
+      "case": "c4",
+      "key": "email:e3",
+      "old": "",
+      "new": "sha256:984dc1cd747ab6b7804a8a2b7f24089a5bb85d8bd92f75d5e7010cec20d4ebc1",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 86,
+      "height": 1784156,
+      "case": "c4",
+      "key": "email:e4",
+      "old": "",
+      "new": "sha256:4a07c5ccc6a66a19c233d8e34ace7a79bfccc4d4d56d302d541920ea04e13396",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 87,
+      "height": 1784156,
+      "case": "c4",
+      "key": "email:e5",
+      "old": "",
+      "new": "sha256:f51946afd97aad69d1de2ea61afa4a8532eaafadd935aacf1fecf8d724ccb502",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 88,
+      "height": 1784156,
+      "case": "c4",
+      "key": "email:e6",
+      "old": "",
+      "new": "sha256:e4067f23c1b473f578500fc52df35750281cf898f65e2a3f3b684f0a6a69aa8a",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 89,
+      "height": 1784156,
+      "case": "c4",
+      "key": "clue:c1",
+      "old": "",
+      "new": "sha256:853819de8bf310aadfd11369e0f52aa706f28fe9b98fcfec7ff23edb6347f98a",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 90,
+      "height": 1784156,
+      "case": "c4",
+      "key": "clue:c2",
+      "old": "",
+      "new": "sha256:1600daab8efa4d8d86aa004b22c7fc24eb082d12746f14cdc4627d20434b2e3b",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 91,
+      "height": 1784156,
+      "case": "c4",
+      "key": "clue:c3",
+      "old": "",
+      "new": "sha256:adf0289467257b687a23de34d71473bdc49e328a56a46b11310bab14bfb273f6",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 92,
+      "height": 1784156,
+      "case": "c4",
+      "key": "clue:c4",
+      "old": "",
+      "new": "sha256:bc218946250f287eff7176ba521f834fcadf76be52e9a5c56814b325299184c5",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 93,
+      "height": 1784156,
+      "case": "c4",
+      "key": "clue:c5",
+      "old": "",
+      "new": "sha256:478183e110a02417f5e32cf2f1e5827358917a8a81e3c5dd777556f1148516f6",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 94,
+      "height": 1784156,
+      "case": "c4",
+      "key": "clue:c6",
+      "old": "",
+      "new": "sha256:2d3ed613ed314cf0dd3e034cb287d7470437f31cf30ac6aa6f25e620b8018832",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 95,
+      "height": 1784158,
+      "case": "c4",
+      "key": "badge:b6",
+      "old": "Tue 01:43 · Zoe Chen · Server Room B · IN",
+      "new": "Tue 01:43 · Lars Voss · Server Room B · IN",
+      "note": "typo fix",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria",
+        "g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4"
+      ],
+      "who": "ARIA, directly"
+    }
+  ],
+  "ariaEdits": [
+    {
+      "seq": 95,
+      "height": 1784158,
+      "key": "badge:b6",
+      "old": "Tue 01:43 · Zoe Chen · Server Room B · IN",
+      "new": "Tue 01:43 · Lars Voss · Server Room B · IN",
+      "who": "ARIA, directly",
+      "note": "typo fix"
+    }
+  ]
+}

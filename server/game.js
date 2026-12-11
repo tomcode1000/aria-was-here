@@ -62,7 +62,7 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
     try {
       const caseP = gen().catch((e) => { console.warn('casegen failed, using CASE 00:', e.message); return fallbackCase(); });
       if (s.mode === 'guest') {
-        const r = await step(s, 'Open a case file', () => chain.call('casefile', 'Open', [s.level]));
+        const r = await step(s, 'Open a case file', () => chain.call('casefile', 'Open', [s.level], { recover: () => latestRequested(chain.operator) }));
         s.caseId = r.value;
       } else {
         if (!s.caseId) s.caseId = await latestRequested(s.player);
@@ -82,7 +82,7 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
       const w = applyTamper(s.cur, key, s.lib);
       const laundered = s.level >= 2;
       const r = await step(s, 'ARIA was here', () =>
-        chain.call('aria', laundered ? 'Launder' : 'Amend', [s.caseId, w.key, w.value, laundered ? pick(NOTES_LAUNDER) : pick(NOTES_DIRECT)]));
+        chain.call('aria', laundered ? 'Launder' : 'Amend', [s.caseId, w.key, w.value, laundered ? pick(NOTES_LAUNDER) : pick(NOTES_DIRECT)], { recover: () => lastSeq(s.caseId) }));
       s.keySeq = r.value;
       s.applied = [{ ...key, recordKey: w.key, seq: s.keySeq, key: true }];
       s.salt = crypto.randomBytes(12).toString('hex');
@@ -110,6 +110,13 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
   }
 
   const get = (sid) => sessions.get(String(sid || ''));
+
+  // The newest ledger entry of a case: what ARIA's edit returned, read back if the reply was lost.
+  async function lastSeq(caseId) {
+    trailCache.delete(caseId);
+    const t = await trail(caseId, 0);
+    return t.length ? Math.max(...t.map((e) => e.seq)) : null;
+  }
 
   async function trail(caseId, maxAge = 2500) {
     const c = trailCache.get(caseId);
@@ -204,7 +211,7 @@ export function createGame({ chain, llm, store = createStore(), now = () => Date
     s.pending = s.pending.filter((x) => x !== t);
     const w = applyTamper(s.cur, t, s.lib);
     const launder = s.level >= 3 || (s.level === 2 && Math.random() < 0.7);
-    const r = await chain.call('aria', launder ? 'Launder' : 'Amend', [s.caseId, w.key, w.value, launder ? pick(NOTES_LAUNDER) : pick(NOTES_DIRECT)]);
+    const r = await chain.call('aria', launder ? 'Launder' : 'Amend', [s.caseId, w.key, w.value, launder ? pick(NOTES_LAUNDER) : pick(NOTES_DIRECT)], { recover: () => lastSeq(s.caseId) });
     s.applied.push({ ...t, recordKey: w.key, seq: r.value });
     trailCache.delete(s.caseId);
     return true;
