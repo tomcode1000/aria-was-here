@@ -10,5 +10,9 @@
     "badges": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/badges", "tx": "w+RYrCu40nhuzi6kz95rx6ZKATHFB2BoJyb3xQDU3VU=", "height": 1765742},
     "archive": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive", "tx": "yyFbcdF/pUNgwyYW1Q6YPrN49goZ041met7pntzUg3o=", "height": 1765744},
     "casefile": {"pkgpath": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile", "tx": "t2TfK57pTzLcdFFlE6vi6+R9M6srshceRTR/4tqiUS8=", "height": 1765746}
-  }
+  },
+  "operatorHandover": {"to": "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam", "server": "https://aria-was-here.54-255-109-186.sslip.io", "at": "2026-12-12",
+    "casefile": {"height": 1805624, "tx": "zmYXxl6WSeCCAXAFxVIEwHs1P90G0/LbzDqVT2Vo0Ok="},
+    "facilities": {"height": 1805625, "tx": "5Hadu5GhFehqzwM8RukjhgGO3CHHUP+EIBoisVQN3D8="},
+    "aria": {"height": 1805626, "tx": "IhV22iq54V6G63/3VnuAzClO0JScLfOwGZMxKnzXx9A="}}
 }

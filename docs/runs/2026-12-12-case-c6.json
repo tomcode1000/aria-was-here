@@ -1,0 +1,352 @@
+{
+  "chainid": "onyx-1",
+  "remote": "https://rpc.onyx.testnets.gno.land:443",
+  "readAtHeight": 1805756,
+  "readAt": "2026-12-12T12:09:44.644Z",
+  "note": "Played on the live server https://aria-was-here.54-255-109-186.sslip.io with no wallet, after the operator role was handed to the server's own key: opened, synced, edited by ARIA, sealed, accused (Milo Chen, #138) and solved.",
+  "realms": {
+    "records": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/records",
+    "facilities": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+    "aria": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria",
+    "badges": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/badges",
+    "archive": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive",
+    "casefile": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile"
+  },
+  "case": {
+    "id": "c6",
+    "player": "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam",
+    "level": 1,
+    "status": "solved",
+    "title": "Project BANSHEE",
+    "seal": "ea6d86c8da0b532e2ef81b0c53f17c27d0a4adf72534c711e0d2deaeadac1a48",
+    "accused": "Milo Chen",
+    "evidence": 138,
+    "culprit": "Milo Chen",
+    "keySeq": 138,
+    "requested": 1805741,
+    "opened": 1805744,
+    "closed": 1805753,
+    "archive": false
+  },
+  "trail": [
+    {
+      "seq": 117,
+      "height": 1805742,
+      "case": "c6",
+      "key": "badge:b1",
+      "old": "",
+      "new": "Mon 21:00 · Riley Park · Main Lobby · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 118,
+      "height": 1805742,
+      "case": "c6",
+      "key": "badge:b2",
+      "old": "",
+      "new": "Mon 23:50 · Iris Vance · Architecture Lab · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 119,
+      "height": 1805742,
+      "case": "c6",
+      "key": "badge:b3",
+      "old": "",
+      "new": "Tue 03:25 · Riley Park · Security Office · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 120,
+      "height": 1805742,
+      "case": "c6",
+      "key": "badge:b4",
+      "old": "",
+      "new": "Tue 03:30 · Iris Vance · Architecture Lab · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 121,
+      "height": 1805742,
+      "case": "c6",
+      "key": "badge:b5",
+      "old": "",
+      "new": "Tue 03:35 · Milo Chen · Main Lobby · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 122,
+      "height": 1805742,
+      "case": "c6",
+      "key": "badge:b6",
+      "old": "",
+      "new": "Tue 03:40 · Milo Chen · Revenue Loft · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 123,
+      "height": 1805742,
+      "case": "c6",
+      "key": "badge:b7",
+      "old": "",
+      "new": "Tue 03:50 · Riley Park · Revenue Loft Corridor · IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 124,
+      "height": 1805742,
+      "case": "c6",
+      "key": "badge:b8",
+      "old": "",
+      "new": "Tue 03:55 · Milo Chen · Revenue Loft · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 125,
+      "height": 1805742,
+      "case": "c6",
+      "key": "badge:b9",
+      "old": "",
+      "new": "Tue 04:00 · Milo Chen · Main Lobby · OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 126,
+      "height": 1805742,
+      "case": "c6",
+      "key": "email:e1",
+      "old": "",
+      "new": "sha256:68120b1c87ba9821e8def6acfb39c7d105e35e381e086d84427896bc3d37e686",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 127,
+      "height": 1805742,
+      "case": "c6",
+      "key": "email:e2",
+      "old": "",
+      "new": "sha256:bf8bf51cffaab1bc8280c8c12176ff3b6db27e8faca1af4c8b466434eb8c8f94",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 128,
+      "height": 1805742,
+      "case": "c6",
+      "key": "email:e3",
+      "old": "",
+      "new": "sha256:f9b2ad267b8ee547a21ec918acbd9f62738ad613bb43a7ed74dc99df13b46316",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 129,
+      "height": 1805742,
+      "case": "c6",
+      "key": "email:e4",
+      "old": "",
+      "new": "sha256:53ccbdb985176e832f35ae7091bd26f2b1f9dc801f8bf9b7508d1638d0ee3a03",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 130,
+      "height": 1805742,
+      "case": "c6",
+      "key": "email:e5",
+      "old": "",
+      "new": "sha256:947913951a2fc5dafdde1c31552e1858e0f5aee4c55377ed65b3735dbba6995a",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 131,
+      "height": 1805742,
+      "case": "c6",
+      "key": "email:e6",
+      "old": "",
+      "new": "sha256:b5039bc93d5ad8a4618d9218c41f5be9bf63f58f877cb4578c196ea5e371df03",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 132,
+      "height": 1805742,
+      "case": "c6",
+      "key": "clue:c1",
+      "old": "",
+      "new": "sha256:828bb4f745fb78a526f5bf6a29d2b8655eb7b6dbe1fac6e6af47a25b53812bae",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 133,
+      "height": 1805742,
+      "case": "c6",
+      "key": "clue:c2",
+      "old": "",
+      "new": "sha256:5b0bc2b02b784b2ec76e99630f649c92ae0aef9facfd1712d00d851c2c1b9652",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 134,
+      "height": 1805742,
+      "case": "c6",
+      "key": "clue:c3",
+      "old": "",
+      "new": "sha256:44969f22d7d31324b8bb016da7db1e6084357d617ea97bdc67632b9c0cd928de",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 135,
+      "height": 1805742,
+      "case": "c6",
+      "key": "clue:c4",
+      "old": "",
+      "new": "sha256:32c1836838f8e94e233373305cc46a524017f6e13c797fc9dc8deda70ce6014e",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 136,
+      "height": 1805742,
+      "case": "c6",
+      "key": "clue:c5",
+      "old": "",
+      "new": "sha256:aae908614eeeab1d073491de8809503fd259697bb66e8bf6ef5dbcafe1569b19",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 137,
+      "height": 1805742,
+      "case": "c6",
+      "key": "clue:c6",
+      "old": "",
+      "new": "sha256:754a2c27567cbbd07f768d85b5a102b03199063011d9e6957ccb42abef5fe2f7",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 138,
+      "height": 1805743,
+      "case": "c6",
+      "key": "badge:b6",
+      "old": "Tue 03:40 · Milo Chen · Revenue Loft · IN",
+      "new": "Tue 03:40 · Iris Vance · Revenue Loft · IN",
+      "note": "formatting cleanup",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "ARIA, directly"
+    }
+  ],
+  "ariaEdits": [
+    {
+      "seq": 138,
+      "height": 1805743,
+      "key": "badge:b6",
+      "old": "Tue 03:40 · Milo Chen · Revenue Loft · IN",
+      "new": "Tue 03:40 · Iris Vance · Revenue Loft · IN",
+      "who": "ARIA, directly",
+      "note": "formatting cleanup"
+    }
+  ]
+}

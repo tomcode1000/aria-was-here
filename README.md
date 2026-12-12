@@ -2,10 +2,13 @@
 
 **ARIA can rewrite every file at Envydia. She can't rewrite the chain.**
 
+**Play it now: [aria-was-here.54-255-109-186.sslip.io](https://aria-was-here.54-255-109-186.sslip.io)** · straight to the game: [/play](https://aria-was-here.54-255-109-186.sslip.io/play)
+
 [![CI](https://github.com/tomcode1000/aria-was-here/actions/workflows/ci.yml/badge.svg)](https://github.com/tomcode1000/aria-was-here/actions/workflows/ci.yml)
 [![tests](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tomcode1000/aria-was-here/main/docs/assets/test-badge.json)](docs/assets/test-summary.json)
 ![Gno.land](https://img.shields.io/badge/Gno.land-Onyx%20testnet%20(onyx--1)-0b0b0b)
 ![gno](https://img.shields.io/badge/gno-v1.8.1-555)
+[![live demo](https://img.shields.io/badge/live%20demo-play%20now-e8458b)](https://aria-was-here.54-255-109-186.sslip.io/play)
 [![Gnome Tavern](https://img.shields.io/badge/hackathon-Gnome%20Tavern-e8458b)](https://dorahacks.io/hackathon/gnome-tavern/detail)
 
 A detective game on [Gno.land](https://gno.land). Envydia's company AI, ARIA, edits the evidence while
@@ -32,7 +35,7 @@ the trail still says `Behind: aria`. If AI agents run things, this is how you au
 
 Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail).
 
-> **Live on the Onyx testnet:** all six realms, with cases played and solved on chain ([saved runs](docs/runs/)).
+> **Live:** the game at [aria-was-here.54-255-109-186.sslip.io](https://aria-was-here.54-255-109-186.sslip.io), on all six realms on the Onyx testnet, with cases played and solved on chain ([saved runs](docs/runs/)).
 > The `archive` realm plays a whole case on chain with no server at all: [play it in gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive).
 
 ## For judges
@@ -60,6 +63,7 @@ Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tave
 | Played in the browser on the live testnet: case c2 solved from the ledger (ARIA's key edit, entry #45); case c3 shows ARIA's live edits at Analyst level, some direct and some laundered through facilities | [c2 as the chain holds it](docs/runs/2026-12-10-case-c2.json) · [c3](docs/runs/2026-12-10-case-c3.json) · [export script](scripts/export-case.mjs) |
 | Played in the browser on the live testnet with no wallet (current `hq` deployment): case c4 opened, synced, edited by ARIA, sealed, accused and solved in 59 seconds | [c4 as the chain holds it](docs/runs/2026-12-11-case-c4.json) · [case c4 on gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile:case/c4) |
 | Played in the browser on the live testnet with a real Adena wallet: the player's own address signed `casefile.Open` and `casefile.Accuse`, named Elena Voss citing ARIA's edit #116, and the case office revealed the seal: solved, and the badges realm raised that wallet's clearance to Analyst | [c5 as the chain holds it](docs/runs/2026-12-11-case-c5.json) · [case c5 on gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile:case/c5) |
+| Hosted: the game server runs on its own testnet key, and the realms' operator role was handed to it on chain (`casefile`, `facilities` and `aria` `SetOperator`, blocks 1805624–1805626); case c6 was then played on the live site with no wallet and solved | [play it](https://aria-was-here.54-255-109-186.sslip.io/play) · [c6 as the chain holds it](docs/runs/2026-12-12-case-c6.json) · [case c6 on gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile:case/c6) · [hand-over script](scripts/hand-over.sh) · [server install](deploy/lightsail-add.sh) |
 | A dropped testnet request never sends a transaction twice: the server checks the account's sequence number, reads a landed call's result back from the chain, and resends only when nothing landed | [`settle`](server/chain.js) · [tests](tests/settle.test.js) |
 | Each Gno idea is something the player does: catch ARIA behind facilities, have the chain refuse your own write to `records` (simulated with `gnokey -simulate only`, nothing broadcast), read ARIA's code from the chain (`vm/qfile`), check the seal; case c6 played this way on the live testnet | [c6 run](docs/runs/2026-12-10-case-c6.json) · [`tryWrite`, `source`](server/game.js) · tests [`putting a record back yourself is refused…`](tests/game.test.js), [`chainError`](tests/chain.test.js) |
 | Reviewed against Gno's own contract-review checklist: `cur.IsCurrent()` on every state change, `IsUserCall()` for wallet-only calls, copies instead of pointers, sanitized `Render` | tests [`TestGetEntryReturnsACopy`, `TestRenderEscapesCaseIDAndValues`](gno/r/ariawashere/records/records_test.gno), [`TestAccusedNameCannotInjectMarkdown`](gno/r/ariawashere/casefile/casefile_test.gno) |
