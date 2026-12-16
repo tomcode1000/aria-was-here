@@ -1,6 +1,6 @@
 {
-  "total": 514,
-  "passed": 514,
+  "total": 515,
+  "passed": 515,
   "failed": 0,
   "packages": [
     {
@@ -25,7 +25,7 @@
     },
     {
       "package": "r/ariawashere/records",
-      "tests": 12
+      "tests": 13
     },
     {
       "package": "server (node)",
@@ -416,6 +416,11 @@
     {
       "package": "r/ariawashere/records",
       "name": "TestRender",
+      "status": "pass"
+    },
+    {
+      "package": "r/ariawashere/records",
+      "name": "TestHomeLinksCasesWithFullPath",
       "status": "pass"
     },
     {

@@ -179,7 +179,11 @@ func TestCaseJSONAndRender(cur realm, t *testing.T) {
 	j := casefile.CaseJSON(id)
 	uassert.True(t, len(j) > 20)
 	uassert.Equal(t, "null", casefile.CaseJSON("nope"))
-	uassert.True(t, len(casefile.Render("")) > 0)
+	home := casefile.Render("")
+	uassert.True(t, len(home) > 0)
+	// gnoweb drops links it cannot parse, such as "(:case/c1)"
+	uassert.True(t, strings.Contains(home, "["+id+"](/r/ariawashere/casefile:case/"+id+")"))
+	uassert.False(t, strings.Contains(home, "](:case/"))
 	uassert.True(t, len(casefile.Render("case/"+id)) > 0)
 }
 

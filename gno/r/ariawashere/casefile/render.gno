@@ -38,7 +38,7 @@ func renderHome() string {
 		if !ok {
 			continue
 		}
-		b.WriteString("| [" + id + "](:case/" + id + ") | " + orDash(c.Title) + " | `" + shortAddr(c.Player.String()) +
+		b.WriteString("| [" + id + "](/r/" + nsRel() + "casefile:case/" + id + ") | " + orDash(c.Title) + " | `" + shortAddr(c.Player.String()) +
 			"` | " + strconv.Itoa(c.Level) + " | " + c.Status + " |\n")
 	}
 	return b.String()

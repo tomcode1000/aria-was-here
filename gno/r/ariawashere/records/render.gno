@@ -63,8 +63,8 @@ func tableHeader() string {
 
 func row(e Entry, withCase bool) string {
 	c := cell(e.Case)
-	if withCase {
-		c = "[" + c + "](:case/" + e.Case + ")"
+	if withCase && selfPath != "" {
+		c = "[" + c + "](/r/" + strings.TrimPrefix(selfPath, "gno.land/r/") + ":case/" + e.Case + ")"
 	}
 	return "| " + strconv.Itoa(e.Seq) + " | " + c + " | " + cell(e.Key) + " | " + cell(e.Old) + " | " +
 		cell(e.New) + " | " + short(e.Writer()) + " | " + short(e.Behind()) + " | " + cell(e.Note) + " |\n"

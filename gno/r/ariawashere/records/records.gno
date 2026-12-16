@@ -54,6 +54,10 @@ var (
 // writers are the realms, in this realm's own namespace, allowed to write.
 var writers = []string{"facilities", "aria"}
 
+// selfPath is this realm's own package path, remembered on the first write so
+// Render can link to case pages with a full /r/ path.
+var selfPath string
+
 // MaxValueLen keeps records short; long evidence lives off chain.
 const MaxValueLen = 160
 
@@ -69,6 +73,9 @@ func Set(cur realm, caseID, key, value, note string) int {
 	}
 	if caseID == "" || key == "" {
 		panic("records: case and key are required")
+	}
+	if selfPath == "" {
+		selfPath = cur.PkgPath()
 	}
 	if len(value) > MaxValueLen || len(note) > MaxValueLen {
 		panic("records: value or note too long")

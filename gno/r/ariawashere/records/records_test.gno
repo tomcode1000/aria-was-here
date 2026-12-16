@@ -105,6 +105,15 @@ func TestRender(cur realm, t *testing.T) {
 	uassert.True(t, strings.Contains(records.Render("case/none"), "No records"))
 }
 
+func TestHomeLinksCasesWithFullPath(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(facilities.Operator()))
+	facilities.Sync(cross(cur), "r13", "door7", "v", "")
+	home := records.Render("")
+	// gnoweb drops links it cannot parse, such as "(:case/r13)"
+	uassert.True(t, strings.Contains(home, "[r13](/r/ariawashere/records:case/r13)"))
+	uassert.False(t, strings.Contains(home, "](:case/"))
+}
+
 func TestCountGrows(cur realm, t *testing.T) {
 	before := records.Count()
 	testing.SetRealm(testing.NewUserRealm(facilities.Operator()))

@@ -4,6 +4,8 @@
 #
 #   scripts/deploy.sh                # Onyx testnet (onyx-1)
 #   KEY=awh-operator REMOTE=... CHAINID=... scripts/deploy.sh
+#   mainnet: CHAINID=gnoland-1 REMOTE=https://rpc.gno.land:443 NS_SUFFIX=hq \
+#            GAS_WANTED=90000000 GAS_FEE=200000ugnot MAX_DEPOSIT=60000000ugnot scripts/deploy.sh
 #
 # The source uses gno.land/r/ariawashere/... and a fixed test operator address.
 # This script copies each realm (without tests) to a build folder, rewrites both
@@ -16,6 +18,9 @@ REMOTE="${REMOTE:-https://rpc.onyx.testnets.gno.land:443}"
 CHAINID="${CHAINID:-onyx-1}"
 PASSFILE="${PASSFILE:-$HOME/.awh/keypass}"
 NS_SUFFIX="${NS_SUFFIX:-envydia}" # realms live at gno.land/r/<address>/<suffix>/<realm>
+GAS_WANTED="${GAS_WANTED:-50000000}"
+GAS_FEE="${GAS_FEE:-100000ugnot}"
+MAX_DEPOSIT="${MAX_DEPOSIT:-20000000ugnot}"
 TEST_OPERATOR="g1dacx2unpw3hhyh6lta047h6lta047h6l7tdt3w"
 ORDER=(records facilities aria badges archive casefile)
 
@@ -42,7 +47,7 @@ for name in "${ORDER[@]}"; do
   echo "deploy: addpkg $pkgpath"
   result="$(gnokey maketx addpkg \
     -pkgpath "$pkgpath" -pkgdir "$dst" \
-    -gas-fee 100000ugnot -gas-wanted 50000000 -max-deposit 20000000ugnot \
+    -gas-fee "$GAS_FEE" -gas-wanted "$GAS_WANTED" -max-deposit "$MAX_DEPOSIT" \
     -broadcast -chainid "$CHAINID" -remote "$REMOTE" \
     -insecure-password-stdin "$KEY" < "$PASSFILE" 2>&1)" || { echo "$result" >&2; exit 1; }
   echo "$result" | grep -E "OK!|HEIGHT|GAS USED|TX HASH" | sed 's/^/  /'
