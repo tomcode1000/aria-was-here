@@ -1,8 +1,9 @@
 import { playIntro } from './intro.js';
-import { startGame } from './game.js';
+import { startGame, ARIA_HELLO } from './game.js';
 import { api, shortAddr } from './api.js';
 import { wallet, isNetworkBlip } from './wallet.js';
 import { sfx } from './sfx.js';
+import { voice } from './voice.js';
 
 const $ = (s) => document.querySelector(s);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -137,6 +138,7 @@ const GEN_LINES = [
 async function newCase(mode) {
   if (REG?.stale) { $('#bi-caption').textContent = `The ${netName()} is not answering right now, so a case can't be opened on chain. This page retries by itself; try again in a minute.`; return; }
   sfx.unlock(); sfx.stopTitleMusic(); sfx.boot();
+  voice.prefetch(ARIA_HELLO, 'aria'); // ready by the time the case opens
   const btns = document.querySelectorAll('#boot-actions button');
   btns.forEach((b) => (b.disabled = true));
   const prep = $('#prep');

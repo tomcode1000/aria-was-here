@@ -2,11 +2,15 @@
 
 **ARIA can rewrite every file at Envydia. She can't rewrite the chain.**
 
-**Play it now: [aria-was-here.54-255-109-186.sslip.io](https://aria-was-here.54-255-109-186.sslip.io)** · straight to the game: [/play](https://aria-was-here.54-255-109-186.sslip.io/play)
+**Play it now, on Gno.land mainnet: [aria-was-here.54-255-109-186.sslip.io](https://aria-was-here.54-255-109-186.sslip.io)** · straight to the game: [/play](https://aria-was-here.54-255-109-186.sslip.io/play)
+
+**Demo video (4:26):** [youtu.be/wcR1128p7Eg](https://youtu.be/wcR1128p7Eg) · **How to play (1:13):** [youtu.be/HNsN32TQ-nU](https://youtu.be/HNsN32TQ-nU)
 
 [![CI](https://github.com/tomcode1000/aria-was-here/actions/workflows/ci.yml/badge.svg)](https://github.com/tomcode1000/aria-was-here/actions/workflows/ci.yml)
 [![tests](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/tomcode1000/aria-was-here/main/docs/assets/test-badge.json)](docs/assets/test-summary.json)
-![Gno.land](https://img.shields.io/badge/Gno.land-Onyx%20testnet%20(onyx--1)-0b0b0b)
+[![Gno.land mainnet](https://img.shields.io/badge/Gno.land-mainnet%20(gnoland--1)-0b0b0b)](https://gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile)
+[![Onyx testnet](https://img.shields.io/badge/Gno.land-Onyx%20testnet%20(onyx--1)-555)](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile)
+[![video](https://img.shields.io/badge/video-demo%204%3A26-e8458b)](https://youtu.be/wcR1128p7Eg)
 ![gno](https://img.shields.io/badge/gno-v1.8.1-555)
 [![live demo](https://img.shields.io/badge/live%20demo-play%20now-e8458b)](https://aria-was-here.54-255-109-186.sslip.io/play)
 [![Gnome Tavern](https://img.shields.io/badge/hackathon-Gnome%20Tavern-e8458b)](https://dorahacks.io/hackathon/gnome-tavern/detail)
@@ -35,15 +39,15 @@ the trail still says `Behind: aria`. If AI agents run things, this is how you au
 
 Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail).
 
-> **Live:** the game at [aria-was-here.54-255-109-186.sslip.io](https://aria-was-here.54-255-109-186.sslip.io), on all six realms on the Onyx testnet, with cases played and solved on chain ([saved runs](docs/runs/)).
+> **Live:** the game at [aria-was-here.54-255-109-186.sslip.io](https://aria-was-here.54-255-109-186.sslip.io) plays on **Gno.land mainnet** (`gnoland-1`), on all six realms ([case office](https://gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile)), with a case already played and solved there by a real Adena wallet ([c1 on mainnet](docs/runs/2026-12-17-case-c1.json)). The same six realms run on the Onyx testnet, where more cases were played ([saved runs](docs/runs/)).
 > The `archive` realm plays a whole case on chain with no server at all: [play it in gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive).
 
 ## For judges
 
-> **If the Onyx testnet is down when you look** (its RPC drops out for minutes at a time): every claim below still checks
+> **If a network is slow when you look** (the Onyx testnet's RPC drops out for minutes at a time): every claim below still checks
 > out offline. Run the tests (`cd gno && gno test ./...`, `npm test`), read the saved runs in [`docs/runs/`](docs/runs/), which hold the
 > transactions and what the chain returned, and try the gnoweb links again a few minutes later. The game itself says when the
-> testnet is not answering and retries by itself.
+> network is not answering and retries by itself.
 
 | Claim | Evidence |
 |---|---|
@@ -54,9 +58,11 @@ Built for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tave
 | Wallets, even the game server's, cannot write records directly | tests [`TestWalletCannotWriteRecords`, `TestOperatorCannotWriteRecordsDirectly`](gno/r/ariawashere/records/records_test.gno) |
 | The browser never holds the answer: the game server builds every AI prompt and keeps the salt; what it sends the page is checked for secrets | [`server/game.js`](server/game.js) · test [`the state sent to the browser never contains the answer`](tests/game.test.js) |
 | The documents you read are the chain's records: badge rows as text, emails and clues as sha256 fingerprints you can hash in your browser | [`server/evidence.js`](server/evidence.js) · [tests](tests/evidence.test.js) |
-| 514 tests (80 realm tests in Gno, 434 game server and wallet tests in Node), run by CI on every push, with format, lint and CodeQL | [CI workflow](.github/workflows/ci.yml) · [CodeQL](.github/workflows/codeql.yml) · [test summary](docs/assets/test-summary.json) |
+| 515 tests (81 realm tests in Gno, 434 game server and wallet tests in Node), run by CI on every push, with format, lint and CodeQL | [CI workflow](.github/workflows/ci.yml) · [CodeQL](.github/workflows/codeql.yml) · [test summary](docs/assets/test-summary.json) |
 | Badge-in with Adena: switches to `onyx-1` only when needed (adding the network with the game's RPC if the wallet has never seen it), retries the testnet's time-outs but never a refusal, and never retries a signature, so nothing is signed twice | [`web/js/wallet.js`](web/js/wallet.js) · [340 wallet tests](tests/wallet-matrix.test.js): every starting network, connection state, time-out count, refusal and signed call ([more](tests/wallet.test.js)) |
 | Archive mode: a case staged inside the player's own transaction and judged by contract rule, with no server, seal or operator | [`casefile.OpenArchive`](gno/r/ariawashere/casefile/casefile.gno) · [`archive.Stage`](gno/r/ariawashere/archive/archive.gno) · [21 tests](gno/r/ariawashere/archive/archive_test.gno) |
+| Deployed on **Gno.land mainnet** (`gnoland-1`), all six realms, blocks 2325008–2325014, enabled by the Gno package approvers | [deployments/gnoland-1.json](deployments/gnoland-1.json) · gnoweb: [register](https://gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile) · [records trail](https://gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/records) · [ARIA's statement](https://gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria) · [archive](https://gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive) · [badges](https://gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/badges) · [facilities](https://gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities) |
+| Played on **mainnet** on the live site with a real Adena wallet: the player's own address signed `casefile.Open` (block 2344913) and `casefile.Accuse` (block 2345052), named Serena Keating citing ARIA's direct edit #22 (she swapped Serena's 23:44 vault badge to Priya Nair, then flipped Priya's 19:00 exit to IN as cover); the sealed answer matched: solved. Before that, the operator role was handed to the game server's key on mainnet (`SetOperator`, blocks 2344742–2344745) | [c1 on mainnet as the chain holds it](docs/runs/2026-12-17-case-c1.json) · [case c1 on gnoweb](https://gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile:case/c1) · Open tx [bf6c5d52…](https://gnoscan.io/transactions/details?chainId=gnoland-1&txhash=bf6c5d520eafdbbef9a4c884ad225922e8dad653d04522cd562a3815bdda74ee) · Accuse tx [1298ca0c…](https://gnoscan.io/transactions/details?chainId=gnoland-1&txhash=1298ca0cd3e9022119fa03e1e75326a604dc0c3e040b12c183d72e03130c557c) |
 | Deployed on the Gno.land testnet (Onyx), all six realms, every upload recorded (earlier deployments: [envydia](deployments/onyx-1-envydia.json), [awh](deployments/onyx-1-awh.json)) | [deployments/onyx-1.json](deployments/onyx-1.json) · gnoweb: [register](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile) · [records trail](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/records) · [ARIA's statement](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria) · [archive](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive) · [badges](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/badges) |
 | Archive mode played live with only a wallet: `OpenArchive` staged the night and ARIA's frame-up in the player's own transaction (62M gas at Visitor, 96M at Analyst), `Accuse` was judged by contract rule, badge awarded, ARIA's exposed count went 0 → 1; the trail read back names aria → archive → casefile → the player | [c1 run](docs/runs/2026-12-10T20-42-14Z-archive-case-c1.json) · [c2 run (Analyst)](docs/runs/2026-12-10T20-42-41Z-archive-case-c2.json) · [script anyone can rerun with their own key](scripts/archive-case.sh) · [play it in gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive) |
 | A full case played on the live testnet: opened, record synced, ARIA launders a change through facilities, answer sealed, accused, revealed and solved; the trail read back from the chain names ARIA behind facilities | [saved run, 6 transactions + read-back](docs/runs/2026-12-10T11-44-18Z-live-case.json) · [case c4 on gnoweb](https://onyx.testnets.gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/awh/casefile:case/c4) · [script](scripts/live-case.sh) · played on the first deployment, [onyx-1-awh.json](deployments/onyx-1-awh.json) |
@@ -150,9 +156,9 @@ then the current operator hands the role over on chain with `scripts/hand-over.s
 
 - **The game server is trusted for the story, not the verdict.** It writes the case and plays ARIA. It cannot
   change the sealed answer, accuse for you, award a badge, or hide a write from the trail.
-- **Playing without a wallet means the game server signs for you.** Everything still happens on chain, but the badge goes to the server's shared wallet and you stay at Visitor. With [Adena](https://www.adena.app/) you sign `Open` and `Accuse` yourself, and badges and clearance go to your own address (testnet gas is free from [the faucet](https://faucet.gno.land)). The archive mode needs no server at all.
+- **Playing without a wallet means the game server signs for you.** Everything still happens on chain, but the badge goes to the server's shared wallet and you stay at Visitor. With [Adena](https://www.adena.app/) you sign `Open` and `Accuse` yourself, and badges and clearance go to your own address (on mainnet a case takes about 1 GNOT from your wallet). The archive mode needs no server at all.
 - **Adena runs on desktop browsers** (Chrome, Brave, Edge, Firefox). On a phone the game offers a guest case instead.
-- **Every case costs testnet gas** (about 9–12 transactions, roughly 1 GNOT in fees), paid by the operator key.
+- **Every case costs gas and storage** (about 9–12 transactions), paid by the game server's key; on mainnet a case without a wallet costs it about 15 GNOT, most of it the storage deposit for the case's records.
 - **The ledger makes ARIA's edits findable by design.** The puzzle is reading which edit framed whom, not finding
   that she edited; from Analyst up she hides behind facilities, which also makes honest syncs.
 

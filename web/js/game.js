@@ -49,6 +49,10 @@ let pollTimer = null;
 let world = null;
 const REPO = 'https://github.com/tomcode1000/aria-was-here/blob/main/gno/r/ariawashere';
 
+// ARIA's fixed lines: fetched early so the voice is ready the moment they show.
+export const ARIA_HELLO = `Hi! I'm ARIA ✨ I run this building tonight. Every record here is stored on the Gno.land chain, so it's all verified and secure! Start with the badge kiosk in the lobby, then walk up to anyone and press E to talk.`;
+const ARIA_BYE = 'Thank you for using Envydia OS. According to my records, ARIA was never here.';
+
 export function startGame(st, { register, mode }) {
   S = {
     sid: st.sid, mode, reg: register, caseId: st.caseId, player: st.player, level: st.level,
@@ -102,7 +106,8 @@ export function startGame(st, { register, mode }) {
   if (new URLSearchParams(location.search).has('demo')) installDemoHooks();
   openApp('case');
   renderLeads();
-  ariaPush(`Hi! I'm ARIA ✨ I run this building tonight. Every record here is stored on the Gno.land chain, so it's all verified and secure! Start with the badge kiosk in the lobby, then walk up to anyone and press E to talk.`);
+  ariaPush(ARIA_HELLO);
+  voice.prefetch(ARIA_BYE, 'aria');
   clearInterval(tickTimer);
   tickTimer = setInterval(tick, 1000);
   clearInterval(pollTimer);
@@ -877,7 +882,7 @@ async function sealScreen(r, { accused = null, evidenceSeq = null, timedOut = fa
   stage.innerHTML = '';
   sfx.stamp();
   setTimeout(() => sfx.verdict(solved), 350);
-  setTimeout(() => voice.say('Thank you for using Envydia OS. According to my records, ARIA was never here.', 'aria'), 3800);
+  setTimeout(() => voice.say(ARIA_BYE, 'aria'), 3800);
   const strip = (caption, hash, cls = '') => el('div', { class: `seal-strip ${cls}` }, el('small', {}, caption), el('code', {}, hash));
   const caseLink = `${S.reg.gnoweb}/${S.reg.paths.casefile.replace('gno.land/', '')}:case/${S.caseId}`;
   stage.append(el('div', { class: 'seal-screen' },

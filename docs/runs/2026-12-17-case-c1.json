@@ -1,0 +1,429 @@
+{
+  "chainid": "gnoland-1",
+  "remote": "https://rpc.gno.land:443",
+  "readAtHeight": 2345100,
+  "readAt": "2026-12-17T09:35:41.573Z",
+  "note": "First case on Gno.land mainnet: played on the live site with the player's own Adena wallet (Open and Accuse signed in Adena); solved.",
+  "realms": {
+    "records": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/records",
+    "facilities": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+    "aria": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria",
+    "badges": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/badges",
+    "archive": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/archive",
+    "casefile": "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/casefile"
+  },
+  "case": {
+    "id": "c1",
+    "player": "g163vdz9dr8vun3dcnc0r2gcg0w077ypx9vy3cew",
+    "level": 1,
+    "status": "solved",
+    "title": "Project EIDOLON",
+    "seal": "f2436b6ccf71f0ca5f2ce447b2628c936a13fdb9ced787fc2bda07f78843435c",
+    "accused": "Serena Keating",
+    "evidence": 22,
+    "culprit": "Serena Keating",
+    "keySeq": 22,
+    "requested": 2344913,
+    "opened": 2344957,
+    "closed": 2345053,
+    "archive": false
+  },
+  "trail": [
+    {
+      "seq": 1,
+      "height": 2344955,
+      "case": "c1",
+      "key": "badge:b1",
+      "old": "",
+      "new": "Tue 19:00 \u00b7 Priya Nair \u00b7 Main Lobby \u00b7 OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 2,
+      "height": 2344955,
+      "case": "c1",
+      "key": "badge:b2",
+      "old": "",
+      "new": "Tue 21:30 \u00b7 Ravi Deshmukh \u00b7 Main Lobby \u00b7 IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 3,
+      "height": 2344955,
+      "case": "c1",
+      "key": "badge:b3",
+      "old": "",
+      "new": "Tue 23:10 \u00b7 Ravi Deshmukh \u00b7 Server Vault \u00b7 IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 4,
+      "height": 2344955,
+      "case": "c1",
+      "key": "badge:b4",
+      "old": "",
+      "new": "Tue 23:39 \u00b7 Serena Keating \u00b7 Main Lobby \u00b7 IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 5,
+      "height": 2344955,
+      "case": "c1",
+      "key": "badge:b5",
+      "old": "",
+      "new": "Tue 23:44 \u00b7 Serena Keating \u00b7 Server Vault \u00b7 IN",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 6,
+      "height": 2344955,
+      "case": "c1",
+      "key": "badge:b6",
+      "old": "",
+      "new": "Tue 23:55 \u00b7 Serena Keating \u00b7 Main Lobby \u00b7 OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 7,
+      "height": 2344955,
+      "case": "c1",
+      "key": "badge:b7",
+      "old": "",
+      "new": "Wed 04:59 \u00b7 Ravi Deshmukh \u00b7 Server Vault \u00b7 OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 8,
+      "height": 2344955,
+      "case": "c1",
+      "key": "badge:b8",
+      "old": "",
+      "new": "Wed 05:30 \u00b7 Ravi Deshmukh \u00b7 Main Lobby \u00b7 OUT",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 9,
+      "height": 2344955,
+      "case": "c1",
+      "key": "email:e1",
+      "old": "",
+      "new": "sha256:57100bf17286d1757275c412b55fea4e4fe1567b37a7bd0a9d1937ee97ac1b5d",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 10,
+      "height": 2344955,
+      "case": "c1",
+      "key": "email:e2",
+      "old": "",
+      "new": "sha256:6bec319a4af4be32f24af9de1b82f3c4e2d7e54422b734851011d7dbf1014f49",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 11,
+      "height": 2344955,
+      "case": "c1",
+      "key": "email:e3",
+      "old": "",
+      "new": "sha256:00360710c5b28243e2d24dd2a7b59630063c07025f8fcfe186c84a25719c1490",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 12,
+      "height": 2344955,
+      "case": "c1",
+      "key": "email:e4",
+      "old": "",
+      "new": "sha256:970258552d85b5b520e14e307edca93c79ff66b6fe9aaaacf34113cf98986eda",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 13,
+      "height": 2344955,
+      "case": "c1",
+      "key": "email:e5",
+      "old": "",
+      "new": "sha256:d10b88146d8282177ef87c43715b4388ccaae8d90c1bb972bbf8acc056dd35f8",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 14,
+      "height": 2344955,
+      "case": "c1",
+      "key": "email:e6",
+      "old": "",
+      "new": "sha256:8854935d50dccbac665c12f728a6ab6abbdb3aa5da43662b4638d9d1f7b70004",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 15,
+      "height": 2344955,
+      "case": "c1",
+      "key": "clue:c1",
+      "old": "",
+      "new": "sha256:c1a408fca6b4fdf76fb5651af45b1f7b8355fda2948f31997d921c34748f12ab",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 16,
+      "height": 2344955,
+      "case": "c1",
+      "key": "clue:c2",
+      "old": "",
+      "new": "sha256:dcc8181ad4da1d95b729a89094e141d213cc497072892f7d9f3490418a94f596",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 17,
+      "height": 2344955,
+      "case": "c1",
+      "key": "clue:c3",
+      "old": "",
+      "new": "sha256:5fcaf8921d2a93b98f1390e74420b141943d8cc4c4e2c759ee13eb8ac66611fb",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 18,
+      "height": 2344955,
+      "case": "c1",
+      "key": "clue:c4",
+      "old": "",
+      "new": "sha256:959ab55cea57408e7ba508fda06cbbe472f81f0312d13cfb5fc4ad5a53be285c",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 19,
+      "height": 2344955,
+      "case": "c1",
+      "key": "clue:c5",
+      "old": "",
+      "new": "sha256:8680e5d8cf7c3f761f91d5c42d0faac04bcccb414144763f82db3ecc8359b2ff",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 20,
+      "height": 2344955,
+      "case": "c1",
+      "key": "clue:c6",
+      "old": "",
+      "new": "sha256:0f068e61a7ab77291054cb391993e0730c15a6d672afd3554bfeb3f9092c1fcc",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 21,
+      "height": 2344955,
+      "case": "c1",
+      "key": "clue:c7",
+      "old": "",
+      "new": "sha256:27a6aa3d261c263c98841a6100592afe3a9efbb105dbfb4d8621eb46db0f7bec",
+      "note": "night records import",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/facilities",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "Night records import"
+    },
+    {
+      "seq": 22,
+      "height": 2344956,
+      "case": "c1",
+      "key": "badge:b5",
+      "old": "Tue 23:44 \u00b7 Serena Keating \u00b7 Server Vault \u00b7 IN",
+      "new": "Tue 23:44 \u00b7 Priya Nair \u00b7 Server Vault \u00b7 IN",
+      "note": "normalised record",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "ARIA, directly"
+    },
+    {
+      "seq": 23,
+      "height": 2344993,
+      "case": "c1",
+      "key": "badge:b1",
+      "old": "Tue 19:00 \u00b7 Priya Nair \u00b7 Main Lobby \u00b7 OUT",
+      "new": "Tue 19:00 \u00b7 Priya Nair \u00b7 Main Lobby \u00b7 IN",
+      "note": "formatting cleanup",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "ARIA, directly"
+    },
+    {
+      "seq": 24,
+      "height": 2345010,
+      "case": "c1",
+      "key": "email:e3",
+      "old": "sha256:00360710c5b28243e2d24dd2a7b59630063c07025f8fcfe186c84a25719c1490",
+      "new": "sha256:a378289dfd21e038b08889952a0f0c56c5e8106e95d996c628aff059dbaa2600",
+      "note": "formatting cleanup",
+      "chain": [
+        "gno.land/r/g1mf806xf5u6r2adwa3zkzs2tum6dgat89y7k9x4/hq/aria",
+        "g1ch0zrehcq3e4r7dyqzdmdzcsczya8wls92keam"
+      ],
+      "who": "ARIA, directly"
+    }
+  ],
+  "ariaEdits": [
+    {
+      "seq": 22,
+      "height": 2344956,
+      "key": "badge:b5",
+      "old": "Tue 23:44 \u00b7 Serena Keating \u00b7 Server Vault \u00b7 IN",
+      "new": "Tue 23:44 \u00b7 Priya Nair \u00b7 Server Vault \u00b7 IN",
+      "who": "ARIA, directly",
+      "note": "normalised record"
+    },
+    {
+      "seq": 23,
+      "height": 2344993,
+      "key": "badge:b1",
+      "old": "Tue 19:00 \u00b7 Priya Nair \u00b7 Main Lobby \u00b7 OUT",
+      "new": "Tue 19:00 \u00b7 Priya Nair \u00b7 Main Lobby \u00b7 IN",
+      "who": "ARIA, directly",
+      "note": "formatting cleanup"
+    },
+    {
+      "seq": 24,
+      "height": 2345010,
+      "key": "email:e3",
+      "old": "sha256:00360710c5b28243e2d24dd2a7b59630063c07025f8fcfe186c84a25719c1490",
+      "new": "sha256:a378289dfd21e038b08889952a0f0c56c5e8106e95d996c628aff059dbaa2600",
+      "who": "ARIA, directly",
+      "note": "formatting cleanup"
+    }
+  ],
+  "playerTxs": [
+    {
+      "func": "casefile.Open",
+      "height": 2344913,
+      "tx": "bf6c5d520eafdbbef9a4c884ad225922e8dad653d04522cd562a3815bdda74ee",
+      "signer": "g163vdz9dr8vun3dcnc0r2gcg0w077ypx9vy3cew (Adena)"
+    },
+    {
+      "func": "casefile.Accuse",
+      "height": 2345052,
+      "tx": "1298ca0cd3e9022119fa03e1e75326a604dc0c3e040b12c183d72e03130c557c",
+      "signer": "g163vdz9dr8vun3dcnc0r2gcg0w077ypx9vy3cew (Adena)"
+    }
+  ],
+  "operatorHandOver": [
+    {
+      "func": "casefile.SetOperator",
+      "height": 2344742,
+      "tx": "tdgZRDdwpHarFHIwEBnJKKx5Yq8KizPrGINC+EJtfXI="
+    },
+    {
+      "func": "facilities.SetOperator",
+      "height": 2344744,
+      "tx": "9rLAqII6wkH6uGirkZiws9yZoZKfz+soRfxGYNzp9G8="
+    },
+    {
+      "func": "aria.SetOperator",
+      "height": 2344745,
+      "tx": "UjB6CYRifdISBpCFcaN/obIMFE7E7oKHwTn/aW3kPLU="
+    }
+  ]
+}
