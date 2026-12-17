@@ -29,10 +29,11 @@ async function register() {
     $('#case-no').textContent = `#${String(r.opened + 1).padStart(4, '0')}`;
     $('#r-live').href = `${r.gnoweb.replace(/\/$/, '')}/${r.paths.records.replace('gno.land/', '')}`;
     if (r.paths.archive) $('#r-archive').href = `${r.gnoweb.replace(/\/$/, '')}/${r.paths.archive.replace('gno.land/', '')}`;
+    $('#r-live-b').textContent = r.chainid === 'gnoland-1' ? 'LIVE ON GNO.LAND MAINNET' : 'LIVE ON GNO.LAND TESTNET';
     $('#r-live-s').textContent = `Block ${Number(r.height).toLocaleString()} · every record and ARIA edit in gnoweb`;
   } catch {
     el.classList.remove('live');
-    el.lastChild.textContent = ' Public register: the testnet is not answering right now';
+    el.lastChild.textContent = ' Public register: the chain is not answering right now';
   }
 }
 

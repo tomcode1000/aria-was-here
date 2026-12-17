@@ -75,8 +75,9 @@ async function loadRegister() {
   try {
     REG = await api('/api/register');
     $('#register').textContent = REG.stale
-      ? `Public register: the ${REG.chainid} testnet is not answering right now${REG.height ? ` (last seen at block ${REG.height})` : ''}`
+      ? `Public register: the ${netName()} is not answering right now${REG.height ? ` (last seen at block ${REG.height})` : ''}`
       : `Public register: ${REG.opened} cases opened, ${REG.solved} solved · ${REG.chainid} block ${REG.height}`;
+    if (onMainnet()) { $('#bi-gas').textContent = 'Each case costs your wallet about 1 GNOT on mainnet.'; $('#bi-net').textContent = 'Gno.land mainnet'; }
     if (!wallet.address) setClearance(1); // without a wallet you play at Visitor
     caption();
   } catch {
@@ -85,22 +86,30 @@ async function loadRegister() {
 }
 
 const FAUCET = 'https://faucet.gno.land';
+// The server says which chain it plays on; mainnet GNOT is real, testnet GNOT is free.
+const onMainnet = () => REG?.chainid === 'gnoland-1';
+const netName = () => (onMainnet() ? 'Gno.land mainnet' : `${REG.chainid} testnet`);
+const minGnot = () => (onMainnet() ? 1 : 0.2);
 const PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && !matchMedia('(pointer: fine)').matches);
 function caption() {
   if (!REG) return;
   const cap = $('#bi-caption');
   if (REG.stale && wallet.address) {
-    cap.innerHTML = `Badged in as <b>${shortAddr(wallet.address)}</b>. The ${REG.chainid} testnet is not answering right now, so cases can't open. This page retries by itself.`;
+    cap.innerHTML = `Badged in as <b>${shortAddr(wallet.address)}</b>. The ${netName()} is not answering right now, so cases can't open. This page retries by itself.`;
   } else if (!wallet.available() && PHONE) {
     cap.innerHTML = `Adena, the Gno.land wallet, runs on desktop browsers for now (Chrome, Brave, Edge, Firefox). On this phone, press "No wallet? Play now" below; badge in from a computer to keep your badge.`;
   } else if (!wallet.available()) {
-    cap.innerHTML = `To keep your badge: Adena is a free browser extension, about a minute to set up, and testnet GNOT is free at <a href="${FAUCET}" target="_blank" rel="noopener">faucet.gno.land</a>.`;
+    cap.innerHTML = onMainnet()
+      ? `To keep your badge: Adena is a free browser extension, about a minute to set up. Your wallet needs about 1 GNOT on Gno.land mainnet for each case.`
+      : `To keep your badge: Adena is a free browser extension, about a minute to set up, and testnet GNOT is free at <a href="${FAUCET}" target="_blank" rel="noopener">faucet.gno.land</a>.`;
   } else if (!wallet.address) {
-    cap.innerHTML = `Adena found. Connecting switches it to the Gno.land testnet (${REG.chainid}).`;
+    cap.innerHTML = `Adena found. Connecting switches it to ${onMainnet() ? 'Gno.land mainnet' : 'the Gno.land testnet'} (${REG.chainid}).`;
   } else if (wallet.gnot < 1) {
-    cap.innerHTML = `<b>${shortAddr(wallet.address)}</b> has ${wallet.gnot.toFixed(2)} GNOT. Each case needs about 0.2. Get free testnet GNOT at <a href="${FAUCET}" target="_blank" rel="noopener">faucet.gno.land</a>, then press the button again.`;
+    cap.innerHTML = onMainnet()
+      ? `<b>${shortAddr(wallet.address)}</b> has ${wallet.gnot.toFixed(2)} GNOT. Each case needs about 1 GNOT on Gno.land mainnet. Add GNOT to this address, then press the button again.`
+      : `<b>${shortAddr(wallet.address)}</b> has ${wallet.gnot.toFixed(2)} GNOT. Each case needs about 0.2. Get free testnet GNOT at <a href="${FAUCET}" target="_blank" rel="noopener">faucet.gno.land</a>, then press the button again.`;
   } else {
-    cap.innerHTML = `Badged in as <b>${shortAddr(wallet.address)}</b> · ${wallet.gnot.toFixed(1)} testnet GNOT · block ${REG.height}. Adena will ask you to sign two things: opening the case, and your accusation.`;
+    cap.innerHTML = `Badged in as <b>${shortAddr(wallet.address)}</b> · ${wallet.gnot.toFixed(1)} ${onMainnet() ? '' : 'testnet '}GNOT · block ${REG.height}. Adena will ask you to sign two things: opening the case, and your accusation.`;
   }
 }
 
@@ -126,7 +135,7 @@ const GEN_LINES = [
 ];
 
 async function newCase(mode) {
-  if (REG?.stale) { $('#bi-caption').textContent = `The ${REG.chainid} testnet is not answering right now, so a case can't be opened on chain. This page retries by itself; try again in a minute.`; return; }
+  if (REG?.stale) { $('#bi-caption').textContent = `The ${netName()} is not answering right now, so a case can't be opened on chain. This page retries by itself; try again in a minute.`; return; }
   sfx.unlock(); sfx.stopTitleMusic(); sfx.boot();
   const btns = document.querySelectorAll('#boot-actions button');
   btns.forEach((b) => (b.disabled = true));
@@ -213,16 +222,16 @@ $('#btn-adena').onclick = async () => {
     window.open('https://www.adena.app/', '_blank', 'noopener'); return;
   }
   if (!REG) { $('#bi-caption').textContent = 'Still reaching Gno.land… try again in a moment.'; return; }
-  if (!wallet.address || wallet.gnot < 0.2) {
+  if (!wallet.address || wallet.gnot < minGnot()) {
     try {
       await wallet.connect(REG.chainid, REG.rpc);
-      $('#btn-adena').textContent = wallet.gnot < 0.2 ? 'Check my balance again' : 'Start my case';
+      $('#btn-adena').textContent = wallet.gnot < minGnot() ? 'Check my balance again' : 'Start my case';
       caption();
       setClearance(await clearanceOf(wallet.address));
     } catch (e) {
       const m = String(e.message || e);
       $('#bi-caption').textContent = isNetworkBlip(m)
-        ? `Adena couldn't reach the ${REG.chainid} testnet ("${m}"). The testnet is having a moment; we already retried three times. Press the button again in a minute.`
+        ? `Adena couldn't reach the ${netName()} ("${m}"). The network is having a moment; we already retried three times. Press the button again in a minute.`
         : m;
     }
     return;

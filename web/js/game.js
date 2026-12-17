@@ -489,7 +489,7 @@ const RENDER = {
       ev ? el('div', { class: 'ev-strip' }, `#${ev.seq}  ${ev.label}  ${ev.was} → ${ev.now}  WRITER ${ev.writer}  `, ev.behind ? el('span', {}, 'BEHIND ', realm(ev.behind), '  ') : null, `BLOCK ${ev.height}`) : el('p', { class: 'fine' }, 'Cite the entry that proves ARIA framed someone. Any entry from this case is accepted; only one is right.'),
       el('div', { class: 'tx-preview' }, el('small', {}, 'You are about to sign:'), el('code', {}, call)),
       el('p', { class: 'fine' }, S.mode === 'wallet'
-        ? `Signed by your wallet ${shortAddr(S.player)} in Adena. Network fee about 0.1 testnet GNOT. This cannot be taken back.`
+        ? `Signed by your wallet ${shortAddr(S.player)} in Adena. Network fee about 0.1 ${S.reg?.chainid === 'gnoland-1' ? '' : 'testnet '}GNOT. This cannot be taken back.`
         : `Signed for you by the game server's wallet ${shortAddr(S.player)}. This cannot be taken back.`),
       el('div', { class: 'warrant-actions' },
         el('div', { class: 'seal-box' }, 'Seal'),
