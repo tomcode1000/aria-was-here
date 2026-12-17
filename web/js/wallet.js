@@ -69,6 +69,29 @@ export function makeWallet(getAdena, { sleep = (ms) => new Promise((r) => setTim
 
 export const wallet = makeWallet(() => globalThis.window?.adena);
 
+// The same for opening a case: Adena can lose its reply to casefile.Open even
+// though the case opened on chain. While Adena is open, the game keeps asking the
+// server for a case this wallet opened and has not played yet, and goes on as soon
+// as there is one. A rejection in Adena stops it; nothing is ever signed twice.
+export async function openFromWallet({ sign, waiting, parse = (d) => d, every = 5000, giveUpMs = 180000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), now = Date.now } = {}) {
+  let done = false;
+  let data;
+  let failed = null;
+  const signing = Promise.resolve().then(sign).then((d) => { data = d; done = true; }, (e) => { failed = e; done = true; });
+  const started = now();
+  for (;;) {
+    if (!done) await Promise.race([signing, sleep(every)]);
+    if (failed && !isNetworkBlip(failed.message)) throw failed;
+    const fromAdena = done && !failed ? parse(data) : undefined;
+    if (fromAdena) return fromAdena;
+    const opened = await Promise.resolve().then(waiting).catch(() => undefined);
+    if (opened) return opened;
+    if (done && !failed) return undefined; // signed, no id handed back: the server finds the case
+    if (now() - started > giveUpMs) throw failed || new Error('your case has not reached the chain yet. Press Start my case again: if it opened, it resumes with no second signature');
+    if (done) await sleep(every);
+  }
+}
+
 // Adena can lose its reply when a testnet node drops the connection, even
 // though the signed accusation landed. So while the wallet is open, the game
 // keeps asking the case office, which opens the seal only once the chain itself

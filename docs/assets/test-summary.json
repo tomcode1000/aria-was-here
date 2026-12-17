@@ -1,6 +1,6 @@
 {
-  "total": 515,
-  "passed": 515,
+  "total": 523,
+  "passed": 523,
   "failed": 0,
   "packages": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "package": "server (node)",
-      "tests": 434
+      "tests": 442
     }
   ],
   "tests": [
@@ -761,6 +761,46 @@
     {
       "package": "server (node)",
       "name": "a case the wallet opened but never played is offered again, so nothing is signed twice",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "Adena answers with the case id: no need to ask the server",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "Adena never answers but the case opened on chain: the game goes on",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "Adena reports a network error after signing: the case is found once it lands",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "the player rejects in Adena: it stops with Adena's reason and never asks the server",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "Adena signs but hands back no id, and the server has none yet: the server finds the case later",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "the server dropping a check is not fatal: the next check finds the case",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "nothing lands within the limit: it says to press Start again, which resumes without a second signature",
+      "status": "pass"
+    },
+    {
+      "package": "server (node)",
+      "name": "sign is called exactly once, however many checks it takes",
       "status": "pass"
     },
     {

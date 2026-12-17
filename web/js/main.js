@@ -1,7 +1,7 @@
 import { playIntro } from './intro.js';
 import { startGame, ARIA_HELLO } from './game.js';
 import { api, shortAddr } from './api.js';
-import { wallet, isNetworkBlip } from './wallet.js';
+import { wallet, isNetworkBlip, openFromWallet } from './wallet.js';
 import { sfx } from './sfx.js';
 import { voice } from './voice.js';
 
@@ -165,7 +165,11 @@ async function newCase(mode) {
       else {
         st.textContent = 'Approve "casefile.Open" in Adena. This opens your case on chain, signed by you.';
         clearInterval(spin);
-        caseId = parseCaseId(await wallet.call(REG.paths.casefile, 'Open', [level]));
+        caseId = await openFromWallet({
+          sign: () => wallet.call(REG.paths.casefile, 'Open', [level]),
+          parse: parseCaseId,
+          waiting: async () => (await api('/api/waiting', { player: wallet.address })).caseId,
+        });
       }
       body = { mode: 'wallet', level, player: wallet.address, caseId };
     }
@@ -240,9 +244,14 @@ $('#btn-adena').onclick = async () => {
   }
   newCase('wallet');
 };
-if (!wallet.available()) $('#btn-adena').textContent = PHONE ? 'Adena needs a desktop browser' : 'Get Adena, the free Gno.land wallet';
-// Extensions inject window.adena a moment after load.
-adenaReady(6000).then((ok) => { if (ok && !wallet.address) { $('#btn-adena').textContent = 'Badge in with Adena'; caption(); } });
+// Extensions inject window.adena a moment after load, sometimes many seconds on a busy
+// browser: only say Adena is missing once it has had time to appear.
+if (PHONE && !wallet.available()) $('#btn-adena').textContent = 'Adena needs a desktop browser';
+else adenaReady(15000).then((ok) => {
+  if (wallet.address) return;
+  $('#btn-adena').textContent = ok ? 'Badge in with Adena' : 'Get Adena, the free Gno.land wallet';
+  caption();
+});
 
 async function clearanceOf(addr) {
   try { return (await api('/api/clearance', { address: addr })).clearance; } catch { return 1; }
